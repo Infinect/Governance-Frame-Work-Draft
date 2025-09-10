@@ -57,21 +57,36 @@ date: 2025-09-09
 - ベンチマーク一覧：`plan/phase1/benchmarks.md`
 - 参考リンク/原典対応：`notes/links.md`
 
-## ディレクトリ構造（現在）
+## ディレクトリ構造（最終設計図）
 ```text
 .
-├─ converted/
-│  ├─ 2023-08-30_vlei-egf-v30-primary-document-_v11-final_1_reflow.txt
-│  └─ ToIP-Governance-Metamodel-Specification-Companion-Guide-V10-2022-12-21_reflow.txt
 ├─ docs/
+│  ├─ primary/
+│  │  ├─ Primary-Document.md
+│  │  └─ homepage.md
+│  ├─ controlled-documents/
+│  │  ├─ CD-01_glossary.md
+│  │  ├─ CD-02_risk-assessment.md
+│  │  ├─ CD-03_trust-assurance-and-certification.md
+│  │  ├─ CD-04_governance-requirements.md
+│  │  ├─ CD-05_business-requirements.md
+│  │  ├─ CD-06_technical-requirements.md
+│  │  ├─ CD-07_information-trust-requirements.md
+│  │  ├─ CD-08_inclusion-equitability-accessibility.md
+│  │  ├─ CD-09_legal-agreements.md
+│  │  └─ CD-10_extension-guide.md
+│  ├─ annexes/
+│  │  ├─ templates/
+│  │  │  └─ CD-XX_template.md
 │  ├─ guideline/
 │  │  ├─ ToIP-Governance-Metamodel-Specification-Companion-Guide-V1.0-2022-12-21.pdf
-│  │  └─ ToIP-Governance-Metamodel-Specification-Companion-Guide-V10-2022-12-21_reflow.md
+│  │  ├─ ToIP-Governance-Metamodel-Specification-Companion-Guide-V10-2022-12-21_reflow.md
+│  │  └─ examples/
 │  └─ samples/
-│     ├─ 2023-08-30_vlei-egf-v3.0-primary-document-_v1.1-final (1).pdf
-│     └─ 2023-08-30_vlei-egf-v30-primary-document-_v11-final_1_reflow.md
+│     └─ 2023-08-30_vlei-egf-v3.0-primary-document-_v1.1-final (1).pdf
+├─ converted/
+│  └─ YYYY-MM-DD_<source>_reflow.md
 ├─ notes/
-│  ├─ initial-draft
 │  ├─ links.md
 │  ├─ research.md
 │  └─ 職歴証明VC_エコシステム全体像.md
@@ -79,11 +94,28 @@ date: 2025-09-09
 │  ├─ master-plan
 │  ├─ phase1/
 │  │  ├─ action-plan.md
-│  │  └─ benchmarks.md
+│  │  ├─ benchmarks.md
+│  │  └─ deliverables.md
 │  ├─ phase2/
-│  └─ phase3/
-└─ scripts/
-   └─ pdf_to_markdown_converter.py
+│  │  ├─ outline.md
+│  │  └─ deliverables.md
+│  ├─ phase3/
+│  │  ├─ cd-outline.md
+│  │  └─ deliverables.md
+│  └─ phase4/
+│     ├─ legal-review-plan.md
+│     └─ deliverables.md
+├─ scripts/
+│  ├─ pdf_to_markdown_converter.py
+│  └─ tools/
+│     └─ README.md
+├─ .github/
+│  ├─ workflows/
+│  │  └─ link-check.yml
+│  └─ ISSUE_TEMPLATE/
+│     └─ doc-review.yml
+├─ LICENSE
+└─ README.md
 ```
 
 - 方針: 空ディレクトリは原則作らず、必要時は同階層の `README.md` に生成手順を記載して遅延生成します。
@@ -92,7 +124,7 @@ date: 2025-09-09
 - フロントマターは最小（`title`, `date`）。`date` はPCのシステム日付を採用。
 - PDFなどの一次資料は `docs/` 以下に保存し、必要に応じて `converted/` にMarkdown（reflow）を生成。
 - 命名例:
-  - テンプレ: `docs/templates/CD-XX_template.md`
+  - テンプレ: `docs/annexes/templates/CD-XX_template.md`
   - 用語集: `docs/CD-01_glossary.md`
   - 変換Markdown: `converted/YYYY-MM-DD_<source>_reflow.md`
 
