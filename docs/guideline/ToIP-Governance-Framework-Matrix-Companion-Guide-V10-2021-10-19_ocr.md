@@ -8,7 +8,7 @@
 
 **Original File**: `ToIP-Governance-Framework-Matrix-Companion-Guide-V1.0-2021-10-19.pdf`  
 **Conversion Date**: 2025-09-16  
-**Converter Version**: 1.2  
+**Converter Version**: 1.3  
 
 ---
 
@@ -30,7 +30,7 @@ Companion Guide
 Version 1.0
 19 October 2021
 
-This publicly available guide was approved by the TolP Steering Committee on 19 October 2021.
+This publicly available guide was approved by the ToIP Steering Committee on 19 October 2021.
 
 The mission of the Trust over IP (ToIP) Foundation is to define a complete architecture for Internet-scale digital trust that combines cryptographic assurance at the machine layer with human accountability at the business, legal, and social layers. Founded in May 2020 as a non-profit hosted by the Linux Foundation, the TolP Foundation has over 300 organizational and 100 individual members from around the world.
 
@@ -41,6 +41,8 @@ Please see the end page for licensing information and how to get involved with t
 
 
 TRUST
+
+i)
 
 Over IP
 FOUNDATION Governance Framework Matrix Companion Guide
@@ -63,7 +65,7 @@ Purpose 8
 2. Using the Governance Framework Matrix 11
 1.1 Identify the Objects of Governance 12 1.2 Define Governance for the Objects of Governance 12 1.2.1 Objects of Governance 13 1.2.2 Tactics / Mechanics of Governance 14 1.2.2 Incentives for Governance 15
 
-2. Using GFM for a TolIP system Governance 15
+2. Using GFM for a ToIP system Governance 15
 2.1 GFM for ToIP stack layers 17 2.2 GFM for system development life cycle 17
 Concluding Summary 18
 Appendix 19
@@ -75,9 +77,7 @@ Copyright © 2021, Trust Over IP Foundation. Please see terms of use. Page | 2
 --- Page 3 ---
 
 
-TRUST
-
-o
+Se, TRUST
 
 Over IP
 FOUNDATION Governance Framework Matrix Companion Guide
@@ -107,12 +107,12 @@ Terms of Use
 
 These materials are made available under and are subject to the Creative Commons Attribution 4.0 International license (http://creativecommons.org/licenses/by/4.0/legalcode).
 
-THESE MATERIALS ARE PROVIDED “AS IS.” The Trust Over IP Foundation, established as the Joint Development Foundation Projects, LLC, Trust Over IP Foundation Series ("TolP"), and its members and contributors (each of ToIP, its members and contributors, a "TolP Party") expressly disclaim any warranties (express, implied, or otherwise), including implied warranties of merchantability, non infringement, fitness for a particular purpose, or title, related to the materials. The entire risk as to implementing or otherwise using the materials is assumed by the implementer and user.
+THESE MATERIALS ARE PROVIDED “AS IS.” The Trust Over IP Foundation, established as the Joint Development Foundation Projects, LLC, Trust Over IP Foundation Series ("TolIP"), and its members and contributors (each of ToIP, its members and contributors, a '"ToIP Party") expressly disclaim any warranties (express, implied, or otherwise), including implied warranties of merchantability, non infringement, fitness for a particular purpose, or title, related to the materials. The entire risk as to implementing or otherwise using the materials is assumed by the implementer and user.
 
 IN NO EVENT WILL ANY ToIP PARTY BE LIABLE TO ANY OTHER PARTY FOR LOST PROFITS OR
 ANY FORM OF INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES OF ANY
 CHARACTER FROM ANY CAUSES OF ACTION OF ANY KIND WITH RESPECT TO THESE
-MATERIALS, ANY DELIVERABLE OR THE TolP GOVERNING AGREEMENT, WHETHER BASED ON
+MATERIALS, ANY DELIVERABLE OR THE TolIP GOVERNING AGREEMENT, WHETHER BASED ON
 BREACH OF CONTRACT, TORT (INCLUDING NEGLIGENCE), OR OTHERWISE, AND WHETHER OR
 NOT THE OTHER PARTY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
@@ -124,7 +124,7 @@ Copyright © 2021, Trust Over IP Foundation. Please see terms of use. Page | 3
 
 TRUST
 
-,
+@
 
 Over IP
 FOUNDATION Governance Framework Matrix Companion Guide
@@ -152,14 +152,14 @@ e SHOULD NOT: This phrase, or the phrase "NOT RECOMMENDED" means that there MAY 
 
 e MAY: This word, or the adjective "OPTIONAL", means that an item is truly optional. One vendor MAY choose to include the item because a particular marketplace requires it or because the vendor feels that it enhances the product while another vendor MAY omit the same item.
 
-Requirements include any combination of Machine-Testable Requirements and Human-Auditable Requirements. Unless otherwise stated, all Requirements MUST be expressed as defined in RFC 2119.
+Requirements include any combination of Machine-Testable Requirements and Human-Auditable Requirements. Unless otherwise stated, all Requirements MUST be expressed as defined in REC 2119.
 
 e Mandates are Requirements that use a MUST, MUST NOT, SHALL, SHALL NOT or REQUIRED keyword.
 
 e Recommendations are Requirements that use a SHOULD, SHOULD NOT, or
 RECOMMENDED keyword.
 
-' https://datatracker.ietf.org/doc/html/rfc2119. Accessed June 2021.
+| httos://datatracker.ietf.org/doc/html/rfc2119. Accessed June 2021.
 
 Copyright © 2021, Trust Over IP Foundation. Please see terms of use. Page | 4
 
@@ -182,7 +182,7 @@ Copyright © 2021, Trust Over IP Foundation. Please see terms of use. Page | 5
 --- Page 6 ---
 
 
-» TRUST
+Sg, TRUST
 
 Over IP
 FOUNDATION Governance Framework Matrix Companion Guide
@@ -193,61 +193,90 @@ The Trust over IP Foundation (ToIP), by defining a complete architecture for Int
 
 Digital trust ecosystems, defined by common goals and principles are emerging across multiple domains (e.g., government, human health, research institutions and social impact initiatives) and will continue to emerge — encompassing a plethora of business sectors and knowledge disciplines. Due to the dynamic nature of digital transactions and inter-related objectives of organizations and individuals — one can envision an ecosystem of ecosystems. The complexity of governing the growing landscape of digital trust ecosystems, will require a strong yet adaptable approach to governance models — a metamodel; specifically, the TolP Governance Metamodel.
 
-The ToIP Governance Metamodel is an integral component of the TolP Governance Architecture; specifically, the TolP Standard Specification (TSS) which specifies the standard requirements applicable to all TolP-compatible governance frameworks (GF). The TSS applies to all four layers of the ToIP Governance Stack, complementing all four layers of the TolP Technology Stack which together comprise the ToIP Stack (Figure 1). The TolIP Governance Stack consists of multi-layered coordinated groups of parties working together to fulfill the requirements, purpose and objectives of a governance framework, designed to define and achieve interoperable trust.
+The ToIP Governance Metamodel is an integral component of the TolP Governance Architecture; specifically, the TolP Standard Specification (TSS) which specifies the standard requirements applicable to all TolP-compatible governance frameworks (GF). The TSS applies to all four layers of the ToIP Governance Stack, complementing all four layers of the TolIP Technology Stack which together comprise the ToIP Stack (Figure 1). The TolP Governance Stack consists of multi-layered coordinated groups of parties working together to fulfill the requirements, purpose and objectives of a governance framework, designed to define and achieve interoperable trust.
 
-Trust over IP Governance Stack Trust over IP Technology Stack
-Ecosystem Governance Frameworks Application Ecosystems
-Publishes / Member Directory & i wy i
-E ¥ Auditor | | E An)
-ayer 4 A i
+Layer 4
 
-Authority Se ¥ Auditor Accreditor A Digital Trust Ecosystem —_/ \_ Digital Trust Ecosystem
+Trust over IP Governance Stack
 
-Credential Governance Frameworks Data Exchange Protocols
+Ecosystem Governance Frameworks
+
 =
-Publishes ¥ Credential Registry
-; » ¥ Authoritative Issuer a" Verifier
+Publishes ¥ Member Directory
+> v¥ Auditor
 
-Governance Governance Y Insurer
+Governance Governance Y¥ Auditor Accreditor
 Authority Framework
+
+Credential Governance Frameworks
+
+=
+Publishes
+ee
+
+Governance Governance v Insurer
+Authority Framework
+
+¥ Credential Registry
+
+¥ Authoritative Issuer
 
 Provider Governance Frameworks
 
 =
 Publishes /¥ Hardware Provider
-¥ Software Provider
+_ ¥ Software Provider
 
-Governance Governance v Agenc'
-‘Authority Framework Sos) Agent / Wallet Agent / Wallet
+Governance Governance A Agency
+Authority Framework
 
-Utility Governance Frameworks Public Utilities
+Utility Governance Frameworks
 
 =
-@ Publishes ¥ Transaction Author DID Method DID Method DID Method
-> ¥ Transaction Endorser
+Publishes ¥ Transaction Author
+_—_ ¥ Transaction Endorser
 
-Governance Governance v Steward Utility Utility Utility
-
+Governance Governance /¥ Steward
 Authority Framework
+
+Trust over IP Technology Stack
+
+Application Ecosystems
+
+Digital Trust Ecosystem Digital Trust Ecosystem
+
+Data Exchange Protocols
+
+sf a" Verifier
+
+Agent / Wallet Agent / Wallet
+
+Public Utilities
+
+DID Method DID Method DID Method
+
+Utility Utility Utility
 
 Figure 1 The Trust Over IP Stack
 
-Copyright © 2021, Trust Over IP Foundation. Please see terms of use. Page | 6
+Copyright © 2021, Trust Over IP Foundation. Please see terms of use.
+
+Page | 6
 
 
 --- Page 7 ---
 
 
-. TRUST
+Sag, TRUST
 
 Over IP
 FOUNDATION Governance Framework Matrix Companion Guide
 
 The ToIP Governance Metamodel specification provides an overall template for TolP-compatible governance frameworks from which the Governance Stack Working Group (GSWG) will develop layer-specific templates.
 
-The TolP Governance Metamodel Companion Guide (GMCG), provides guidance for TolP-Compliant Governance Framework development and provides the TolIP Governance Stack Working Group (GSWG) the foundational body of work required to develop layer-specific templates. For example, each layer-specific template will be an instance of the metamodel that describes:
+The ToIP Governance Metamodel Companion Guide (GMCG), provides guidance for TolP-Compliant Governance Framework development and provides the ToIP Governance Stack Working Group (GSWG) the foundational body of work required to develop layer-specific templates. For example, each layer-specific template will be an instance of the metamodel that describes:
 
-Standard ToIP roles at that layer;
+e Standard ToIP roles at that layer;
 
 e Standard ToIP processes in which actors in those roles are engaged;
 
@@ -262,15 +291,15 @@ The Governance Meta Model specification describes “what” should be included 
 
 The TolP Governance Framework Matrix (GFM) is a practical tool to address this gap, and help with
 
-creation and operationalization of TolP system Governance. Creating a ToIP system Governance needs to consider different aspects/areas of the system that need to be governed.
+creation and operationalization of ToIP system Governance. Creating a ToIP system Governance needs to consider different aspects/areas of the system that need to be governed.
 
 e Structural / Product Governance
 
-The Trust over IP stack in Fig. 1 above shows the structural view of a ToIP system, identifying the technology stack along with corresponding Governance stack. The Governance at each layer is critical to ensure that the layer will function as expected, however, it is not sufficient for overall TolIP system Governance.
+The Trust over IP stack in Fig. 1 above shows the structural view of a ToIP system, identifying the technology stack along with corresponding Governance stack. The Governance at each layer is critical to ensure that the layer will function as expected, however, it is not sufficient for overall ToIP system Governance.
 
-The TolIP system governance needs to work across the ToIP stack layers to meet identified business objectives and deliver business value for the ToIP system. It also needs to address cross-cutting concerns such as security and privacy across all layers.
+The TolP system governance needs to work across the TolP stack layers to meet identified business objectives and deliver business value for the ToIP system. It also needs to address cross-cutting concerns such as security and privacy across all layers.
 
-e Process / Lifecycle Governance Additionally, the TolP Governance stack describes the Governance for a final, operational ToIP system. It does not describe the Governance for the process to build such a system. We need Governance for the lifecycle of a ToIP system, starting from the vision, strategy/design, development, implementation and enhancements of the ToIP system.
+e Process / Lifecycle Governance Additionally, the TolP Governance stack describes the Governance for a final, operational TolP system. It does not describe the Governance for the process to build such a system. We need Governance for the lifecycle of a TolIP system, starting from the vision, strategy/design, development, implementation and enhancements of the ToIP system.
 
 By isolating the aspects/areas of the system that need to be governed from the governance process and mechanics, the GFM provides clarity and flexibility to Governance definition. It can be adopted to define governance for each layer, or to define ToIP system governance across the layers, or to define the lifecycle governance for the system.
 
@@ -282,7 +311,7 @@ Copyright © 2021, Trust Over IP Foundation. Please see terms of use. Page | 7
 
 TRUST
 
-]
+)
 
 Over IP
 FOUNDATION Governance Framework Matrix Companion Guide
@@ -294,17 +323,19 @@ Framework.
 
 The Governance Framework Matrix (GFM) is a spreadsheet with a tabular structure. The first column of the table includes the Governance Considerations, while the columns on the right identify the Objects of Governance.
 
-The GFM includes detailed questions for each of the Governance Considerations. The user of the GFM answers these questions for each column on the right, to develop the complete Governance Framework Definition for the Objects of Governance.
+The GFM includes detailed questions for each of the Governance Considerations. The user of the GFM answers these questions for each column on the right, to develop the complete Governance
+
+Framework Definition for the Objects of Governance.
 
 This document is to be used in conjunction with the ToIP Governance Metamodel Specification, TolP Governance Metamodel Companion Guide, and the Governance Framework Matrix.
 
-Copyright © 2021, Trust Over IP Foundation. Please see terms of use. Page | s}
+Copyright © 2021, Trust Over IP Foundation. Please see terms of use. Page | 8
 
 
 --- Page 9 ---
 
 
-~ TRUST
+Se, TRUST
 
 Over IP
 FOUNDATION Governance Framework Matrix Companion Guide
@@ -324,7 +355,6 @@ Governanc
 e
 
 Mechanics
-
 of
 Governance
 
@@ -346,7 +376,7 @@ Copyright © 2021, Trust Over IP Foundation. Please see terms of use. Page | 9
 --- Page 10 ---
 
 
-. TRUST
+Sg, TRUST
 
 Over IP
 FOUNDATION Governance Framework Matrix Companion Guide
@@ -381,7 +411,7 @@ affected by governance, what are the roles and responsibilities of those involve
 b. Process (Governance Processes) - what are the processes for managing the community
 membership, governance decision making, and/or managing the communication and coordination among parties? What other processes need to be defined?
 
-c. Policy (Governance Decisions / Deliverables) — what are the governance deliverables?
+c. Policy (Governance Decisions / Deliverables) —- what are the governance deliverables?
 How are they published and communicated?
 
 d. Practice (Governance execution) — How are the governance decisions/policies practiced?
@@ -393,18 +423,16 @@ Copyright © 2021, Trust Over IP Foundation. Please see terms of use. Page | 10
 --- Page 11 ---
 
 
-. TRUST
+Sg, TRUST
 
 Over IP
 FOUNDATION Governance Framework Matrix Companion Guide
 
 Membership, Coordination,
-Responsibility, ° seme is ° How are decisions collaboration, Voting / Accountability, impacted Consensus mechanisms
+thre *¢ Who makes * How are decisions . . Responsibility, decisions, who is made collaboration, Voting / Accountability, impacted Consensus mechanisms
 Incentives
-
-Informal norms,
-
-Rewards, Standards, Policies,
+ee aan R d Informal norms,
+Conan S, Standards, Policies,
 onsequences, * How decisions are Legal Contracts, Risk, Issue * How are decisions codified / Informal agreements management executed, enforced communicated
 3. Incentives for Governance - What are the incentives / dis-incentives for parties
 
@@ -439,7 +467,7 @@ Copyright © 2021, Trust Over IP Foundation. Please see terms of use. Page | 11
 --- Page 12 ---
 
 
-~ TRUST
+» TRUST
 
 Over IP
 FOUNDATION Governance Framework Matrix Companion Guide
@@ -479,11 +507,10 @@ TRUST
 Over IP
 FOUNDATION Governance Framework Matrix Companion Guide
 
-,
+@
 
 1.2.1 Objects of Governance
 
-Governance Considerations
 Governance considerations and questions that need to be answered while creating governance for the system to be governed / object(s) of governance.
 
 Object of Governance (system being governed) What is governed? What is the Governance for?
@@ -495,22 +522,19 @@ Requirements
 Requirements for the system to meet identified objectives? Governance Requirements to govern the object of governance (Requirements)
 Scope
 Scope of Governance (will depend on the scope of the object of governance) Purpose of Governance Overall purpose (mission) of the Governance for the object of governance Objectives of Governance High-level outcomes desired by Community through its adoption of the Governance Requirements for Governance Any specific Governance requirements to ensure that the object of governance can meet its desired objectives Principles of Governance Guiding values and principles for Governance aligned with overall objectives of the object of governance
-
 Governance Deliverables
 What will be the outcome of Governance definition? What documents / policies will be created?
 
-Copyright © 2021, Trust Over IP Foundation. Please see terms of use. Page | 1 3
+Copyright © 2021, Trust Over IP Foundation. Please see terms of use. Page | 13
 
 
 --- Page 14 ---
 
 
-TRUST
+Se, TRUST
 
 Over IP
 FOUNDATION Governance Framework Matrix Companion Guide
-
-]
 
 1.2.2 Tactics / Mechanics of Governance
 
@@ -523,25 +547,7 @@ Roles / Responsibilities
 What are member roles and responsibilities (RACI), including the members of Governing Authority or
 Administering Authority?
 Organization
-How are the members organized? Are there any formal / informal communities (e.g., Working groups, committees}? Governing Authority (Decision / rule making body)
-
-Governance Process (Process)
-
-Membership management processes Public / Private / Permissioned membership The membership may be open and public, or private, permissioned. What is the supported membership type for this GF?
-
-Governance Decision making processes Voting rights What is the process of decision making (including decisions for memberships, scope, objectives, deliverables, and any other unanticipated decisions)? Voting / consensus mechanism How is consensus achieved? What are the voting rules? What is the voting process? Are the members signaled of a voting event? Voting method (Direct / Indirect / Delegated) Direct voting (each member casting one vote) or indirect voting (representative) used?
-
-Change Management processes
-
-Processes related to how the decisions made may be updated, For example, once the technology strategy is decided, how will it be updated, if needed
-
-Risks and Issue Management processes
-
-How will risks and issues be managed? What are anticipated risks and issues? What happens when an unexpected situation arises?
-
-Communication / Coordination processes
-
-How members communicate / coordinate? What tools/processes they use? How is community engagement managed, so that the Governing decisions are aware of the member community concerns?
+How are the members organized? Are there any formal / informal communities (e.g., Working groups, committees)? Governing Authority (Decision / rule making body) Governance Process (Process) Membership management processes Public / Private / Permissioned membership The membership may be open and public, or private, permissioned. What is the supported membership type for this GF? Governance Decision making processes Voting rights What is the process of decision making (including decisions for memberships, scope, objectives, deliverables, and any other unanticipated decisions)? Voting / consensus mechanism How is consensus achieved? What are the voting rules? What is the voting process? Are the members signaled of a voting event? Voting method (Direct / Indirect / Delegated) Direct voting (each member casting one vote) or indirect voting (representative) used? Change Management processes Processes related to how the decisions made may be updated. For example, once the technology strategy is decided, how will it be updated, if needed Risks and Issue Management processes How will risks and issues be managed? What are anticipated risks and issues? What happens when an unexpected situation arises? Communication / Coordination processes How members communicate / coordinate? What tools/processes they use? How is community engagement managed, so that the Governing decisions are aware of the member community concerns?
 
 Copyright © 2021, Trust Over IP Foundation. Please see terms of use. Page | 14
 
@@ -549,7 +555,7 @@ Copyright © 2021, Trust Over IP Foundation. Please see terms of use. Page | 14
 --- Page 15 ---
 
 
-» TRUST
+Sg, TRUST
 
 Over IP
 FOUNDATION Governance Framework Matrix Companion Guide
@@ -564,7 +570,7 @@ Are there any legal incentives/disincentives?
 
 Financial
 
-Are there financial incentives? (for example cost reduction with compliance or increased costs with nan compliance)
+Are there financial incentives? (for example cost reduction with compliance or increased costs with non compliance)
 
 Social / Reputational
 
@@ -588,13 +594,13 @@ While the structural governance in the ToIP stack describes the Governance for a
 
 Process Governance focuses on the lifecycle of a ToIP system, starting from the vision, strategy/design, development, implementation and enhancements of the system. Each of
 
-Copyright © 2021, Trust Over IP Foundation. Please see terms of use. Page | 1 5
+Copyright © 2021, Trust Over IP Foundation. Please see terms of use. Page | 15
 
 
 --- Page 16 ---
 
 
-, TRUST
+Sw, TRUST
 
 Over IP
 FOUNDATION Governance Framework Matrix Companion Guide
@@ -603,21 +609,29 @@ these phases may involve working across the ToIP stack layers to meet the envisi
 
 The entire system development life cycle may be governed by a single framework, or each phase of the lifecycle may be governed by different Governance Frameworks, depending on factors such as parties involved, business objectives, incentives etc.
 
-Thus, Governance framework for a ToIP system may include: e Governance for the entire TolIP system across all layers (single Governance Authority) e Governance for each layer of the ToIP Stack
+Thus, Governance framework for a ToIP system may include: e Governance for the entire TolP system across all layers (single Governance Authority) e Governance for each layer of the ToIP Stack
 “ Technology Governance:
 > For overall ToIP system across all layers > For each of the layers in ToIP technology stack *
 “ Business Governance
-> For overall ToIP system across all layers > For each of the layers in ToIP technology stack * e Governance for TolIP System Development Life Cycle “ Governance for creation of a ToIP system through different phases of development lifecycle such as envision (strategize and plan), execute (build and operate), and enhance (maintain and optimize) “ When using this view, the system needs to consider other aspects including business, technology, user experience etc.
+> For overall ToIP system across all layers > For each of the layers in ToIP technology stack * e Governance for TolIP System Development Life Cycle “* Governance for creation of a ToIP system through different phases of development lifecycle such as envision (strategize and plan), execute (build and operate), and enhance (maintain and optimize)
+
+“ When using this view, the system needs to consider other aspects including business, technology, user experience etc.
 
 * Note that each layer of the TolP stack may have its own independent presence with its
 specific business objectives. For example, Sovrin has its own objectives, business model, a community, technology stack and governance model. Same is true for Hyperledger Aries and other projects. The focus of the TolP Governance is in the context of the entire TolP solution across all stacks, rather than Governance of each layer. However, the TolP Governance design must be aware of the Governance considerations at each layer, to ensure that it aligns with the overall objectives and principle of the TolP solution.
 
 Based on the above, the GFM could use one or more columns on the right side for a ToIP system Governance corresponding to the identified Objects of Governance:
 
-e Governance for the entire ToIP system across all layers “ OOG: ToIP system Governance across layers “ # of columns: 1 column e Governance for each layer of the ToIP Stack “+ OOG: Four layers of the ToIP stack “ # of columns: 4 columns for each layer e Governance for system development life cycle of a ToIP system “ OOG: System Development Life Cycle for a ToIP system (under single Governing
+e Governance for the entire ToIP system across all layers
+
+%
+
+“ OOG: TolIP system Governance across layers “ = # of columns: 1 column e Governance for each layer of the ToIP Stack “+ OOG: Four layers of the ToIP stack “ # of columns: 4 columns for each layer e Governance for system development life cycle of a ToIP system
+
+“ OOG: System Development Life Cycle for a ToIP system (under single Governing
 Framework)
 
-Copyright © 2021, Trust Over IP Foundation. Please see terms of use. Page | 1 6
+Copyright © 2021, Trust Over IP Foundation. Please see terms of use. Page | 16
 
 
 --- Page 17 ---
@@ -628,9 +642,9 @@ TRUST
 Over IP
 FOUNDATION Governance Framework Matrix Companion Guide
 
-¢ =# of columns: 1 column
+%
 
-e Governance for each phase of system development lifecycle
+“ = # of columns: 1 column e Governance for each phase of system development lifecycle
 
 %
 
@@ -639,7 +653,7 @@ Governance Frameworks) such as Envision, Execute and Enhance
 
 “ # of columns: 3 columns, one each for Envision, Execute and Enhance phases
 
-See below an example for use of GFM for ToIP stack and for TolIP system development life cycle.
+See below an example for use of GFM for ToIP stack and for ToIP system development life cycle.
 
 2.1 GFM for TolP stack layers
 
@@ -668,13 +682,13 @@ Governance Deliverables
 What will be the outcome of Governance definition? What documents /
 
 Governance Structure (People)
-Members
+Mem
 
 Who is the Governance for? Who are the members (of a community/system)
 Identity
 How is member identity managed?
 Roles / Responsibilities
-What are member roles and responsibilities (RACI), including the members of Governing Authority or Administerring Authority?
+What are member roles and responsibilities (RAC), including the members of Governing Authority or Administerring Authority?
 Organization
 How are the members organized? Are there any formal / informal communities (e.g., Working groups, committees)?
 
@@ -708,8 +722,7 @@ FOUNDATION Governance Framework Matrix Companion Guide
 )
 
 Governance Dimensions Governance Framework (GF)
-Defition: Governance is about decision making for direction and control Governance for the TolP System Development lifecycle.
-Governance Considerations Envision TolP system oe OES Enhance TolP System
+Defition: Governance is about decision making for direction and control Governance for the ToIP System Development lifecycle. Governance Considerations Envision TolP system Eel ce and CECE Enhance TolP System
 
 Object of Governance (system being governed) What is governed? What is the Governance for?
 
@@ -766,7 +779,7 @@ Administering Authority etc.? These decisions may be made by each group. Public 
 
 Concluding Summary
 
-The TolIP Governance Framework Matrix (GFM) provides a practical tool to create and operationalize Governance for a ToIP system. Creating Governance for such a system requires taking a holistic view, looking at Governance from structural and process perspectives. GFM enables addressing these different perspectives by identifying the objects of governance, and defining governance for these objects of governance.
+The ToIP Governance Framework Matrix (GFM) provides a practical tool to create and operationalize Governance for a ToIP system. Creating Governance for such a system requires taking a holistic view, looking at Governance from structural and process perspectives. GFM enables addressing these different perspectives by identifying the objects of governance, and defining governance for these objects of governance.
 
 The GFM Companion Guide elaborates on the content of the GFM and provides information on how to use the GFM. It also provides examples of GFM use in various scenarios.
 
@@ -778,53 +791,52 @@ Copyright © 2021, Trust Over IP Foundation. Please see terms of use. Page | 18
 --- Page 19 ---
 
 
-Sp, TRUST
-
+TRUST
 Over IP
-FOUNDATION Governance mework Matrix Companion Guide
+
+FOUNDATION
+
+)
+
+Governance Framework Matrix Companion Guide
 
 Appendix
 
-GFM use for TolIP Governance Framework Meta Model Specifications
+GFM use for ToIP Governance Framework Meta Model Specifications
 
-The GFM closely maps to the ToIP Governance Framework Meta Model specifications as shown in the diagram below in the column “Mapping to the TolP Governance Meta Model Specifications”.
+The GFM closely maps to the ToIP Governance Framework Meta Model specifications as shown in the diagram below in the column “Mapping to the ToIP Governance Meta Model Specifications”.
 
 The GFM is also a versatile tool that can be used in different scenarios, including using the GFM for the TolIP Governance Meta Model Specifications. The picture below and the spreadsheet demonstrate this as an example.
 
-Governance Dimensions Governance Framework (GF)
+Governance Dimensions
 
-Defition: Governance is about decision making for direction and control Governance for the TolP G nce Metamodel Specifications of a dynamic (non-static) system
-Mapping to Governance Meta Model Example: Governance for TolP Governance
+Defition: Governance is about decision making for direction and control of a dynamic (non-static) system
 
-Governance Considerations Specifications Metamodel Specifications
+Governance Framework (GF)
 
-Object of Governance (system being governed) TolP Governance Framework
+Governance for the TolP Governance Metamodel Specifications
 
-What is governed? What is the Governance for?
+Governance Considerations
 
-Scope Governance Meta Model Specifications
-Scope of the system to be governed Purpose / Objectives Provide a template to be used by trust
+Object of Governance (system being governed) What is governed? What is the Governance for?
 
-The purpose / objectives for the system being governed communities for creating a comprehensive
+Scope
 
-The template needs to enable interoperability, promote ease of use and be extensible
+Scope of the system to be governed
+
+Purpose / Objectives
+
+The purpose / objectives for the system being governed
 
 Requirements
 Requirements for the system to meet identified objectives?
 
 Governance Requirements to govern the object of
 
-Scope TolP Meta Model scope refers to the entities Governance Meta Model Specifications, other Scope of Governance (will depend on the scope of the object of governed, we propose that the scope here refer elements of the Governance Framework will not governance) to the scope of governance as it relatestothe be included here
+Scope
+Scope of Governance (will depend on the scope of the object of governance)
 
-objects of governance, basically "what" rather than "who".
-
-Purpose of Governance
-
-Overall purpose (mission) of the Governance for the object of governance
-
-TolP Meta Model purpose Ensure that the Governance Meta model has buy in from the community, to provide core of
-
-TolP Meta Model objectives The Governance meta model is adopted by the community to build trust, in alignment with the charter of the TolP foundation
+Purpose of Governance Overall purpose (mission) of the Governance for the object of governance
 
 Objectves of Governance
 
@@ -843,20 +855,62 @@ Governance Deliverables
 
 What will be the outcome of Governance definition? What documents / policies will be created?
 
-TolP Meta Model-various requirements
+Governance Structure (People)
 
-categories (covered under controlled
+Members
+Who is the Governance for? Who are the members (of a
+Identity
 
-documents)
+Copyright © 2021, Trust Over IP Foundation. Please see terms of use.
 
-TolP Meta Model principles Open, collaborative, flexible, extensible
+Mapping to Governance Meta Model
+Specifications
 
-TolP Meta Model controlled documents as Governance Meta Model Specifications deliverables document, Companion guide
+TolP Meta Model scope refers to the entities governed, we propose that the scope here refer to the scope of governance as it relates to the objects of governance, basically "what" rather than "who".
 
-Governance Structure (People) TolP GFWG
-Members TolP Meta Model scope, Companion Guide-Governance for members-contributors, Who is the Governance for? Who are the members (of a Appendix A1 observers, decision makers, implementers? Identity Identity management for Linux / ToIP
+TolP Meta Model purpose
 
-Copyright © 2021, Trust Over IP Foundation. Please see terms of use. Page | 1 9
+TolP Meta Model objectives
+
+TolP Meta Model-various requirements categories (covered under controlled documents)
+
+TolP Meta Model principles
+
+TolP Meta Model controlled documents as
+
+deliverables
+
+TolP Meta Model scope, Companion Guide -
+Appendix A1
+
+Example: Governance for TolP Governance
+Metamodel Specifications
+
+TolP Governance Framework
+
+Governance Meta Model Specifications
+
+Provide a template to be used by trust communities for creating a comprehensive
+
+The template needs to enable interoperability, promote ease of use and be extensible
+
+Governance Meta Model Specifications, other
+elements of the Governance Framework will not be included here
+
+Ensure that the Governance Meta model has buy in from the community, to provide core of
+
+The Governance meta model is adopted by the community to build trust, in alignment with the charter of the TolP foundation
+
+Open, collaborative, flexible, extensible
+
+Governance Meta Model Specifications
+document, Companion guide
+
+TolP GFWG
+
+Governance for members-contributors, observers, decision makers, implementers? Identity management for Linux / TolP
+
+Page | 19
 
 
 --- Page 20 ---
@@ -871,13 +925,13 @@ FOUNDATION
 
 The Trust Over IP Foundation (ToIP) is hosted by the Linux Foundation under its Joint Development Foundation legal structure. We produce a wide range of tools and deliverables organized into five categories:
 
-“ Specifications to be implemented in code
+* Specifications to be implemented in code
 
 “ Recommendations to be followed in practice
 
 “* Guides to be executed in operation
 
-“ White Papers to assist in decision making
+“+ White Papers to assist in decision making
 
 “+ Glossaries to be incorporated in other documents
 
@@ -896,9 +950,9 @@ Copyright mode: Creative Commons Attribution 4.0 International licenses http://c
 
 Patent mode: W3C Mode (based on the W3C Patent Policy) http://www.w3.org/Consortium/Patent-Policy-20040205
 
-Source code: Apache 2.0. http://www.apache.org/licenses/LICENSE-2.0.htm
+Source code: Apache 2.0. http://www.apache.orag/licenses/LICENSE-2.0.htm
 
-Copyright © 2021, Trust Over IP Foundation. Please see terms of use. Page | 2 O
+Copyright © 2021, Trust Over IP Foundation. Please see terms of use. Page | 20
 
 ---
 
