@@ -3,16 +3,28 @@
 """
 Universal PDF to Markdown Converter
 Created: 2025-08-01
-Version: 1.2
+Version: 1.3
 
-Usage:
-    python pdf_to_markdown_converter.py <pdf_path> [output_dir] [--project=name]
-                                      [--engine {pypdf2,pdfminer,plumber}] [--reflow]
-                                      [--keep-pages] [--suffix NAME]
-    
-Example:
-    python pdf_to_markdown_converter.py "path/to/document.pdf" "output_folder" --project=ProjectName \
-        --engine=pdfminer --reflow --suffix reflow
+Quick usage
+
+Basic text extraction (recommended for selectable-text PDFs):
+  python pdf_to_markdown_converter.py "path/to/document.pdf" "converted" \
+    --engine=pdfminer --reflow --suffix reflow --md-only
+
+Robust OCR (Windows, Poppler + Tesseract):
+  python pdf_to_markdown_converter.py "path/to/document.pdf" "converted" \
+    --engine=ocr --reflow --keep-pages --suffix ocr --ocr-lang eng \
+    --prefer-poppler --ocr-dpi 300 --ocr-dpi-fallbacks 250,200,150 \
+    --ocr-chunk-size 25 --ocr-timeout 180 --md-only
+
+Notes
+- Prefer `_ocr.md` for image-heavy PDFs; otherwise `_reflow.md`.
+- Poppler path: set env POPPLER_PATH or pass --poppler-path "C:/tools/poppler/Library/bin".
+- Tesseract path (optional): set env TESSERACT_PATH or pass --tesseract-path.
+- If OCR fails by memory/timeouts, try lower --ocr-dpi (e.g., 200/150) or smaller --ocr-chunk-size.
+
+Help
+  python pdf_to_markdown_converter.py --help
 """
 
 import os
@@ -20,7 +32,7 @@ import sys
 import argparse
 from pathlib import Path
 from datetime import datetime
-from typing import Tuple
+from typing import Tuple, List
 
 # Lazily import engines to avoid hard dependency unless used
 try:
@@ -30,7 +42,7 @@ except Exception:
 
 class PDFToMarkdownConverter:
     def __init__(self):
-        self.version = "1.2"
+        self.version = "1.3"
         
     def _extract_with_pypdf2(self, pdf_path: Path) -> Tuple[bool, int, str]:
         """Extract text using PyPDF2."""
@@ -97,6 +109,64 @@ class PDFToMarkdownConverter:
         except Exception as e:
             return False, 0, str(e)
 
+    def _detect_poppler_bin(self, provided_poppler_path: str = "") -> str:
+        """Detect Poppler bin directory on Windows if not provided.
+
+        Returns empty string if not found.
+        """
+        if provided_poppler_path:
+            return provided_poppler_path
+        env_path = os.environ.get("POPPLER_PATH", "")
+        if env_path:
+            return env_path
+        # Common Windows locations
+        candidate_dirs: List[str] = [
+            "C:/Program Files/poppler/bin",
+            "C:/Program Files/poppler/Library/bin",
+            "C:/Program Files (x86)/poppler/bin",
+            "C:/tools/poppler/bin",
+        ]
+        try:
+            base_tools = Path("C:/tools/poppler")
+            if base_tools.exists():
+                for sub in base_tools.rglob("pdftoppm.exe"):
+                    return str(Path(sub).parent)
+        except Exception:
+            pass
+        for d in candidate_dirs:
+            try:
+                pdftoppm = Path(d) / "pdftoppm.exe"
+                if pdftoppm.exists():
+                    return d
+            except Exception:
+                continue
+        return ""
+
+    def _count_pages(self, pdf_path: Path) -> int:
+        """Count number of pages in a PDF using available backends."""
+        try:
+            from pdfminer.pdfpage import PDFPage  # type: ignore
+            with open(pdf_path, 'rb') as fh:
+                return sum(1 for _ in PDFPage.get_pages(fh))
+        except Exception:
+            pass
+        try:
+            if PyPDF2 is not None:
+                with open(pdf_path, 'rb') as pdf_file:
+                    reader = PyPDF2.PdfReader(pdf_file)
+                    return len(reader.pages)
+        except Exception:
+            pass
+        try:
+            import fitz  # type: ignore
+            doc = fitz.open(str(pdf_path))
+            n = doc.page_count
+            doc.close()
+            return n
+        except Exception:
+            pass
+        return 0
+
     def convert_pdf_to_text(self, pdf_path: Path, engine: str = "pypdf2", keep_pages: bool = True) -> Tuple[bool, int, str]:
         """Convert PDF to text content using selected engine.
 
@@ -116,13 +186,19 @@ class PDFToMarkdownConverter:
         # Default to PyPDF2
         return self._extract_with_pypdf2(pdf_path)
 
-    def _ocr_with_tesseract(self, pdf_path: Path, ocr_lang: str = "eng", poppler_path: str = "", tesseract_path: str = "", dpi: int = 300) -> Tuple[bool, int, str]:
-        """OCR image-only PDFs using Tesseract via pdf2image.
+    def _ocr_with_tesseract(self, pdf_path: Path, ocr_lang: str = "eng", poppler_path: str = "", tesseract_path: str = "", dpi: int = 300,
+                             dpi_fallbacks: List[int] | None = None, timeout_seconds: int = 120, chunk_size: int = 25, prefer_poppler: bool = False) -> Tuple[bool, int, str]:
+        """OCR PDFs using Tesseract with robust rasterization (Poppler preferred, PyMuPDF fallback),
+        DPI fallbacks, chunked processing, and timeouts to reduce memory pressure.
 
-        poppler_path: Required on Windows unless Poppler is on PATH
-        tesseract_path: Optional explicit path to tesseract binary when not on PATH
-        ocr_lang: Language(s) for OCR, e.g., 'eng', 'jpn', or 'eng+jpn'
-        dpi: Rasterization DPI for page images
+        - poppler_path: Explicit Poppler bin; auto-detected if empty on Windows
+        - tesseract_path: Optional explicit path to tesseract binary when not on PATH
+        - ocr_lang: Languages for OCR (e.g., 'eng', 'jpn', or 'eng+jpn')
+        - dpi: Primary rasterization DPI
+        - dpi_fallbacks: Additional DPIs to try if rasterization fails
+        - timeout_seconds: Timeout for Poppler rasterization per chunk
+        - chunk_size: Number of pages per rasterization chunk
+        - prefer_poppler: If True, try Poppler first when available
         """
         # Import pytesseract
         try:
@@ -155,65 +231,143 @@ class PDFToMarkdownConverter:
             except Exception as e:
                 return False, 0, f"pdf2image not available: {e}"
 
-        # Allow environment overrides
+        # Allow environment overrides and auto-detection for Poppler
+        if not poppler_path:
+            poppler_path = self._detect_poppler_bin("")
         if not poppler_path:
             poppler_path = os.environ.get("POPPLER_PATH", "")
         if not tesseract_path:
             tesseract_path = os.environ.get("TESSERACT_PATH", "")
 
-        # Rasterize PDF pages via Poppler (preferred) or PyMuPDF fallback
-        images = None
-        raster_error = None
-        try:
-            convert_kwargs = {"dpi": dpi}
-            if poppler_path:
-                convert_kwargs["poppler_path"] = poppler_path
-            images = convert_from_path(str(pdf_path), **convert_kwargs)
-        except Exception as e:
-            raster_error = e
-            images = None
+        # Prepare DPIs to try
+        dpi_candidates: List[int] = [dpi]
+        if dpi_fallbacks:
+            for d in dpi_fallbacks:
+                if isinstance(d, int) and d > 0 and d not in dpi_candidates:
+                    dpi_candidates.append(d)
 
-        if images is None:
-            # Try PyMuPDF (fitz) + Pillow rendering fallback (no Poppler needed)
+        # Count pages to enable chunking
+        total_pages = self._count_pages(pdf_path)
+        if total_pages <= 0:
+            total_pages = 0  # Unknown; still attempt until a chunk fails
+
+        # Try to load optional libs for fitz/Pillow
+        fitz = None  # type: ignore
+        Image = None  # type: ignore
+        try:
+            import fitz as _fitz  # type: ignore
+            fitz = _fitz
+        except Exception:
             try:
-                try:
-                    import fitz  # type: ignore
-                except Exception:
-                    os.system("pip install pymupdf > nul 2>&1" if os.name == 'nt' else "pip install pymupdf > /dev/null 2>&1")
-                    import fitz  # type: ignore
-                try:
-                    from PIL import Image  # type: ignore
-                except Exception:
-                    os.system("pip install Pillow > nul 2>&1" if os.name == 'nt' else "pip install Pillow > /dev/null 2>&1")
-                    from PIL import Image  # type: ignore
-
-                doc = fitz.open(str(pdf_path))
-                images = []
-                # Scale factor approximated from DPI (default pixmap is ~72 DPI)
-                zoom = dpi / 72.0
-                mat = fitz.Matrix(zoom, zoom)
-                for page in doc:
-                    pix = page.get_pixmap(matrix=mat, alpha=False)
-                    mode = "RGB" if pix.n == 3 else "L"
-                    img = Image.frombytes(mode, [pix.width, pix.height], pix.samples)
-                    images.append(img)
-                doc.close()
-            except Exception as e2:
-                return False, 0, f"Failed to rasterize PDF pages (Poppler/PyMuPDF): {raster_error or ''} / {e2}"
-
-        # OCR pages
+                os.system("pip install pymupdf > nul 2>&1" if os.name == 'nt' else "pip install pymupdf > /dev/null 2>&1")
+                import fitz as _fitz  # type: ignore
+                fitz = _fitz
+            except Exception:
+                fitz = None
         try:
-            page_texts = []
-            for idx, img in enumerate(images, 1):
+            from PIL import Image as _Image  # type: ignore
+            Image = _Image
+        except Exception:
+            try:
+                os.system("pip install Pillow > nul 2>&1" if os.name == 'nt' else "pip install Pillow > /dev/null 2>&1")
+                from PIL import Image as _Image  # type: ignore
+                Image = _Image
+            except Exception:
+                Image = None
+
+        # Determine engine order
+        engines: List[str] = []
+        if prefer_poppler and poppler_path:
+            engines = ["poppler", "fitz"]
+        else:
+            engines = ["fitz", "poppler"] if fitz else (["poppler"] if poppler_path else [])
+            if fitz and poppler_path and not engines:
+                engines = ["fitz", "poppler"]
+        if not engines:
+            engines = ["poppler"]
+
+        # Pre-open fitz document if needed
+        fitz_doc = None
+        if "fitz" in engines and fitz is not None:
+            try:
+                fitz_doc = fitz.open(str(pdf_path))
+            except Exception:
+                fitz_doc = None
+
+        # Iterate chunks and DPIs
+        page_texts: List[str] = []
+        current_page_index = 1
+        processed_pages = 0
+        max_pages = total_pages if total_pages > 0 else 10000
+
+        while current_page_index <= max_pages:
+            start_page = current_page_index
+            end_page = min(current_page_index + max(1, int(chunk_size)) - 1, max_pages)
+
+            images = None
+            last_errors: List[str] = []
+            for engine_name in engines:
+                for dpi_try in dpi_candidates:
+                    try:
+                        if engine_name == "poppler":
+                            convert_kwargs = {"dpi": dpi_try, "first_page": start_page, "last_page": end_page, "timeout": timeout_seconds}
+                            if poppler_path:
+                                convert_kwargs["poppler_path"] = poppler_path
+                            images = convert_from_path(str(pdf_path), **convert_kwargs)
+                        elif engine_name == "fitz" and fitz_doc is not None and Image is not None:
+                            images = []
+                            zoom = dpi_try / 72.0
+                            mat = fitz.Matrix(zoom, zoom)
+                            for page_number in range(start_page - 1, end_page):
+                                if page_number >= fitz_doc.page_count:
+                                    break
+                                page = fitz_doc.load_page(page_number)
+                                pix = page.get_pixmap(matrix=mat, alpha=False)
+                                mode = "RGB" if pix.n == 3 else "L"
+                                img = Image.frombytes(mode, [pix.width, pix.height], pix.samples)
+                                images.append(img)
+                        else:
+                            continue
+                        if images is not None and len(images) > 0:
+                            break
+                    except Exception as e:
+                        last_errors.append(f"{engine_name}@{dpi_try}: {e}")
+                        images = None
+                if images is not None and len(images) > 0:
+                    break
+
+            if images is None or len(images) == 0:
+                if total_pages == 0:
+                    break
+                err_msg = "; ".join(last_errors) if last_errors else "Unknown rasterization error"
+                if fitz_doc is not None:
+                    try:
+                        fitz_doc.close()
+                    except Exception:
+                        pass
+                return False, processed_pages, f"Failed to rasterize pages {start_page}-{end_page}: {err_msg}"
+
+            for local_index, img in enumerate(images, 0):
+                page_number = start_page + local_index
                 try:
                     txt = pytesseract.image_to_string(img, lang=ocr_lang)
                 except Exception as e:
-                    txt = f"[OCR error on page {idx}: {e}]"
-                page_texts.append(f"\n--- Page {idx} ---\n\n{txt.strip()}\n")
-            full_text = "\n".join(page_texts)
-            return True, len(images), full_text
-        except Exception as e:
-            return False, 0, f"Tesseract OCR failed: {e}"
+                    txt = f"[OCR error on page {page_number}: {e}]"
+                page_texts.append(f"\n--- Page {page_number} ---\n\n{txt.strip()}\n")
+                processed_pages += 1
+
+            current_page_index = end_page + 1
+            if total_pages == 0 and len(images) < max(1, int(chunk_size)):
+                break
+
+        if fitz_doc is not None:
+            try:
+                fitz_doc.close()
+            except Exception:
+                pass
+
+        full_text = "\n".join(page_texts)
+        return True, processed_pages if processed_pages > 0 else len(page_texts), full_text
 
     def _is_list_like(self, line: str) -> bool:
         stripped = line.lstrip()
@@ -352,7 +506,8 @@ class PDFToMarkdownConverter:
         return markdown_content
 
     def convert(self, pdf_path, output_dir=None, project_name=None, engine: str = "pypdf2", reflow: bool = False, keep_pages: bool = True, suffix: str = "",
-                enable_ocr_fallback: bool = False, ocr_lang: str = "eng", tesseract_path: str = "", poppler_path: str = "", ocr_dpi: int = 300):
+                enable_ocr_fallback: bool = False, ocr_lang: str = "eng", tesseract_path: str = "", poppler_path: str = "", ocr_dpi: int = 300,
+                ocr_dpi_fallbacks: str = "", ocr_timeout: int = 120, ocr_chunk_size: int = 25, prefer_poppler: bool = False, md_only: bool = False):
         """Main conversion method"""
         
         pdf_path = Path(pdf_path)
@@ -387,14 +542,40 @@ class PDFToMarkdownConverter:
         
         # Convert PDF to text (or OCR)
         if engine.lower() == 'ocr':
-            success, pages, text_content = self._ocr_with_tesseract(pdf_path, ocr_lang=ocr_lang, poppler_path=poppler_path, tesseract_path=tesseract_path, dpi=ocr_dpi)
+            dpi_fallback_list: List[int] = []
+            try:
+                if isinstance(ocr_dpi_fallbacks, str) and ocr_dpi_fallbacks.strip():
+                    dpi_fallback_list = [int(x.strip()) for x in ocr_dpi_fallbacks.split(',') if x.strip().isdigit()]
+            except Exception:
+                dpi_fallback_list = []
+            success, pages, text_content = self._ocr_with_tesseract(
+                pdf_path,
+                ocr_lang=ocr_lang,
+                poppler_path=poppler_path,
+                tesseract_path=tesseract_path,
+                dpi=ocr_dpi,
+                dpi_fallbacks=dpi_fallback_list,
+                timeout_seconds=ocr_timeout,
+                chunk_size=ocr_chunk_size,
+                prefer_poppler=prefer_poppler,
+            )
         else:
             success, pages, text_content = self.convert_pdf_to_text(pdf_path, engine=engine, keep_pages=keep_pages)
 
         if not success:
             if enable_ocr_fallback:
                 print("Primary extraction failed; attempting OCR fallback...")
-                success, pages, text_content = self._ocr_with_tesseract(pdf_path, ocr_lang=ocr_lang, poppler_path=poppler_path, tesseract_path=tesseract_path, dpi=ocr_dpi)
+                success, pages, text_content = self._ocr_with_tesseract(
+                    pdf_path,
+                    ocr_lang=ocr_lang,
+                    poppler_path=poppler_path,
+                    tesseract_path=tesseract_path,
+                    dpi=ocr_dpi,
+                    dpi_fallbacks=[],
+                    timeout_seconds=ocr_timeout,
+                    chunk_size=ocr_chunk_size,
+                    prefer_poppler=prefer_poppler,
+                )
             if not success:
                 return False, f"❌ Error converting PDF: {text_content}"
         
@@ -409,14 +590,25 @@ class PDFToMarkdownConverter:
 
         if enable_ocr_fallback and engine.lower() != 'ocr' and _looks_empty(text_content):
             print("Text appears empty; attempting OCR fallback...")
-            success, pages, text_content = self._ocr_with_tesseract(pdf_path, ocr_lang=ocr_lang, poppler_path=poppler_path, tesseract_path=tesseract_path, dpi=ocr_dpi)
+            success, pages, text_content = self._ocr_with_tesseract(
+                pdf_path,
+                ocr_lang=ocr_lang,
+                poppler_path=poppler_path,
+                tesseract_path=tesseract_path,
+                dpi=ocr_dpi,
+                dpi_fallbacks=[],
+                timeout_seconds=ocr_timeout,
+                chunk_size=ocr_chunk_size,
+                prefer_poppler=prefer_poppler,
+            )
             if reflow:
                 text_content = self.reflow_text(text_content, keep_page_markers=keep_pages)
 
         # Save text version
         try:
-            with open(txt_output, 'w', encoding='utf-8') as f:
-                f.write(text_content)
+            if not md_only:
+                with open(txt_output, 'w', encoding='utf-8') as f:
+                    f.write(text_content)
         except Exception as e:
             return False, f"❌ Error saving text file: {str(e)}"
         
@@ -435,11 +627,10 @@ class PDFToMarkdownConverter:
 Pages processed: {pages}
 Content length: {len(text_content)} characters
 Files created:
-   - Text: {txt_output}
-   - Markdown: {md_output}
+{'' if md_only else f'   - Text: {txt_output}\n'}   - Markdown: {md_output}
 
 Preview:
-{text_content[:300]}{"..." if len(text_content) > 300 else ""}
+{text_content[:300]}{'...' if len(text_content) > 300 else ''}
 """
         
         return True, success_msg
@@ -458,7 +649,12 @@ def main():
     parser.add_argument('--tesseract-path', default=os.environ.get('TESSERACT_PATH', ''), help='Path to tesseract binary (optional)')
     parser.add_argument('--poppler-path', default=os.environ.get('POPPLER_PATH', ''), help='Path to Poppler bin directory (Windows)')
     parser.add_argument('--ocr-dpi', type=int, default=300, help='Rasterization DPI for OCR (higher = slower, more accurate)')
-    parser.add_argument('--version', action='version', version=f'PDF to Markdown Converter v1.2')
+    parser.add_argument('--ocr-dpi-fallbacks', default='', help='Comma-separated fallback DPIs, e.g., "250,200,150"')
+    parser.add_argument('--ocr-timeout', type=int, default=120, help='Timeout in seconds for rasterization per chunk (Poppler)')
+    parser.add_argument('--ocr-chunk-size', type=int, default=25, help='Number of pages per OCR chunk to limit memory use')
+    parser.add_argument('--prefer-poppler', action='store_true', help='Prefer Poppler for rasterization when available')
+    parser.add_argument('--md-only', action='store_true', help='Generate only Markdown output (skip .txt)')
+    parser.add_argument('--version', action='version', version=f'PDF to Markdown Converter v1.3')
     
     args = parser.parse_args()
     
@@ -505,7 +701,12 @@ def main():
         ocr_lang=args.ocr_lang,
         tesseract_path=args.tesseract_path,
         poppler_path=args.poppler_path,
-        ocr_dpi=args.ocr_dpi
+        ocr_dpi=args.ocr_dpi,
+        ocr_dpi_fallbacks=args.ocr_dpi_fallbacks,
+        ocr_timeout=args.ocr_timeout,
+        ocr_chunk_size=args.ocr_chunk_size,
+        prefer_poppler=args.prefer_poppler,
+        md_only=args.md_only
     )
     
     print("\n" + "="*50)
@@ -513,18 +714,19 @@ def main():
     
     if not success:
         sys.exit(1)
-
+    
 if __name__ == "__main__":
     # If no arguments provided, show usage
     if len(sys.argv) == 1:
         print(f"""
-🔧 Universal PDF to Markdown Converter v1.2
+🔧 Universal PDF to Markdown Converter v1.3
 
 Usage Examples:
     python pdf_to_markdown_converter.py "document.pdf"
     python pdf_to_markdown_converter.py "document.pdf" "output_folder"
     python pdf_to_markdown_converter.py "document.pdf" "output_folder" --project=ProjectName
-    python pdf_to_markdown_converter.py "document.pdf" --engine=pdfminer --reflow --suffix reflow
+    python pdf_to_markdown_converter.py "document.pdf" --engine=pdfminer --reflow --suffix reflow --md-only
+    python pdf_to_markdown_converter.py "document.pdf" --engine=ocr --ocr-dpi 300 --ocr-dpi-fallbacks 250,200,150 --ocr-chunk-size 25 --prefer-poppler --md-only
 
 Features:
     ✅ Converts PDF to both text and markdown
@@ -534,6 +736,7 @@ Features:
     ✅ Creates organized output structure
     ✅ Supports project tagging
     ✅ Safe filename generation
+    ✅ Robust OCR with Poppler/PyMuPDF, DPI fallbacks, chunking, and timeouts
     ✅ Error handling and validation
 
 For help: python pdf_to_markdown_converter.py --help
