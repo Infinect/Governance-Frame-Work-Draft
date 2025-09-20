@@ -3,6 +3,23 @@ title: フェーズ2 アクションプラン（Primary Document 詳細化）
 date: 2025-09-16
 ---
 
+## 進捗チェックリスト（Phase 2）
+- [x] 1) Primary Document v0.1 草案（6.1〜6.13 配置＋主要箇条書き）
+  - [x] 6.1 非規範の明示（Informative）
+  - [x] 6.2 用語・記法（ToIP Glossary参照／BCP14原文記載）
+  - [x] 6.11 DID/DID URL 識別方針の明記
+  - [x] 6.13 CD一覧（概要＋各CDの目的・範囲を追記）
+  - [x] 6.13 IEA（Inclusion/Equitability/Accessibility）CDの行を追加（ID/DID TBD）
+- [x] 2) Controlled Documents 一覧と拡張方針
+  - [x] docs/primary/controlled-documents.md 初稿（CD-01〜CD-11、責任/頻度/ステータス/概要）
+  - [x] PD 6.11 抜粋による拡張・変更管理ポリシーの要点を記載
+  - [x] PD 6.13 との相互リンク挿入（PD→目録、目録→PD）
+- [ ] 3) 目的・範囲・原則・基本要件（詳細化メモ）
+  - [x] notes/research.md に各3〜5項目のメモを追記（日本法前提/APPI等・非機能要件含む）
+- [x] 4) ベンチマーク対応クロスウォーク（簡易）
+  - [x] docs/primary/crosswalk.md 作成（vLEI＋Yomaで≥10項目の対応付け）
+  - [x] SGFの主要要件を追加（可能なら）
+
 ## 目的／背景
 `plan/master-plan` のフェーズ2目標（目的・範囲・原則・基本要件の明文化、Primary Documentの作成、Controlled Documents（CD）の一覧と拡張方針の整理）を、実行可能なアクションに分解する。
 

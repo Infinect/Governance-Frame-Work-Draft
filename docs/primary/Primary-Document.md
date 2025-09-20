@@ -114,7 +114,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 - **PD-GR-03**: 参加組織は最低年1回のガバナンスレビューを受け、結果をGoverning Authorityへ報告する（SHOULD）。
 - **PD-GR-04**: VC発行・検証に使用するシステムでは、暗号鍵管理、監査ログ、データレジデンシーをCD-06（Technical Requirements）で定義する水準以上に維持する（MUST）。
 - **PD-GR-05**: 重大インシデント（例: VC不正発行、鍵漏えい）は24時間以内にAdministering Authorityへ報告し、72時間以内に影響評価と暫定対策を共有する（MUST）。
-- **PD-GR-06**: 利害関係者からの苦情・紛争はCD-08（Operational Policies）で定義するプロセスに従い処理し、解決状況を追跡する（SHOULD）。
+- **PD-GR-06**: 利害関係者からの苦情・紛争はCD-04（Governance Requirements）で定義するプロセスに従い処理し、解決状況を追跡する（SHOULD）。
 
 - **PD-GR-07**: 本コミュニティに適用される行動規範（Code of Conduct）を定め、すべての参加者に周知・遵守させる（MUST）。
 
@@ -157,26 +157,26 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 | ID | タイトル | 現行（保管場所） | DID URL | 管理責任 | 更新頻度 | ステータス |
 | --- | --- | --- | --- | --- | --- | --- |
 | CD-01 | Glossary | docs/CD-01_glossary.md | [TBD] | Administering Authority | 四半期ごと | Draft |
-| CD-02 | Governance Requirements | docs/templates/CD-04_governance-requirements_template.md | [TBD] | Governing Authority | 半期ごと | Planned |
-| CD-03 | Business Requirements | plan/phase2/action-plan.md（移行予定） | [TBD] | Administering Authority | 半期ごと | In Development |
-| CD-04 | Trust Assurance Framework | docs/guideline/ToIP-Trust-Assurance-and-Certification-Controlled-Document-Template-V10-2021-10-19_reflow.md（テンプレート） | [TBD] | Conformity Assessment Body | 年次 | Planned |
-| CD-05 | Risk Assessment & Mitigation | plan/phase1/benchmarks.md（ドラフトベース） | [TBD] | Risk Management Lead | 半期ごと | Planned |
+| CD-02 | Risk Assessment & Mitigation | plan/phase1/benchmarks.md（ドラフトベース） | [TBD] | Risk Management Lead | 半期ごと | Planned |
+| CD-03 | Trust Assurance and Certification | docs/guideline/ToIP-Trust-Assurance-and-Certification-Controlled-Document-Template-V10-2021-10-19_reflow.md（テンプレート） | [TBD] | Conformity Assessment Body | 年次 | Planned |
+| CD-04 | Governance Requirements | docs/templates/CD-04_governance-requirements_template.md | [TBD] | Governing Authority | 半期ごと | Planned |
+| CD-05 | Business Requirements | plan/phase2/action-plan.md（移行予定） | [TBD] | Administering Authority | 半期ごと | In Development |
 | CD-06 | Technical Requirements | （新規作成予定） | [TBD] | Technical Architecture Lead | 四半期ごと | Planned |
-| CD-07 | Operational Policies | （新規作成予定） | [TBD] | Administering Authority | 半期ごと | Planned |
-| CD-08 | Trust Registry Policy | （新規作成予定） | [TBD] | Trust Registry Operator | 半期ごと | Planned |
+| CD-07 | Information Trust Requirements | （新規作成予定） | [TBD] | Security & Privacy Lead | 半期ごと | Planned |
+| CD-08 | Inclusion, Equitability, and Accessibility Requirements | （新規作成予定） | [TBD] | Administering Authority | 年次 | Planned |
 | CD-09 | Legal Agreements | （新規作成予定） | [TBD] | Legal Counsel | 年次 | Planned |
-| CD-10 | Ecosystem Crosswalk & Benchmarks | plan/phase1/benchmarks.md（派生予定） | [TBD] | Administering Authority | 年次 | Planned |
+| CD-10 | Extension Guide | （新規作成予定） | [TBD] | Administering Authority | 年次 | Planned |
 
-備考: DID URL欄はPD v1.0公開時に一括で登録し、各CDの恒久リンクをGoverning Authorityが管理する。
+備考: DID URL欄はPD v1.0公開時に一括で登録し、各CDの恒久リンクをGoverning Authorityが管理する。詳細目録・拡張方針は `docs/primary/controlled-documents.md` を参照。
 
 各CDの目的・範囲（概要）:
 - CD-01 Glossary: 用語の定義・統一、ToIP Core/Governance/GF固有用語の統合管理。
-- CD-02 Governance Requirements: ガバナンス文書群（定款/規程/ルール）の参照と要求事項。
-- CD-03 Business Requirements: 業務要件・価値交換・持続可能性・インセンティブ設計の方針。
-- CD-04 Trust Assurance Framework: 保障/認証枠組、保証レベル、証拠、信頼マーク方針。
-- CD-05 Risk Assessment & Mitigation: リスク識別・分析・対応策、更新サイクルと責任。
+- CD-02 Risk Assessment & Mitigation: リスク識別・分析・対応策、更新サイクルと責任。
+- CD-03 Trust Assurance and Certification: 保障/認証枠組、保証レベル、証拠、（該当時）認証/トラストマーク。
+- CD-04 Governance Requirements: ガバナンス文書群（定款/規程/ルール）、意思決定機関、苦情/紛争処理。
+- CD-05 Business Requirements: 業務要件・価値交換・持続可能性・インセンティブ設計の方針。
 - CD-06 Technical Requirements: 技術的相互運用要件（DID、エンドポイント、スキーマ、テスト等）。
-- CD-07 Operational Policies: 運用ポリシー（オンボーディング、監査、苦情/紛争、サポートなど）。
-- CD-08 Trust Registry Policy: トラストレジストリの登録・公開・検証・監査の方針。
+- CD-07 Information Trust Requirements: 情報セキュリティ、可用性、完全性、機密性、プライバシー要件。
+- CD-08 Inclusion, Equitability, and Accessibility Requirements: 包摂性・公平性・アクセシビリティ要件。
 - CD-09 Legal Agreements: 法的合意文書の構成、適用対象、執行・制裁、IP/機密/競争法配慮。
-- CD-10 Ecosystem Crosswalk & Benchmarks: 外部GF/標準との対応表、ベンチマーク比較と注記。
+- CD-10 Extension Guide: 学歴VC・資格VCなど拡張GF/CDの作成・承認手順。
