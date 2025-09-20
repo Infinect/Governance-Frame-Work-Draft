@@ -35,7 +35,7 @@ date: 2025-09-16
 - 正式公開URL: https://infinect-inc.jp/
 - 連絡先: contact@example.com（暫定）
 - 公告/開示に関する基本方針: [tbd]
-- LEI（該当時）: [tbd]←金融決済事業者領域の規定の為、削除で良いか？
+- LEI（該当時）: [tbd]
 - 本PDのDID URL: [tbd]
 - 公開方針（推奨）:
   - ガバナンス用マイクロサイトに PD/CD の HTML と PDF を併載し、一括ダウンロード（ZIP）を提供する。
