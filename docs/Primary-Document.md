@@ -35,7 +35,7 @@ date: 2025-09-16
 - 正式公開URL: https://infinect-inc.jp/
 - 連絡先: contact@example.com（暫定）
 - 公告/開示に関する基本方針: [tbd]
-- LEI（該当時）: [tbd]
+- LEI（該当時）: [tbd]←金融決済事業者領域の規定の為、削除で良いか？
 - 本PDのDID URL: [tbd]
 - 公開方針（推奨）:
   - ガバナンス用マイクロサイトに PD/CD の HTML と PDF を併載し、一括ダウンロード（ZIP）を提供する。
@@ -56,7 +56,7 @@ date: 2025-09-16
 6.7 適用範囲（Scope）
 - 対象: VC の発行・提示・検証・失効/一時停止、Trust Registry の管理、監査プロセス
 - 対象外（当面）: 給与明細、学歴VC、資格VC（将来拡張の可能性あり）
-- 前提/依存: 個人情報保護法（APPI）等の日本法遵守、W3C VC と OID4VCI/VP の採用
+- 前提/依存: 個人情報保護法（APPI）等の日本法遵守、W3C VC の採用.OID4VCI/VPの採用[tbd]　
 - 主要ロール: Issuer, Verifier, Holder/Wallet（Agent）Provider, Trust Registry Operator, Auditor
 - 主要アーティファクト: DID/DID Document, Credential/Presentation プロファイル, Schema/Trust Registry エントリ, 監査ログ/証跡
 
@@ -75,7 +75,7 @@ date: 2025-09-16
 6.9 原則（Principles）
 - 本人同意と目的限定
 - プライバシー・バイ・デザインとデータ最小化
-- 相互運用性（W3C VC、OID4VCI/VPの活用）
+- 相互運用性（W3C VCの活用。OID4VCI/VPの活用[tbd]）
 - 透明性とアカウンタビリティ
 - セキュリティ・バイ・デザインと相応の安全対策
 - 参考: Principles of SSI（ToIP承認原則）
@@ -125,7 +125,7 @@ date: 2025-09-16
   - 各改定には連番のリビジョン番号（整数）を MUST 付与する（内部管理用途）。
 
 - DID/DID URL 方針（雛形）
-  - 各リリースは DID ドキュメントに係留し、版別アーティファクトは DID URL のパス/クエリで解決可能とする。
+  - 各リリースは DID ドキュメントに係留し、版別アーティファクトは DID URL のパス/クエリで解決可能とする。[tbd]
   - 安定版 DID URL は最新承認版に解決し、版別 DID URL は不変の履歴スナップショットに解決する。
 
 - 変更管理フロー
