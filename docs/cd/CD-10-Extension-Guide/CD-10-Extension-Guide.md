@@ -5,105 +5,83 @@ status: draft
 ---
 
 
-# Using this Template（テンプレの使い方）
-本テンプレは ToIP ガイドラインに準拠し、あらゆる CD に一般化して利用できるよう設計している。以下は「任意/該当時のみ」のセクションを含む（必要に応じて削除可）。
-- 角括弧 <こうしたフィールド> は記入・置換する
-- 「（任意）」表記のセクションは対象CDに応じて採用する
-
-# Document Information（任意）
-- バージョン: <0.1>
-- 連絡先（Contact）: <email@example.org>
-- 作成者（Author）: <name>
-- 貢献者（Contributors）: <name(s)>
-
 # 1. 目的（Purpose）
-この文書は ToIP メタモデルに準拠した Controlled Document（CD）の共通テンプレートである。各 CD（例：CD-02/03/04/05/06/07/08/09）の目次雛形作成および本文整備の基盤として用いる。
+本ドキュメントは、ベースGFに対して新たに「プラグイン」される拡張GF/CDの策定・承認・登録・有効化/無効化・通知の手順と要件を定義する。ToIP Governance Metamodel §6.12 の拡張モデルに準拠し、PD 6.12（Extensions）に整合する。
 
 # 2. 適用範囲（Scope）
-本テンプレートは当該エコシステムにおける CD 全般へ適用される。個別 CD で追加・削除が必要なセクションは、整合性を維持しつつ調整すること。
+- 対象：ベースGF（本エコシステム）に対して承認を必要とする拡張GF/CD（例：学歴VC GF、資格VC GF 等）。
+- 本CDは拡張の作成者、審査者、登録運用者に適用され、他CD（CD-03/04/06/07/09）との整合を要求する。
 
-## 2.1 統治ロール（Governed Roles）（任意）
-当該 CD により統治されるロールを列挙する。
-
-## 2.2 その他の利害関係者（Other Relying Parties）（任意）
-トランジティブ・トラスト等、関連する利害関係者を列挙する。
-
-## 2.3 統治プロセス（Governed Processes）（任意）
-当該 CD の対象となる主要プロセスを列挙する。
-
-## 2.4 アーティファクト（Artifacts）（任意）
-関連するクレデンシャル型、レジストリ、レポジトリ等を列挙する。
-
-# 3. 用語・定義（Terms and Definitions）
-- 用語の正は `docs/CD-01_glossary.md` とし、初出時に英語原語を括弧併記する（例：適合性評価（Conformity Assessment））。
-- 外部規格に由来する用語は出典を明記する（例：ToIP、vLEI、Sovrin、法令等）。
-
-## 3.1 RFC 2119（任意／適用時に記載）
-本ドキュメントにおけるキーワード「MUST」「MUST NOT」「REQUIRED」「SHALL」「SHALL NOT」「SHOULD」「SHOULD NOT」「RECOMMENDED」「MAY」「OPTIONAL」は RFC 2119 に従って解釈される。
+# 3. 用語・定義 + RFC 2119
+- 用語の正本は `docs/CD-01_glossary.md`。必要に応じ英語原語を併記する。
+- 本文で用いられる RFC 2119/8174 のキーワードは大文字表記の場合に規範的に解釈される。
 
 # 4. 役割と責任（Roles and Responsibilities）
-この CD に関与する主要ロールと責任を定義する。ロール名称は ToIP Metamodel の概念と整合させる。
-- 例：ガバナンス機関（Governing Authority）
-- 例：発行者（Issuer）
-- 例：検証者（Verifier）
-- 例：保持者（Holder）
-- 例：監査機関（Conformity Assessment Body）
+- ガバナンス機関（Governing Authority）：拡張GFの最終承認/却下、公開、重大変更/無効化の決定。
+- 運用事務局（Administering Authority）：申請の受付/トリアージ、レビュー調整、トラストレジストリ運用、通知の実施。
+- 拡張提案者（Extension GF Proposer）：拡張CD/影響分析/適合証拠の提出、是正対応。
+- 適合性評価主体（Conformity Assessment Body）：必要に応じて審査/評価/監査証跡の確認（CD-03 参照）。
+- トラストレジストリ運用者（Trust Registry Operator）：登録/有効化/無効化の技術手続きの実行と記録。
 
 # 5. 要件（Requirements）
-当該 CD が規定する要求事項を列挙する。優先度/拘束力ごとに区分する。
-## 5.1 必須要件（Mandatory Requirements）
-- [REQ-001] ...
-- [REQ-002] ...
-## 5.2 推奨要件（Recommended Requirements）
-- [REC-001] ...
-## 5.3 適合証拠の例（Evidence Examples）
-- 例：運用記録、署名付きポリシー、システムログ、第三者報告書 等
+本章は ToIP §6.12 および PD 6.12 に基づく拡張GFの統治要件を定義する。
 
-# 6. レベル・オブ・アシュアランス（Level of Assurance）（任意）
-LOA を採用する場合、適用レベルと権威ある参照元を記載する。
-## 6.1 権威ある参照（Authoritative Source）（任意）
-ISO 29115、NIST 800-63-3、DIACC、eIDAS 等の参照元と適用方法を記述する。
+## 5.1 承認要件（Approval Requirements）
+- [EG-1.1] [MUST] 拡張GFの承認にあたり、承認基準（対象範囲、適用ロール、依存標準、相互運用要件、法令適合、リスク管理、運用能力）を定義する（出典: `docs/guideline/ToIP-Governance-Metamodel-Specification-Companion-Guide-V10-2021-12-21_reflow.md` §6.12; `docs/primary/Primary-Document.md` 6.12）。
+- [EG-1.2] [MUST] 拡張提案には、影響分析（既存CDへの影響、互換性/移行方針）、適合証拠、KPI/品質指標、リリース計画、撤回/ロールバック計画を含める（出典: PD 6.12、6.11）。
+- [EG-1.3] [SHOULD] 外部標準（例：ISO、OIDF、W3C等）との整合性と差分表を提示する。
 
-# 7. トラスト・クリテリア（Trust Criteria）（任意）
-ガバナンスの MUST（Mandates）から導出される評価可能な基準の体系を記載する。
-## 7.1 ガバナンス要件クリテリア（Governance Requirement Criteria）（任意）
-## 7.2 司法管轄クリテリア（Jurisdictional Criteria）（任意）
-## 7.3 産業クリテリア（Industry Criteria）（任意）
-## 7.4 一般的情報信頼クリテリア（GAITC）（任意）
+## 5.2 承認プロセス（Approval Process）
+- [EG-2.1] [MUST] 申請→トリアージ→レビュー→決定→公開のプロセスを定義し、責任者・SLA・判断基準を明示する（出典: PD 6.12, 6.11）。
+- [EG-2.2] [MUST] 承認決定はガバナンス機関が行い、検証可能な証跡（署名/DID）を発行する（PD 6.11）。
+- [EG-2.3] [SHOULD] 公開レビュー期間およびコメント処理手順を設定する。
 
-# 8. 監査・適合性評価（Conformity Assessment）
-適合性評価の対象、評価方法、頻度、責任者、エビデンス要求を記載する。必要に応じて ToIP TAF/Assurance Levels とブリッジする。
+## 5.3 登録・有効化・無効化（Registration, Activation, Deactivation）
+- [EG-3.1] [MUST] 承認済み拡張GFをトラストレジストリに登録する。登録項目には少なくともID、タイトル、バージョン、ステータス（申請中/承認/有効/無効）、発効日、管轄、責任者、参照URL/DID URL、関連CDを含める（出典: ToIP §6.12）。
+- [EG-3.2] [MUST] 有効化/無効化の手順、判断基準、実施責任者、所要時間/通知猶予を定義する（出典: ToIP §6.12）。
+- [EG-3.3] [MAY] 緊急無効化の迅速手順（セーフティバルブ）を定める。
 
-# 9. トラスト・アシュアランス・プロセス（Trust Assurance Processes）（任意）
-スキームの選択とプロセスを必要に応じて定義する。
-## 9.1 スキーム（Scheme）
-契約/合意、誓約、自己宣言、監査人アテステーション、認証、トラストマーク等
-## 9.2 監督ガバナンス（Oversight Governance）
-## 9.3 統治される当事者のプロセス（Governed Party Processes）
-## 9.4 監査人プロセス（Auditor Processes）
-## 9.5 認定機関プロセス（Audit Accreditor Processes）
-## 9.6 認証機関プロセス（Certification Body Processes）
-## 9.7 トラストマークのプロセス（Trust Mark Processes）
+## 5.4 通知（Notification to Trust Community）
+- [EG-4.1] [MUST] 拡張GFの有効化/無効化時には、対象と媒体（公式サイト、メールリスト、レジストリの変更フィード、リリースノート）、通知タイミングを定義し、信頼コミュニティへ通知する（出典: ToIP §6.12; PD 6.12）。
+- [EG-4.2] [SHOULD] 影響評価と移行ガイダンスを同時に公開する。
 
-# 10. リスクと統制（Risks and Controls）
-適用範囲に関わる主要リスク、影響、緩和策/統制をマッピングする。
-- リスク識別子、リスクの説明、影響度/発生可能性、対応統制（要件との対応表が望ましい）
+## 5.5 適合証拠の例（Evidence Examples）
+- 承認基準適合チェックリスト、レビュー記録、決裁記録（署名/DID）。
+- トラストレジストリの登録エントリ、公開アナウンス、リリースノート。
+- 影響分析、試験結果（相互運用/セキュリティ/プライバシー）、ロールバック計画。
 
-# 11. レビュー/変更管理（Review and Change Management）
-版管理、改定トリガー、レビュー責任を定める。以下は例。
+# 6. 監査・適合性評価（Conformity Assessment）
+- CD-03（Trust Assurance and Certification）と整合し、必要に応じてスキーム/適合レベル/証拠要求を定義する。
 
-| バージョン | 日付       | 作成/改定者 | 変更概要 |
-|------------|------------|-------------|----------|
-| 0.1        | 2025-09-16 | TBD         | 初版（テンプレート適用） |
+# 7. レビュー/変更管理（Review and Change Management）
+- PD 6.11（変更管理）に準拠して `changelog.md` を維持する。拡張GFの重大変更は公開レビューと周知を実施する。
 
-# 12. 参考・出典（References）
-- ToIP Governance Metamodel（Companion Guide 含む）: `docs/guideline/ToIP-Governance-Metamodel-Specification-Companion-Guide-V10-2021-12-21_reflow.md`
-- ToIP TAF/TCM 関連: `docs/guideline/ToIP-Trust-Assurance-and-Certification-Controlled-Document-Template-V10-2021-10-19_reflow.md`
-- vLEI EGF 関連（一次参照がある場合）: `docs/samples/vlei/`
-- 補完参照：`docs/samples/sovrin/`, `docs/samples/Yoma/`
+# 8. 参考・相互参照（References & Cross-References）
+- 詳細な出典は `docs/cd/CD-10-Extension-Guide/references.md` を参照。
+- 相互参照：PD 6.11/6.12、CD-03（TAF）、CD-04（Governance Requirements）、CD-06（Technical Requirements）、CD-07（Information Trust Requirements）、CD-09（Legal Agreements）。
 
-# 13. 付録（Appendices）（任意）
-必要に応じて、テンプレート表、対応表、詳細手順などを付録として配置する。
+# 9. 通知チャネルとSLA（Placeholders）
+- 通知チャネル（例）：公式サイト、メーリングリスト、Trust Registry 変更フィード、RSS/Atom、リリースノート。
+- 通知SLA（例）：
+  - 有効化通知：承認から X 営業日以内（案: 3営業日）
+  - 無効化通知：決定から X 時間以内（案: 24時間）、緊急時は即時
+  - 影響評価/移行ガイダンスの併載（案: 必須）
 
+# 付録A. Trust Registry 登録項目テンプレート（Appendix）
+以下は拡張GFを登録する際の推奨テンプレートである（最小項目）。
 
+| Field | Description |
+| --- | --- |
+| Extension ID | 一意ID（例: EG-YYYY-NNN） |
+| Title | 拡張GF/CDの名称 |
+| Version | 版番号（SemVer推奨） |
+| Status | 申請中 / 承認 / 有効 / 無効 |
+| Effective Date | 発効日 |
+| Jurisdiction | 管轄法域（例: JP） |
+| Owner/Contact | 責任組織・連絡先 |
+| DID/DID URL | 識別子（ドラフトではTBD可） |
+| Related CDs | 影響/参照するCD（例: CD-03/04/06/07/09） |
+| Approval Record | 決裁記録（署名/DID）への参照 |
+| Publication URL | 公開リンク（リリースノート等） |
+| Change Log Ref | 変更履歴の参照 |
 

@@ -21,7 +21,7 @@ status: working
 | CD-07 | Information Trust Requirements | [TBD] | Security & Privacy Lead | Semiannual | Planned | セキュリティ、可用性、完全性、機密性、プライバシー要件 | （template TBD） |
 | CD-08 | Inclusion, Equitability, and Accessibility Requirements | [TBD] | Administering Authority | Annual | Planned | 包摂性・公平性・アクセシビリティ要件 | （template TBD） |
 | CD-09 | Legal Agreements | [TBD] | Legal Counsel | Annual | Planned | 法的合意の構成、適用対象、執行・制裁、IP/機密/競争法配慮 | （template TBD） |
-| CD-10 | Extension Guide | [TBD] | Administering Authority | Annual | Planned | 拡張GF/CDの作成・承認・登録・通知の手順 | （template TBD） |
+| CD-10 | Extension Guide | [TBD] | Administering Authority | Annual | Draft | 拡張GF/CDの作成・承認・登録・通知の手順 | docs/cd/CD-10-Extension-Guide/CD-10-Extension-Guide.md |
 
 備考:
 - 各CDはPD 6.11の変更管理ポリシーに従いバージョン管理され、各版はDID URLで識別する（MUST）。

@@ -4,23 +4,19 @@ date: 2025-09-20
 ---
 
 ## TODO（Phase 3）
-- [ ] Wave 0（週1〜2）：初期スキャフォールドと骨子
-  - [x] PowerShellブートストラップで `docs/cd/` に CD-02/06/07 を生成
-  - [ ] CD-02-10 の MUST/SHOULD をガイドラインから抽出（出典併記）
-  - [ ] CD-02 のリスクカテゴリと更新トリガの骨子作成
-- [ ] Wave 1（週3〜6）：CD-06／CD-07 草案完成
-  - [ ] CD-06 技術要件（DID/DID文書/エンドポイント/スキーマ/試験/SLA）
-  - [ ] CD-07 情報信頼要件（可用性/完全性/機密性/プライバシー/監査）
-  - [ ] クロスウォーク更新（Fit/Gap）と用語のGlossary反映
-- [ ] Wave 2（週7〜10）：CD-03／CD-04 草案
-  - [ ] CD-03 TAF（保証レベル/証拠/評価プロセス/トラストマーク検討）
-  - [ ] CD-04 ガバナンス要件（意思決定/苦情・紛争/規程類）
-- [ ] Wave 3（週11〜14）：CD-09／CD-05 草案
-  - [ ] CD-09 法的合意（適用対象/執行/責任/相互参照/Glossary参照）
-  - [ ] CD-05 ビジネス要件（持続可能性/価値交換/インセンティブ）
-- [ ] Wave 4（週15〜18）：CD-08／CD-10 草案
-  - [ ] CD-08 IEA（定義/測定/更新サイクル/ベストプラクティス参照）
-  - [ ] CD-10 拡張ガイド（承認/登録/有効化/無効化/通知）
+- [x] ① すべてのCD：ガイドラインから該当箇所抜き出し（出典併記）
+- [x] ② すべてのCD：ベンチマーク（vLEI/SGF/Yoma）該当箇所抜き出し
+- [x] ③ 優先順位順の各CD草案作成
+  - [x] CD-06 Technical Requirements
+  - [x] CD-07 Information Trust Requirements
+  - [x] CD-03 Trust Assurance and Certification
+  - [x] CD-04 Governance Requirements
+  - [x] CD-09 Legal Agreements
+  - [x] CD-05 Business Requirements
+  - [x] CD-02 Risk Assessment & Mitigation
+  - [x] CD-08 Inclusion, Equitability, and Accessibility
+  - [x] CD-10 Extension Guide
+- [ ] ④ CD間の整合性の確認（クロスウォーク更新／相互参照整備）
 - [ ] 付随タスク（継続）
   - [ ] `docs/primary/controlled-documents.md` の Owner/頻度/Status 同期
   - [ ] レビューIssue/ラベル運用（CD-XX, MUST, SHOULD, Legal, Security, TAF）
@@ -54,8 +50,8 @@ date: 2025-09-20
 
 ## 各CDの共通メソドロジ（①〜⑤の具体化）
 1) フォルダ作成（雛形配置）
-   - `docs/cd/CD-XX/` を作成し、`index.md` に最小フロントマター（title/date/status）を付与。
-   - 共通テンプレ `docs/templates/CD-XX_template.md` をベースに章立てを配置。
+   - `docs/cd/CD-XX-<Name>/` を作成し、本文ファイルは `CD-XX-<Name>.md` とする（例：`CD-06-Technical-Requirements/CD-06-Technical-Requirements.md`）。
+   - テンプレは CD専用テンプレ（存在すれば）を優先し、なければ共通 `docs/templates/CD-XX_template.md` を使用。テンプレ側の YAML フロントマターは除去し、本ファイルに最小フロントマター（title/date/status）を付与。
 2) ガイドライン抽出（MUST/SHOULDの網羅）
    - 本書でいう「ガイドライン」は以下の内部ファイル群を指す（必要に応じ追加）。出典は相対パスで併記すること。
      - `docs/guideline/ToIP-Risk-Assessment-Companion-Guide-V10-2021-08-24_reflow.md`
@@ -78,21 +74,38 @@ date: 2025-09-20
 6) クロスチェックとレビュー
    - `docs/primary/crosswalk.md` の Fit/Gap を更新。Issueベースでレビュー→反映。
 
+## 共通作業指示（CD-07方式の適用）
+- ① 一般要件の作成（ガイドライン/ベンチマーク統合）
+  - ToIP系ガイドラインの規範文（MUST/SHOULD）を抽出し、各CDの 5.x（要件）に統合。
+  - 参照例（CD-07）: `docs/cd/CD-07-Information-Trust-Requirements/guideline-extract.md`、`CD-07（vLEI）.md`、`CD-07（Yoma）.md`
+- ② 日本法整合の拡充（重点チェック項目）
+  - 当該CDに関係する日本法の論点を章として明示（CD-07では第6章）。
+  - 参照例（CD-07 第6章）: APPI、越境移転、電子署名法、労働関連法、電気通信事業法（外部送信/通信の秘密）、番号法、学歴・資格情報。
+  - `docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md` の第6章構成を雛形として流用し、各CDの文脈に合わせて調整。
+- ③ 弁護士レビュー用の問い集（レビュー観点の標準化）
+  - 法務レビューで確認すべき質問を「法務レビューのための問い」節として整備（CD-07では第11章）。
+  - 参照例（CD-07 第11章）: APPI・越境移転・電通法・番号法・学歴/資格等に対応する問いの粒度と書式。
+- 付録（任意）
+  - VC活用により充足容易な要件と、追加の手続/契約/UIが必要な要件のマトリクスを付録に整理（CD-07 第12章 12.1）。
+  - 参照例: `docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md` の付録マトリクスの列構成（要件ID/概要/VCで充足容易/追加手続など）。
+
 ## ディレクトリ構成（提案）
 ```
 docs/
   cd/
-    CD-02/
-      index.md
+    CD-06-Technical-Requirements/
+      CD-06-Technical-Requirements.md
       references.md   # 出典の相対パスと適用箇所
       changelog.md    # 変更履歴（PD 6.11準拠）
-    CD-03/
-      index.md
+    CD-07-Information-Trust-Requirements/
+      CD-07-Information-Trust-Requirements.md
+      references.md
+      changelog.md
     ...
 ```
 
 ## 成果物と受け入れ基準（各CD共通）
-- 成果物：`docs/cd/CD-XX/index.md`（最小フロントマター、本文、参考/出典、変更履歴）
+- 成果物：`docs/cd/CD-XX-<Name>/CD-XX-<Name>.md`（最小フロントマター、本文、参考/出典、変更履歴）
 - 受け入れ基準：
   - 章立てがテンプレに準拠し、MUST/SHOULD が識別され、各規範文に出典（相対パス＋見出し）が併記されている。
   - 適合証拠/評価方法（該当時）が示され、CD-03（TAF）と整合。
@@ -116,26 +129,60 @@ docs/
 
 ## 実行用コマンド（Windows/PowerShell 例）
 ```powershell
-# CDフォルダを作成し、テンプレから index.md を初期化
+# CDフォルダを作成し、テンプレから本文を初期化（CD-XX-Name/CD-XX-Name.md）
 $cds = @('CD-02','CD-03','CD-04','CD-05','CD-06','CD-07','CD-08','CD-09','CD-10')
+$slugMap = @{
+  'CD-02' = 'Risk-Assessment-and-Mitigation'
+  'CD-03' = 'Trust-Assurance-and-Certification'
+  'CD-04' = 'Governance-Requirements'
+  'CD-05' = 'Business-Requirements'
+  'CD-06' = 'Technical-Requirements'
+  'CD-07' = 'Information-Trust-Requirements'
+  'CD-08' = 'Inclusion-Equitability-and-Accessibility'
+  'CD-09' = 'Legal-Agreements'
+  'CD-10' = 'Extension-Guide'
+}
+$titleMap = @{
+  'CD-02'='Risk Assessment & Mitigation'
+  'CD-03'='Trust Assurance and Certification'
+  'CD-04'='Governance Requirements'
+  'CD-05'='Business Requirements'
+  'CD-06'='Technical Requirements'
+  'CD-07'='Information Trust Requirements'
+  'CD-08'='Inclusion, Equitability, and Accessibility'
+  'CD-09'='Legal Agreements'
+  'CD-10'='Extension Guide'
+}
+$templateMap = @{
+  'CD-02' = '.\docs\templates\CD-02_risk-assessment_template.md'
+  'CD-03' = '.\docs\templates\CD-03_trust-assurance_template.md'
+  'CD-04' = '.\docs\templates\CD-04_governance-requirements_template.md'
+  'CD-05' = '.\docs\templates\CD-05_business-requirements_template.md'
+  'CD-06' = '.\docs\templates\CD-06_technical-requirements_template.md'
+  'CD-07' = '.\docs\templates\CD-07_information-trust-requirements_template.md'
+  'CD-08' = '.\docs\templates\CD-08_inclusion-equitability-accessibility_template.md'
+  'CD-09' = '.\docs\templates\CD-09_legal-agreements_template.md'
+  'CD-10' = '.\docs\templates\CD-XX_template.md'
+}
+
 New-Item -ItemType Directory -Force -Path .\docs\cd | Out-Null
 foreach ($cd in $cds) {
-  $dir = ".\docs\cd\$cd"
+  $slug = $slugMap[$cd]
+  $dir = ".\docs\cd\$cd-$slug"
   New-Item -ItemType Directory -Force -Path $dir | Out-Null
-  $title = switch ($cd) {
-    'CD-02' { 'Risk Assessment & Mitigation' }
-    'CD-03' { 'Trust Assurance and Certification' }
-    'CD-04' { 'Governance Requirements' }
-    'CD-05' { 'Business Requirements' }
-    'CD-06' { 'Technical Requirements' }
-    'CD-07' { 'Information Trust Requirements' }
-    'CD-08' { 'Inclusion, Equitability, and Accessibility' }
-    'CD-09' { 'Legal Agreements' }
-    'CD-10' { 'Extension Guide' }
-  }
-  $front = "---`n" + "title: $cd $title`n" + "date: $(Get-Date -Format yyyy-MM-dd)`n" + "status: draft`n" + "---`n" 
-  $tmpl = Get-Content .\docs\templates\CD-XX_template.md -Raw
-  ($front + "`n" + $tmpl) | Out-File -Encoding utf8 -Force "$dir\index.md"
+
+  $title = $titleMap[$cd]
+  $front = "---`n" + "title: $cd $title`n" + "date: $(Get-Date -Format yyyy-MM-dd)`n" + "status: draft`n" + "---`n"
+
+  $tplPath = $templateMap[$cd]
+  $tmpl = Get-Content $tplPath -Raw
+  # テンプレ側の YAML フロントマターを除去
+  $tmplNoFront = [regex]::Replace($tmpl, '^---\r?\n[\s\S]*?\r?\n---\r?\n', '', 'Singleline')
+
+  # 本文ファイルの出力
+  ($front + "`n" + $tmplNoFront) | Out-File -Encoding utf8 -Force "$dir\$cd-$slug.md"
+
+  # 付随ファイル
   "# References`n" | Out-File -Encoding utf8 -Force "$dir\references.md"
   "# Changelog`n`n- $(Get-Date -Format yyyy-MM-dd): Draft initialized" | Out-File -Encoding utf8 -Force "$dir\changelog.md"
 }
