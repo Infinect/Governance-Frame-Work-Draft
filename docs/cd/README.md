@@ -51,3 +51,35 @@ date: 2025-09-22
   - Changelog: [changelog.md](./CD-10-Extension-Guide/changelog.md)
 
 
+
+## クロスウォークと相互参照（進捗トラッキング）
+
+- クロスウォーク: 各CDの変更後に [crosswalk.md](../primary/crosswalk.md) の Fit/Gap を更新。
+- 相互参照: 各CDから PD 該当節・他CDへのリンクを整備。
+- 出典: 各フォルダの `references.md` に出典URL/相対パスを集約。
+
+### チェックリスト
+
+- [ ] CD-02 Risk Assessment & Mitigation — Crosswalk / 相互参照 / 出典
+- [x] CD-03 Trust Assurance and Certification — Crosswalk / 相互参照 / 出典
+- [x] CD-04 Governance Requirements — Crosswalk / 相互参照 / 出典
+- [x] CD-05 Business Requirements — Crosswalk / 相互参照 / 出典
+- [x] CD-06 Technical Requirements — Crosswalk / 相互参照 / 出典
+- [x] CD-07 Information Trust Requirements — Crosswalk / 相互参照 / 出典
+- [ ] CD-08 Inclusion, Equitability, and Accessibility — Crosswalk / 相互参照 / 出典
+- [x] CD-09 Legal Agreements — Crosswalk / 相互参照 / 出典
+- [ ] CD-10 Extension Guide — Crosswalk / 相互参照 / 出典
+
+最終更新: 2025-09-23
+
+### 優先対応（Wave 1）
+
+#### CD-06 Technical Requirements — 具体タスク
+- [x] Crosswalk: `../primary/crosswalk.md` に技術要件の Fit/Gap を反映
+- [x] 相互参照: PD 6.9/6.10/6.11、CD-03/07 への参照を本文に追加
+- [x] 出典整備: `./CD-06-Technical-Requirements/references.md` を充実
+
+#### CD-07 Information Trust Requirements — 具体タスク
+- [x] Crosswalk: `../primary/crosswalk.md` に情報信頼要件の Fit/Gap を反映
+- [x] 相互参照: PD 6.9/6.10/6.11、CD-03/06/09 への参照を本文に追加
+- [x] 出典整備: `./CD-07-Information-Trust-Requirements/references.md` を充実

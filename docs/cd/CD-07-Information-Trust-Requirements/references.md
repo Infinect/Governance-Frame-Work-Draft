@@ -5,6 +5,7 @@
 - `docs/guideline/ToIP-Risk-Assessment-Companion-Guide-V10-2021-08-24_reflow.md`
 - `docs/guideline/ToIP-Governance-Metamodel-Specification-Companion-Guide-V10-2021-12-21_reflow.md`
 - `docs/guideline/Issuer-Requirements-Guide-V001-2024-01-30_reflow.md`
+ - PD cross-references: `docs/primary/Primary-Document.md`（§6.9/6.10/6.11）、`docs/primary/controlled-documents.md`
 
 ## Benchmarks
 - vLEI: `docs/samples/vlei/2025-04-16_vlei-egf-v30-vlei-ecosystem-information-trust-policies-2024_v12_final_reflow.md`

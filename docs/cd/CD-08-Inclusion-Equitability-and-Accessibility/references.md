@@ -4,6 +4,7 @@
 - `docs/guideline/ToIP-Governance-Metamodel-Specification-Companion-Guide-V10-2021-12-21_reflow.md`
 - `docs/guideline/ToIP-Trust-Criteria-Matrix-Companion-Guide-V10-2021-10-19_reflow.md`
 - `docs/guideline/Issuer-Requirements-Guide-V001-2024-01-30_reflow.md`
+ - PD cross-references: `docs/primary/Primary-Document.md`（§6.9/6.10/6.11）、`docs/primary/controlled-documents.md`
 
 ## Benchmarks / Samples
 - Sovrin (Master/Primary): `docs/samples/sovrin/Sovrin-Utility-Governance-Framework-Primary-Document-V31_reflow.md`

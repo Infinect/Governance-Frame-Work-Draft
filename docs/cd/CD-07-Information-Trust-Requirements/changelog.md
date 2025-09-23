@@ -10,3 +10,4 @@
   - Added VC holder-control and selective disclosure benefits to Purpose and 5.2
   - Added Appendix 12: VC-enabled compliance matrix
   - Marked provisional completion of CD-07 draft
+ - 2025-09-23: Crosswalk rows added to `docs/primary/crosswalk.md`; added PD/CD cross-references; updated references

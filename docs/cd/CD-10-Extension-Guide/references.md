@@ -1,6 +1,7 @@
 # References
 
 - ToIP Governance Metamodel Specification Companion Guide v1.0 — §6.12 Extensions
+- PD cross-references: `docs/primary/Primary-Document.md`（§6.11/6.12）、`docs/primary/controlled-documents.md`
   - `docs/guideline/ToIP-Governance-Metamodel-Specification-Companion-Guide-V10-2021-12-21_reflow.md` §6.12
 - Primary Document（PD） v0.1 — §6.11 Revisions, §6.12 Extensions
   - `docs/primary/Primary-Document.md` 6.11, 6.12

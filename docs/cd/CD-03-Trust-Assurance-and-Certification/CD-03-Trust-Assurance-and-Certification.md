@@ -127,6 +127,14 @@ PD 6.11（変更管理）に準拠し、`changelog.md` を維持する。
 - [MUST] 少なくとも年1回、本CDとスキームの見直しを実施し、法令・標準・関連CDの改定時には臨時改訂を行う。
 - [SHOULD] `docs/primary/crosswalk.md` の Fit/Gap を更新し、他CD（CD-02/04/06/07/09）との整合を確認する。
 
+相互参照（Cross-References）:
+- PD 6.9（原則）: 透明性・保証の原則と整合。
+- PD 6.10（一般要件）: 監査可能性、SLA、鍵/セキュリティ統制に関する最低基準と整合。
+- PD 6.11（変更管理）: スキーム/プロファイル/TCMの版管理、公開、通知。
+- CD-04（Governance）: 苦情/異議/公開/民主性の要件。
+- CD-06（Technical）/CD-07（Information Trust）: 証拠（ログ/設定/契約等）の技術・運用要件の根拠。
+- CD-09（Legal）: 契約・同意・越境移転等の法的根拠と条項。
+
 # 8. 参考・出典（References）
 - ガイドライン抽出: `docs/cd/CD-03-Trust-Assurance-and-Certification/guideline-extract.md`
 - TAC Template: `docs/guideline/ToIP-Trust-Assurance-and-Certification-Controlled-Document-Template-V10-2021-10-19_reflow.md`

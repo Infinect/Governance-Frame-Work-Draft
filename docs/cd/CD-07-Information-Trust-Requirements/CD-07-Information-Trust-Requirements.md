@@ -126,6 +126,14 @@ CD-02（Risk Assessment & Mitigation）で管理するリスクカテゴリに�
 # 9. レビュー/変更管理
 PD 6.11（変更管理）に準拠し、`changelog.md` を維持する。少なくとも年1回の見直しと、重大な法令・標準の改定時の臨時改訂を行う。
 
+相互参照（Cross-References）:
+- PD 6.9（原則）: 合法性、最小開示、保証の原則と整合。
+- PD 6.10（一般要件）: 監査ログ、鍵/セキュリティ統制、インシデント通知基準に整合。
+- PD 6.11（変更管理）: 版管理、公開、通知、`changelog.md` の維持。
+- CD-03（TAF）: 適合証拠/監査、評価方法、保証レベル。
+- CD-06（Technical）: 署名検証、失効/ステータス、ログの技術的実装。
+- CD-09（Legal）: 同意、契約、越境移転、委託/再委託の契約条項。
+
 # 10. 参考・出典（References）
 詳細な出典は `docs/cd/CD-07-Information-Trust-Requirements/references.md` を参照。
  - ToIP TCM/関連: `docs/guideline/ToIP-Trust-Criteria-Matrix-Companion-Guide-V10-2021-10-19_reflow.md`

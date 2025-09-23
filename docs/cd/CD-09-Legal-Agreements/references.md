@@ -21,3 +21,4 @@ Cross-References
 - CD-06 Technical Requirements: `docs/cd/CD-06-Technical-Requirements/CD-06-Technical-Requirements.md`
 - CD-07 Information Trust Requirements: `docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md`
 - PD 6.11 変更管理: `docs/Primary-Document.md`
+ - PD cross-references: `docs/primary/Primary-Document.md`（§6.9/6.10/6.11）、`docs/primary/controlled-documents.md`

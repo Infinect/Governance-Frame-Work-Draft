@@ -5,6 +5,7 @@
 - Trust Criteria Matrix Companion: `docs/guideline/ToIP-Trust-Criteria-Matrix-Companion-Guide-V10-2021-10-19_reflow.md`
 - TAC CD Template: `docs/guideline/ToIP-Trust-Assurance-and-Certification-Controlled-Document-Template-V10-2021-10-19_reflow.md`
 - Risk Assessment Companion: `docs/guideline/ToIP-Risk-Assessment-Companion-Guide-V10-2021-08-24_reflow.md`
+ - PD cross-references: `docs/primary/Primary-Document.md`（§6.9/6.10/6.11）、`docs/primary/controlled-documents.md`
 
 ## Benchmarks
 - vLEI Technical Requirements (Part 1 KERI Infrastructure): `docs/samples/vlei/2025-04-16_vlei-egf-v30-technical-requirements-part-1-keri-infrastructure-2024_v13_final_reflow.md`
@@ -18,3 +19,4 @@
 - DIDComm v2
 - W3C Status List 2021
 - W3C Web Content Accessibility Guidelines (WCAG)
+ - ISO/IEC 27001（適合証拠の参照用）

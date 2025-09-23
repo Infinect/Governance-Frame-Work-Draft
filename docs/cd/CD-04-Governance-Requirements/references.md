@@ -1,6 +1,9 @@
 # References
 
 - ToIP Governance Metamodel Companion Guide (Reflow)
+- Yoma Governance Requirements (Reflow): `docs/samples/Yoma/Governance_Requirements_YomaRules_InterimGF_v1_Mar22docx_reflow.md`
+- vLEI Governance Requirements (Reflow): `docs/samples/vlei/2022-12-16_vlei-egf-v30-governance-requirements_v10-final_reflow.md`
+- PD cross-references: `docs/primary/Primary-Document.md`（§6.9/6.10/6.11/6.13）、`docs/primary/controlled-documents.md`
   - `docs/guideline/ToIP-Governance-Metamodel-Specification-Companion-Guide-V10-2021-12-21_reflow.md`
   - 注: §5.1（アドレス可能性/識別子）、§6.11（Revisions/変更管理）、§6.13（Controlled Documents スケジュール）
 

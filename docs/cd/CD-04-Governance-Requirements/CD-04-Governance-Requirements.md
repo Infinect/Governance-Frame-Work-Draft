@@ -98,6 +98,15 @@ CD-02（Risk Assessment & Mitigation）で管理するリスクカテゴリに�
 # 8. レビュー/変更管理
 PD 6.11（変更管理）に準拠し、`changelog.md` を維持する。重大な改定時には公開レビュー手順（募集/期間/対応表）を運用する。
 
+相互参照（Cross-References）:
+- PD 6.9（原則）: 透明性・代表性・最小開示・保証の原則。
+- PD 6.10（一般要件）: 行動規範、監査可能性、インシデント通知、SLA参照。
+- PD 6.11（変更管理）: 文書の版管理、公開、通知、相互参照の維持。
+- PD 6.13（文書目録）: Controlled Documents 一覧と識別子管理。
+- CD-03（TAF）: 苦情/制裁/是正、適合性評価・マーク運用の整合。
+- CD-06/07（技術/情報信頼）: 統治プロセスに組み込むべきセキュリティ/プライバシー統制の根拠。
+- CD-09（Legal）: 契約、同意、越境移転、委託/再委託の条項設計。
+
 # 9. 参考・出典（References）
 詳細な出典は `docs/cd/CD-04-Governance-Requirements/references.md` を参照。
 - ToIP Governance Metamodel: `docs/guideline/ToIP-Governance-Metamodel-Specification-Companion-Guide-V10-2021-12-21_reflow.md`
