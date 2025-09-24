@@ -1,6 +1,6 @@
 ---
 title: ガバナンス・フレームワーク（ToIP準拠）運用README
-date: 2025-09-09
+date: 2025-09-24
 ---
 
 ## 概要
@@ -55,65 +55,91 @@ date: 2025-09-09
 - マスタープラン：`plan/master-plan`
 - フェーズ1 計画：`plan/phase1/action-plan.md`
 - ベンチマーク一覧：`plan/phase1/benchmarks.md`
+- PD 詳細化計画：`plan/phase2/primary-document-plan.md`
+- 法的レビュー準備：`plan/phase4/legal-review-prep-plan.md`
+- レビュー概要：`review/legal-review-overview.md`
 - 参考リンク/原典対応：`notes/links.md`
 
-## ディレクトリ構造（最終設計図）
+## 現況のディレクトリ構造
 ```text
 .
+├─ converted/
 ├─ docs/
+│  ├─ cd/
+│  │  ├─ CD-02-Risk-Assessment-and-Mitigation/
+│  │  ├─ CD-03-Trust-Assurance-and-Certification/
+│  │  ├─ CD-04-Governance-Requirements/
+│  │  ├─ CD-05-Business-Requirements/
+│  │  ├─ CD-06-Technical-Requirements/
+│  │  ├─ CD-07-Information-Trust-Requirements/
+│  │  ├─ CD-08-Inclusion-Equitability-and-Accessibility/
+│  │  ├─ CD-09-Legal-Agreements/
+│  │  └─ CD-10-Extension-Guide/
+│  │
+│  │  (各CD配下に `*-guideline-extract.md`, `references.md`, `changelog.md` 等)
+│  │
+│  │  README: `docs/cd/README.md`
+│  ├─ CD-01_glossary.md
+│  ├─ guideline/
+│  │  ├─ terms-definitions/
+│  │  ├─ ToIP-* reflow MD
+│  │  └─ Issuer Requirements reflow MD
 │  ├─ primary/
 │  │  ├─ Primary-Document.md
-│  │  └─ homepage.md
-│  ├─ controlled-documents/
-│  │  ├─ CD-01_glossary.md
-│  │  ├─ CD-02_risk-assessment.md
-│  │  ├─ CD-03_trust-assurance-and-certification.md
-│  │  ├─ CD-04_governance-requirements.md
-│  │  ├─ CD-05_business-requirements.md
-│  │  ├─ CD-06_technical-requirements.md
-│  │  ├─ CD-07_information-trust-requirements.md
-│  │  ├─ CD-08_inclusion-equitability-accessibility.md
-│  │  ├─ CD-09_legal-agreements.md
-│  │  └─ CD-10_extension-guide.md
-│  ├─ annexes/
-│  │  ├─ templates/
-│  │  │  └─ CD-XX_template.md
-│  ├─ guideline/
-│  │  ├─ ToIP-Governance-Metamodel-Specification-Companion-Guide-V1.0-2022-12-21.pdf
-│  │  ├─ ToIP-Governance-Metamodel-Specification-Companion-Guide-V10-2022-12-21_reflow.md
-│  │  └─ examples/
-│  └─ samples/
-│     └─ 2023-08-30_vlei-egf-v3.0-primary-document-_v1.1-final (1).pdf
-├─ converted/
-│  └─ YYYY-MM-DD_<source>_reflow.md
+│  │  ├─ controlled-documents.md
+│  │  ├─ crosswalk.md
+│  │  ├─ PD-ToIP-Compliance-Checklist.md
+│  │  └─ PD-ToIP-Gap-Report.md
+│  ├─ Primary-Document.md
+│  ├─ samples/
+│  │  ├─ sovrin/
+│  │  ├─ vlei/
+│  │  └─ Yoma/
+│  └─ templates/
+│     ├─ CD-02_risk-assessment_template.md
+│     ├─ CD-03_trust-assurance_template.md
+│     ├─ CD-04_governance-requirements_template.md
+│     ├─ CD-05_business-requirements_template.md
+│     ├─ CD-06_technical-requirements_template.md
+│     ├─ CD-07_information-trust-requirements_template.md
+│     ├─ CD-08_inclusion-equitability-accessibility_template.md
+│     ├─ CD-09_legal-agreements_template.md
+│     └─ CD-XX_template.md
+├─ images/
+│  └─ CDs-relationship.png
 ├─ notes/
 │  ├─ links.md
 │  ├─ research.md
 │  └─ 職歴証明VC_エコシステム全体像.md
+├─ pdfdocs/
+│  ├─ sorvin/
+│  ├─ ToIPdoc/
+│  ├─ vlei/
+│  └─ Yoma/
 ├─ plan/
 │  ├─ master-plan
 │  ├─ phase1/
 │  │  ├─ action-plan.md
 │  │  ├─ benchmarks.md
-│  │  └─ deliverables.md
+│  │  └─ controlled-docs-templates-plan.md
 │  ├─ phase2/
-│  │  ├─ outline.md
-│  │  └─ deliverables.md
+│  │  ├─ action-plan.md
+│  │  ├─ pd-detailing-plan.md
+│  │  ├─ pd-requirements-checklist.md
+│  │  ├─ pd-service-info-list.md
+│  │  └─ primary-document-plan.md
 │  ├─ phase3/
-│  │  ├─ cd-outline.md
-│  │  └─ deliverables.md
+│  │  ├─ action-plan.md
+│  │  └─ crosswalk-plan.md
 │  └─ phase4/
-│     ├─ legal-review-plan.md
-│     └─ deliverables.md
+│     └─ legal-review-prep-plan.md
+├─ review/
+│  ├─ cd-07-requirements-matrix.md
+│  ├─ cd-09-requirements-matrix.md
+│  └─ legal-review-overview.md
 ├─ scripts/
-│  ├─ pdf_to_markdown_converter.py
-│  └─ tools/
-│     └─ README.md
-├─ .github/
-│  ├─ workflows/
-│  │  └─ link-check.yml
-│  └─ ISSUE_TEMPLATE/
-│     └─ doc-review.yml
+│  ├─ glossary_compile.py
+│  └─ pdf_to_markdown_converter.py
 ├─ LICENSE
 └─ README.md
 ```
@@ -124,7 +150,7 @@ date: 2025-09-09
 - フロントマターは最小（`title`, `date`）。`date` はPCのシステム日付を採用。
 - PDFなどの一次資料は `docs/` 以下に保存し、必要に応じて `converted/` にMarkdown（reflow）を生成。
 - 命名例:
-  - テンプレ: `docs/annexes/templates/CD-XX_template.md`
+  - テンプレ: `docs/templates/CD-XX_template.md`
   - 用語集: `docs/CD-01_glossary.md`
   - 変換Markdown: `converted/YYYY-MM-DD_<source>_reflow.md`
 
@@ -142,13 +168,13 @@ date: 2025-09-09
 
 ### 例1: ガイドラインPDFの変換
 ```powershell
-# 入力: docs\guideline\*.pdf → 出力: converted\*_reflow.md（.txtも併産）
-python .\scripts\pdf_to_markdown_converter.py "docs\guideline\ToIP-Governance-Metamodel-Specification-Companion-Guide-V1.0-2022-12-21.pdf" "converted" --project=GF --engine=pdfminer --reflow --suffix reflow
+# 入力: pdfdocs\ToIPdoc\*.pdf → 出力: converted\*_reflow.md（.txtも併産）
+python .\scripts\pdf_to_markdown_converter.py "pdfdocs\ToIPdoc\ToIP-Governance-Metamodel-Specification-Companion-Guide-V1.0-2021-12-21.pdf" "converted" --project=GF --engine=pdfminer --reflow --suffix reflow
 ```
 
 ### 例2: サンプルPDFの変換
 ```powershell
-python .\scripts\pdf_to_markdown_converter.py "docs\samples\2023-08-30_vlei-egf-v3.0-primary-document-_v1.1-final (1).pdf" "converted" --project=GF --engine=pdfminer --reflow --suffix reflow
+python .\scripts\pdf_to_markdown_converter.py "pdfdocs\vlei\2023-08-30_vlei-egf-v3.0-primary-document-_v1.1-final (1).pdf" "converted" --project=GF --engine=pdfminer --reflow --suffix reflow
 ```
 
 - 変換後: `converted/` に `*_reflow.md`（および `.txt`）が生成されます。
@@ -161,4 +187,6 @@ python .\scripts\pdf_to_markdown_converter.py "docs\samples\2023-08-30_vlei-egf-
 ## 参照
 - `plan/phase1/action-plan.md`（タスク/受け入れ基準）
 - `plan/phase1/benchmarks.md`（優先度A/B/C、抽出項目）
+- `plan/phase2/primary-document-plan.md`（PD詳細化の進め方）
+- `review/legal-review-overview.md`（法的レビューの概要）
 - `notes/links.md`（原典URL・変換ファイル対応表）

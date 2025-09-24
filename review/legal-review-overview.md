@@ -47,7 +47,7 @@ Primary Document内で各CDの必須要綱を設定する必要があり、抜�
   - ガバナンス: 変更管理、バージョニング、公開レジストリの透明性、苦情・紛争対応の導線
 
 - 参照（相対パス）
-  - PD: [docs/primary/Primary-Document.md](https://github.com/JarrySand/governance-framework/blob/main/docs/primary/Primary-Document.md)（6.9/6.10/6.11/6.13）
+  - PD: [docs/primary/Primary-Document.md](https://github.com/JarrySand/governance-framework/blob/main/docs/primary/Primary-Document.md)（§9/§10/§11/§13）
 
 
 ## 5. 対象CDと全体における位置づけ
