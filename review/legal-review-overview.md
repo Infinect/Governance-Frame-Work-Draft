@@ -10,7 +10,7 @@ status: draft
   - a. 一般要件（他ガイドライン等から抽出）の過不足
   - b. 日本法準拠のための特殊要件の明確化
   - c. DID/VC 実装により容易に満たせる特殊要件／追加手続が必要な特殊要件の識別（例：VCによりサービスプロバイダーが個人情報を扱わなくなることで緩和される点など。）
-- レビューの成果は、該当CD本文・`references.md`・`changelog.md` に反映し、`docs/primary/crosswalk.md` の Fit/Gap に同期します。
+- レビューの成果は、該当CD本文・`references.md`・`changelog.md` に反映し、[docs/primary/crosswalk.md](https://github.com/JarrySand/governance-framework/blob/main/docs/primary/crosswalk.md) の Fit/Gap に同期します。
 
 ## 2. エコシステムの範囲と関係者
 - 想定関係者と役割（主体とサービス提供者を区分）
@@ -47,12 +47,20 @@ Primary Document内で各CDの必須要綱を設定する必要があり、抜�
   - ガバナンス: 変更管理、バージョニング、公開レジストリの透明性、苦情・紛争対応の導線
 
 - 参照（相対パス）
-  - PD: `docs/primary/Primary-Document.md`（6.9/6.10/6.11/6.13）
+  - PD: [docs/primary/Primary-Document.md](https://github.com/JarrySand/governance-framework/blob/main/docs/primary/Primary-Document.md)（6.9/6.10/6.11/6.13）
+  - CD-07: [docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md](https://github.com/JarrySand/governance-framework/blob/main/docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md)
+  - CD-09: [docs/cd/CD-09-Legal-Agreements/CD-09-Legal-Agreements.md](https://github.com/JarrySand/governance-framework/blob/main/docs/cd/CD-09-Legal-Agreements/CD-09-Legal-Agreements.md)
 
-## 5. 今回レビューの観点（a/b/c）
+## 5. 対象CDと全体における位置づけ
 - 対象CDの位置づけ
+  - 図（法務観点でのControlled Documentの位置づけ）
+  
+  ![Controlled Documents relationship (legal view)](../images/CDs-relationship.png)
+  
   - CD-07（Information Trust Requirements）: 情報の信頼確保に関する一般要件（セキュリティ/プライバシー/監査）を、発行・提示・検証プロセスに沿って規定。
   - CD-09（Legal Agreements）: エコシステムにおける契約・規約の骨子および法的要件（責任、準拠法/管轄、監査権限、紛争対応など）を整理。
+
+## 6. 今回レビューの観点（a/b/c）
 - a. 一般要件の過不足
   - ToIP各種ガイドラインから抽出した規範文（MUST/SHOULD/SHALL等）の網羅性・整合性の確認。
 - b. 日本法準拠の特殊要件
@@ -61,7 +69,7 @@ Primary Document内で各CDの必須要綱を設定する必要があり、抜�
   - 例：発行者検証・失効/ステータス確認は実装で担保可能（DID-OK）。本人同意の適法性表示、外部送信のUI/記録は運用・契約対応が必要（DID-GAP）。
 - 具体的な要件一覧と判定は、各CDの要件マトリクスで提示します（付録B参照）。
 
-## 6. オープン論点サマリー（質問票ダイジェスト）
+## 7. オープン論点サマリー（質問票ダイジェスト）
 - 準拠法・管轄・ADRの組み合わせと条項骨子（裁判/仲裁/調停の選択と基準）。
 - 責任制限（直接/間接、上限、除外：データ侵害、故意重過失）。
 - 監査権限（頻度・通知・範囲・第三者監査・費用負担）。
@@ -70,14 +78,14 @@ Primary Document内で各CDの必須要綱を設定する必要があり、抜�
 - 電気通信の秘密（ログ/メタデータの最小化、例外処理の統制）。
 - 番号法（該当時の分離/保存/廃棄・委託管理・記録保持）。
 - 透明性/レジストリ公開範囲と機密情報の扱い。
-- 詳細版：`plan/phase4/legal-review-prep-plan.md` の「法務質問票」を参照。
+- 詳細版：[plan/phase4/legal-review-prep-plan.md](https://github.com/JarrySand/governance-framework/blob/main/plan/phase4/legal-review-prep-plan.md) の「法務質問票」を参照。
 
-## 7. 参照資料（相対パス）
-- PD/交差表：`docs/primary/Primary-Document.md`、`docs/primary/crosswalk.md`
-- CD: `docs/cd/CD-07-Information-Trust-Requirements/`、`docs/cd/CD-09-Legal-Agreements/`
+## 8. 参照資料（相対パス）
+- PD/交差表：[docs/primary/Primary-Document.md](https://github.com/JarrySand/governance-framework/blob/main/docs/primary/Primary-Document.md)、[docs/primary/crosswalk.md](https://github.com/JarrySand/governance-framework/blob/main/docs/primary/crosswalk.md)
+- CD: [docs/cd/CD-07-Information-Trust-Requirements/](https://github.com/JarrySand/governance-framework/tree/main/docs/cd/CD-07-Information-Trust-Requirements/)、[docs/cd/CD-09-Legal-Agreements/](https://github.com/JarrySand/governance-framework/tree/main/docs/cd/CD-09-Legal-Agreements/)
 - 付随テンプレ（例）：
-  - 越境移転チェックリスト: `docs/cd/CD-09-Legal-Agreements/attachments/CrossBorder_Checklist.md`
-  - 外部送信・SDK標準: `docs/cd/CD-09-Legal-Agreements/attachments/ExternalTransmission_SDK_Standard.md`
+  - 越境移転チェックリスト: [docs/cd/CD-09-Legal-Agreements/attachments/CrossBorder_Checklist.md](https://github.com/JarrySand/governance-framework/blob/main/docs/cd/CD-09-Legal-Agreements/attachments/CrossBorder_Checklist.md)
+  - 外部送信・SDK標準: [docs/cd/CD-09-Legal-Agreements/attachments/ExternalTransmission_SDK_Standard.md](https://github.com/JarrySand/governance-framework/blob/main/docs/cd/CD-09-Legal-Agreements/attachments/ExternalTransmission_SDK_Standard.md)
 
 
 
