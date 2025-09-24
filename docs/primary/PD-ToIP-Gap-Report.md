@@ -11,39 +11,36 @@ sources:
 
 ## 即時対応が必要なギャップ（TBD除外）
 
-- 6.1 Introduction（非規範化）
-  - [MUST NOT] 序文から規範的な文言を除去し、6.2（または前付）へ移動する。
-  - アクション: 6.1の「本書は規範的」「BCP14の扱い」等を削除し、参考情報のみ残す。
+- 6.1 Introduction（非規範化） — Resolved
+  - 対応: 規範文言を除去しInformative明記（`docs/primary/Primary-Document.md` §1 L10）。
 
-- 6.2 Terminology and Notation（用語・記法の強化）
-  - [MUST] BCP 14（RFC 2119/8174）の解釈段落を原文で挿入する。
-  - [MUST] ToIP Governance Glossary を明示参照（Glossary CDと併記）。
-  - [SHOULD] 記法・体裁（例: 見出し階層、強調、注記、表記統一）を一文で明示する。
+- 6.2 Terminology and Notation（用語・記法の強化） — Resolved
+  - 対応: BCP14原文を挿入し（§2 L29–L31）、Glossary参照と体裁方針を明記（§2）。
 
-- 6.5 Administering Authority（役割分離の明記）
-  - [SHOULD] GA（Governing Authority）とAA（Administering Authority）の役割分離を明示する一文を追加する。
+- 6.5 Administering Authority（役割分離） — Resolved
+  - 対応: GA/AAの役割分離を明記（§5「役割分離」L73–L75）。
 
-- 6.8 Objectives（原則との整合）
-  - [MUST] 目標が6.9の原則と整合する旨を明示する一文を追加する。
+- 6.8 Objectives（原則との整合） — Resolved
+  - 対応: 目標が原則と整合する旨を明記（§8 注記 L102）。
 
-- 6.9 Principles（非規範化）
-  - [MUST NOT] 原則内のRFCキーワード（MUST/SHOULDなど大文字）を小文字化、または非規範表現へリライトする。
+- 6.9 Principles（非規範化） — Resolved
+  - 対応: 大文字RFCキーワードを使用せず、非規範表現に統一（§9）。
 
-- 6.10 General Requirements（行動規範）
-  - [MUST] 行動規範（Code of Conduct）を本節で簡潔に提示、または該当CDの参照を明記する。
+- 6.10 General Requirements（行動規範） — Resolved
+  - 対応: Code of Conduct要件を追加（PD-GR-07, §10 L119）。
 
-- 6.11 Revisions（変更管理方針の明確化）
-  - [MUST] 「全ての新バージョンはDID URLで識別する」旨を明示する。
-  - [RECOMMENDED] 公開レビュー期間の実施方針を一文追加する。
+- 6.11 Revisions（変更管理方針） — Resolved
+  - 対応: DID URLでの版識別をMUSTで明記（§11 L138–L140）。公開レビュー推奨も記載（§11 L130–L132）。
 
-- 6.13 Schedule of Controlled Documents（可読性向上）
-  - [SHOULD] 各CDに短い目的・範囲の説明を追加（列追加または脚注）。
+- 6.13 Schedule of Controlled Documents（可読性） — Resolved
+  - 対応: 各CDの目的・範囲の短文説明を追加（§13 L172–L182）。
 
-- Controlled Documents（必須CDの不足）
-  - - [ TBD ] REQUIRED: Inclusion, Equitability, and Accessibility Requirements CD を目録（6.13）に追加（ID/URLはTBD）。
+- Controlled Documents（必須CDの不足） — Resolved（目録掲載済）
+  - 対応: IEA（CD-08）を目録に含め済（§13 テーブル）。
 
-- Legal Agreements（法的文書の必須要件）
-  - [MUST] 該当CDにて、適用対象（governed parties）、責任追及・執行メカニズム、Glossary参照、関連要件の相互参照を明示する編集予定を設定。
+- Legal Agreements（法的文書の必須要件） — In Progress（CD-09強化）
+  - 対応: CD-09にAnnex占位（DPA/SLA/Consent）に加え、越境移転CL・外部送信/SDK標準を追加。準拠法/管轄/ADRの選択肢表を追記。
+  - Next: 条項の数値/選択肢確定（Wave 2/法務レビュー）。
 
 ## 参考（TBDとして許容中の項目：ギャップ扱いしない）
 

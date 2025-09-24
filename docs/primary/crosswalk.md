@@ -133,6 +133,8 @@ status: working
 | CD-09 | LEG-6.4-Privacy | 機密保持/データ保護/プライバシー | docs/cd/CD-09-Legal-Agreements/CD-09-Legal-Agreements.md §6.4 | Partial | DPA付属の整備途中（添付雛形あり） |
 | CD-09 | LEG-DPA | DPAを付属文書として用意 | docs/cd/CD-09-Legal-Agreements/CD-09-Legal-Agreements.md §6.4; docs/cd/CD-09-Legal-Agreements/attachments/DPA_minimal.md | Partial | Annexの具体化・法域別適合要 |
 | CD-09 | LEG-SLA | SLAを付属文書として用意 | docs/cd/CD-09-Legal-Agreements/CD-09-Legal-Agreements.md §7; docs/cd/CD-09-Legal-Agreements/attachments/SLA_minimal.md | Partial | 目標値/測定方法の確定要 |
+| CD-09 | LEG-CB | 越境移転の体制確認チェックリスト | docs/cd/CD-09-Legal-Agreements/attachments/CrossBorder_Checklist.md | Partial | 法務レビュー後に運用確定 |
+| CD-09 | LEG-EXT | 外部送信表示・SDK管理標準 | docs/cd/CD-09-Legal-Agreements/attachments/ExternalTransmission_SDK_Standard.md | Partial | 表示/同意/台帳の標準化を策定 |
 | CD-09 | LEG-6.6-Audit | コンプライアンス/監査権限 | docs/cd/CD-09-Legal-Agreements/CD-09-Legal-Agreements.md §6.6 | Fit | CD-03と整合 |
 | CD-09 | LEG-6.7-Change | 変更通知/終了/存続条項 | docs/cd/CD-09-Legal-Agreements/CD-09-Legal-Agreements.md §6.7 | Fit | 通知期間/離脱権定義済み |
 | CD-09 | LEG-6.8-Law | 準拠法/管轄/紛争解決 | docs/cd/CD-09-Legal-Agreements/CD-09-Legal-Agreements.md §6.8 | Partial | 管轄/ADR詳細はドラフト |
@@ -153,7 +155,7 @@ status: working
 | CD-05 | BR-AuditLog | 監査ログアクセス/開示手順 | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.1 | Fit | CD-07/06 と整合 |
 | CD-05 | BR-CAPA | 苦情/是正・予防（CAPA） | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.2 | Partial | SLA/苦情SLAの連携要 |
 | CD-05 | BR-Expiry | 失効/更新/期限/通知 | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.3 | Partial | 通知UX/運用詳細の追補要 |
-| CD-05 | BR-ContractAlign | DPA/SLA/規約との整合 | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.1 | Fit | CD-09参照で整合 |
+| CD-05 | BR-ContractAlign | DPA/SLA/規約との整合 | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.1 | Fit | CD-09参照で整合（Annex追補済） |
 
 相互参照（PD/他CD）:
 - PD 6.9 原則、PD 6.10 一般要件、PD 6.11 変更管理

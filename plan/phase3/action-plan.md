@@ -16,7 +16,7 @@ date: 2025-09-20
   - [x] CD-02 Risk Assessment & Mitigation
   - [x] CD-08 Inclusion, Equitability, and Accessibility
   - [x] CD-10 Extension Guide
-- [ ] ④ CD間の整合性の確認（クロスウォーク更新／相互参照整備）
+- [x] ④ CD間の整合性の確認（クロスウォーク更新／相互参照整備）
 - [ ] 付随タスク（継続）
   - [ ] `docs/primary/controlled-documents.md` の Owner/頻度/Status 同期
   - [ ] レビューIssue/ラベル運用（CD-XX, MUST, SHOULD, Legal, Security, TAF）

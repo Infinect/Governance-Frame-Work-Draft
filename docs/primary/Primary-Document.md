@@ -4,7 +4,7 @@ date: 2025-09-16
 status: draft
 ---
 
-6.1 Introduction（序文）
+## 1 Introduction（序文）
 本Primary Document（以下、PD）は、株式会社Infinect（以下、「Infinect」）が主導する職歴証明（Verifiable Credential）エコシステムのガバナンス要件を統一的に定義する規範文書である。PDは全Controlled Document（CD）および関連ポリシーに対してメタレベルの文脈・役割・最低要求事項を提供し、ToIP Governance MetamodelおよびToIP Trust Assurance Framework（TAF）への整合性を担保する。
 
 本節は参考（Informative）であり、ガイダンスや参照資料の提示に限定する。
@@ -21,7 +21,7 @@ status: draft
 - docs/samples/Yoma/BusinessRequirements_YomaRules_InterimGF_v1_Mar22docx_ocr.md
 - pdfdocs/vlei/2023-08-30_vlei-egf-v3.0-primary-document-_v1.1-final (1).pdf
 
-6.2 Terminology and Notation（用語と記法）
+## 2 Terminology and Notation（用語と記法）
 - PDおよび全CDにおける正式な用語定義は `docs/CD-01_glossary.md`（Glossary CD）に委譲する。Glossaryに未掲載の用語を使用する場合、Administering Authorityは該当用語をGlossaryに追加するか、外部標準（例: vLEI、SGF、Yoma）からの引用を明示しなければならない（MUST）。
 - RFC 2119およびRFC 8174で定義されるBCP 14キーワード（例: MUST, SHALL, SHOULD, MAY）は、全て大文字で表記された場合に限り本書で規範的に解釈される。小文字で記載された場合は説明的な意味合いとみなす。
 - 本エコシステム固有の略語、DID、VCタイプ識別子はGlossaryに登録し、PDでは簡潔に参照する（SHOULD）。
@@ -34,13 +34,13 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 - 用語管理はToIP Governance Glossaryを用い（MUST）、必要に応じて本GFのGlossary CDと併用する（SHOULD）。
 - 記法・体裁の慣習（例: 見出し階層、強調、注記、用語の初出リンク化）を本PDおよびCD全体で統一する（SHOULD）。
 
-6.3 Localization（翻訳・地域化）
+## 3 Localization（翻訳・地域化）
 - PDおよびCDの正本（authoritative version）は日本語（言語コード: ja-JP）とし、参照用の英語版（en-US）をAdministering Authorityが提供する（SHOULD）。英語版およびその他の翻訳はInformativeとして扱う。
 - 翻訳が必要な場合、Administering Authorityは翻訳責任者・レビュー担当者・承認者を記録し、翻訳版の公開前にGoverning Authorityの承認を得なければならない（MUST）。
 - 翻訳版には原本のDID URLまたはコンテンツハッシュを明記し、バージョン間の差分ログを保持する（SHOULD）。
-- 法令改正、用語更新、リスク評価の結果など、翻訳更新が必要となる閾値はChange Management（6.11）で定義するトリガーを用いる。
+- 法令改正、用語更新、リスク評価の結果など、翻訳更新が必要となる閾値はChange Management（11）で定義するトリガーを用いる。
 
-6.4 Governing Authority（ガバナンス主体）
+## 4 Governing Authority（ガバナンス主体）
 - 正式名称: 株式会社Infinect（Infinect, Inc.）
 - 法的形態: 株式会社（Kabushiki Kaisha）
 - 所在地: 〒271-0092 千葉県松戸市松戸1307-1 松戸ビル13F
@@ -58,7 +58,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 3. DIDおよびTrust Registryの維持管理を委任し、少なくとも年1回の監査証跡を保持する（MUST）。
 4. ガバナンスに関わる利害関係者のコンプライアンスに関する最終裁定を行う（SHOULD）。
 
-6.5 Administering Authority（運用事務局）
+## 5 Administering Authority（運用事務局）
 - 名称: 株式会社Infinect ガバナンス事務局
 - 主担当部門: Trust Registry & Compliance Operations
 - 連絡先: admin@infinect-inc.jp（仮、公開時に更新）（SHOULD）
@@ -73,13 +73,13 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 役割分離:
 - Governing Authorityは最終承認とガバナンス監督を担い、Administering Authorityは日々の運用・調整・記録管理を担う（SHOULD）。
 
-6.6 Purpose（目的）
+## 6 Purpose（目的）
 - 日本国内および関連国際市場における職歴・技能証明の信頼性と相互運用性を確保する。
 - エコシステム参加者が最低限満たすべきガバナンス、法令、技術、運用要件を統一的に提示する。
 - ToIPおよび主要ベンチマーク（vLEI、Sovrin、Yoma等）と整合した参照モデルを提供し、国内導入と連携を促進する。
 - VCエコシステムの信頼維持に不可欠なリスク管理・コンプライアンス・保証プロセスの基礎を定義する。
 
-6.7 Scope（適用範囲）
+## 7 Scope（適用範囲）
 対象:
 - VCタイプ: 職歴証明VC（職務経歴、技能認証、在籍証明など）および関連メタデータ
 - プロセス: 発行申請、資格確認、発行、保持、提示、検証、失効、更新
@@ -91,7 +91,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 - 個別プロファイルに特化した技術仕様（例: API詳細、暗号パラメータ）
 - 参加者内部の運用手順や人事ポリシー
 
-6.8 Objectives（SMART目標）
+## 8 Objectives（SMART目標）
 | ID | Objective | Metric | Target Date | Owner |
 | --- | --- | --- | --- | --- |
 | PD-OBJ-01 | PD v1.0を公開し、DID署名済みの恒久リンクで提供する | DID URL登録、署名済みPDF/HTML公開 | 2026-03-31 | Governing Authority |
@@ -99,16 +99,16 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 | PD-OBJ-03 | 承認Issuer向けコンプライアンス監査手順を文書化する | CD-07（Operational Policies）に監査手順追加 | 2026-06-30 | Administering Authority |
 | PD-OBJ-04 | VC発行および検証の可用性SLAを定義・測定する | SLA指標定義、四半期レポート発行 | 2026-03-31 | Trust Registry Operator |
 
-注記: 上記の目標は6.9の原則と整合している（MUST）。
+注記: 上記の目標は9の原則と整合している（MUST）。
 
-6.9 Principles（基本原則）
+## 9 Principles（基本原則）
 1. **合法性と規制準拠**: 日本の個人情報保護法（APPI）および関連法令、ならびに適用される国際規格に従う（must）。
 2. **透明性と説明責任**: PDおよびCD、主要な意思決定、変更履歴を公開し、関係者からの問い合わせに応答できるようにする（should）。
 3. **最小開示とプライバシー保護**: VCには目的達成に必要な最小限の属性のみを含め、クリプトグラフィックなプライバシー保護を適用する（must）。
 4. **相互運用性とオープンスタンダード**: W3C、OIDF、ISO等のオープン標準に基づく実装を優先し、ベンダーロックインを回避する（should）。
 5. **継続的改善と保証**: リスク評価、監査、品質指標を継続的に実施し、エコシステムの信頼水準を維持・向上させる（should）。
 
-6.10 General Requirements（全般要件）
+## 10 General Requirements（全般要件）
 - **PD-GR-01**: 参加組織はAPPI、労働基準法、個人番号法などの関連法令を遵守し、コンプライアンス証跡を保持しなければならない（MUST）。
 - **PD-GR-02**: 参加組織はDIDを用いた識別子を登録し、Trust Registryで公開する。DID文書には検証可能なキー、サービスエンドポイント、リカバリ手順を含める（MUST）。
 - **PD-GR-03**: 参加組織は最低年1回のガバナンスレビューを受け、結果をGoverning Authorityへ報告する（SHOULD）。
@@ -118,7 +118,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 - **PD-GR-07**: 本コミュニティに適用される行動規範（Code of Conduct）を定め、すべての参加者に周知・遵守させる（MUST）。
 
-6.11 Revisions（改訂・変更管理）
+## 11 Revisions（改訂・変更管理）
 変更ワークフロー:
 1. **Proposal**: 変更要求（Issue/Change Request）は提出者、目的、影響範囲、優先度、関連CDを明記する（MUST）。
 2. **Triage**: Administering Authorityが7営業日以内に優先度とカテゴリを付与し、レビュー体制を決定する（SHOULD）。
@@ -143,7 +143,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 | --- | --- | --- | --- |
 | 0.1 | 2025-09-16 | Administering Authority | Phase 2向けドラフト版（新規作成） |
 
-6.12 Extensions（拡張）
+## 12 Extensions（拡張）
 - エコシステムに新たなユースケースやロールが追加される場合、本PDの原則および要求事項と整合する拡張CDを策定しなければならない（MUST）。
 - 拡張GFが承認を受けるために満たすべき要件（approval requirements）を定義しなければならない（MUST）。
 - 拡張GFの承認プロセス（審査体制・手順・判断基準）を定義しなければならない（MUST）。
@@ -151,21 +151,21 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 - 拡張GFの有効化/無効化時の通知方法（対象・媒体・タイミング）を定義し、信頼コミュニティへ通知しなければならない（MUST）。
 - 拡張CDは対象範囲、追加要件、既存CDへの影響分析、リリース計画を含める（SHOULD）。
 - 外部標準（例: ISO 18013-5、Kantara IAF）を取り込む場合、参照部分を明確にし、相違点を比較表で記録する（SHOULD）。
-- 拡張CDの承認および公開は6.11の変更ワークフローに従う（MUST）。
+- 拡張CDの承認および公開は11の変更ワークフローに従う（MUST）。
 
-6.13 Schedule of Controlled Documents（Controlled Documents一覧）
+## 13 Schedule of Controlled Documents（Controlled Documents一覧）
 | ID | タイトル | 現行（保管場所） | DID URL | 管理責任 | 更新頻度 | ステータス |
 | --- | --- | --- | --- | --- | --- | --- |
 | CD-01 | Glossary | docs/CD-01_glossary.md | [TBD] | Administering Authority | 四半期ごと | Draft |
-| CD-02 | Risk Assessment & Mitigation | plan/phase1/benchmarks.md（ドラフトベース） | [TBD] | Risk Management Lead | 半期ごと | Planned |
-| CD-03 | Trust Assurance and Certification | docs/guideline/ToIP-Trust-Assurance-and-Certification-Controlled-Document-Template-V10-2021-10-19_reflow.md（テンプレート） | [TBD] | Conformity Assessment Body | 年次 | Planned |
-| CD-04 | Governance Requirements | docs/templates/CD-04_governance-requirements_template.md | [TBD] | Governing Authority | 半期ごと | Planned |
-| CD-05 | Business Requirements | plan/phase2/action-plan.md（移行予定） | [TBD] | Administering Authority | 半期ごと | In Development |
-| CD-06 | Technical Requirements | （新規作成予定） | [TBD] | Technical Architecture Lead | 四半期ごと | Planned |
-| CD-07 | Information Trust Requirements | （新規作成予定） | [TBD] | Security & Privacy Lead | 半期ごと | Planned |
-| CD-08 | Inclusion, Equitability, and Accessibility Requirements | （新規作成予定） | [TBD] | Administering Authority | 年次 | Planned |
-| CD-09 | Legal Agreements | （新規作成予定） | [TBD] | Legal Counsel | 年次 | Planned |
-| CD-10 | Extension Guide | （新規作成予定） | [TBD] | Administering Authority | 年次 | Planned |
+| CD-02 | Risk Assessment & Mitigation | docs/cd/CD-02-Risk-Assessment-and-Mitigation/CD-02-Risk-Assessment-and-Mitigation.md | [TBD] | Risk Management Lead | 半期ごと | Draft |
+| CD-03 | Trust Assurance and Certification | docs/cd/CD-03-Trust-Assurance-and-Certification/CD-03-Trust-Assurance-and-Certification.md | [TBD] | Conformity Assessment Body | 年次 | Draft |
+| CD-04 | Governance Requirements | docs/cd/CD-04-Governance-Requirements/CD-04-Governance-Requirements.md | [TBD] | Governing Authority | 半期ごと | Draft |
+| CD-05 | Business Requirements | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md | [TBD] | Administering Authority | 半期ごと | Draft |
+| CD-06 | Technical Requirements | docs/cd/CD-06-Technical-Requirements/CD-06-Technical-Requirements.md | [TBD] | Technical Architecture Lead | 四半期ごと | Draft |
+| CD-07 | Information Trust Requirements | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md | [TBD] | Security & Privacy Lead | 半期ごと | Draft |
+| CD-08 | Inclusion, Equitability, and Accessibility Requirements | docs/cd/CD-08-Inclusion-Equitability-and-Accessibility/CD-08-Inclusion-Equitability-and-Accessibility.md | [TBD] | Administering Authority | 年次 | Draft |
+| CD-09 | Legal Agreements | docs/cd/CD-09-Legal-Agreements/CD-09-Legal-Agreements.md | [TBD] | Legal Counsel | 年次 | Draft |
+| CD-10 | Extension Guide | docs/cd/CD-10-Extension-Guide/CD-10-Extension-Guide.md | [TBD] | Administering Authority | 年次 | Draft |
 
 備考: DID URL欄はPD v1.0公開時に一括で登録し、各CDの恒久リンクをGoverning Authorityが管理する。詳細目録・拡張方針は `docs/primary/controlled-documents.md` を参照。
 

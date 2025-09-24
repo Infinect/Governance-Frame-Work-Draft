@@ -80,12 +80,22 @@ status: draft
 # 7. 付属文書/レジストリ（任意）
 - トラストレジストリ、証跡、標準フォーム（同意文例、データ主体権利請求フォーム）、SLA、DPA を付属文書として管理する。
 - [SHOULD] 付属文書は版管理し、`references.md` に所在と適用箇所を記載する。
-- 参考雛形：`docs/cd/CD-09-Legal-Agreements/attachments/DPA_minimal.md`、`attachments/SLA_minimal.md`、`attachments/Consent_minimal.md`
+- 参考雛形：`docs/cd/CD-09-Legal-Agreements/attachments/DPA_minimal.md`、`attachments/SLA_minimal.md`、`attachments/Consent_minimal.md`、`attachments/CrossBorder_Checklist.md`、`attachments/ExternalTransmission_SDK_Standard.md`
 
 # 8. 法域順守（General Jurisdictional Compliance）
 - [MUST] 本契約書類は、適用される各法域の法令・規制に整合し、国/地域特有の具体要件は付録の管轄別セクションに委ねる。
 - [SHOULD] 共通原則（目的限定、最小化、主体権、監査可能性、変更管理）は各管轄で一貫性を保つ。
 - [SHOULD] 付属の DPA/SLA/同意フォーム等の版は、各法域の更新に応じて同期する。
+
+# 14. 準拠法/管轄/ADR 選択肢（比較表・ドラフト）
+| 選択肢 | 準拠法 | 管轄/ADR | 利点 | 留意点 | 推奨度 |
+|---|---|---|---|---|---|
+| A | 日本法 | 東京地裁（専属） | 明確・運用容易、国内当事者に適合 | 国際相手方には交渉要 | 高 |
+| B | 日本法 | JCAA仲裁 | 非公開・専門性、国際案件に適合 | 費用・条項整備が必要 | 中高 |
+| C | 準拠法:日本/他法域 | ICC仲裁（国際） | 執行可能性・中立性 | コスト高・手続複雑 | 中 |
+| D | 当事者法域 | 相手方裁判所 | 交渉妥協点として提示可能 | 執行/手続に不確実性 | 低 |
+
+備考: 最終選定は関係者のビジネス構成・相手方法域・データ流通の国際度合いに依存。デフォルトはA、国際色が強い場合はB/Cを検討。
 
 # 9. リスクと統制（対応関係）
 CD-02（Risk Assessment & Mitigation）のリスクカテゴリに対し、本契約条項で対応する統制例：

@@ -15,6 +15,13 @@
 - Yoma 関連（同意・未成年/代理同意の示唆）
   - `docs/samples/Yoma/`
 
+Annex Templates
+- DPA（最小）: `docs/cd/CD-09-Legal-Agreements/attachments/DPA_minimal.md`
+- SLA（最小）: `docs/cd/CD-09-Legal-Agreements/attachments/SLA_minimal.md`
+- 同意フォーム（最小）: `docs/cd/CD-09-Legal-Agreements/attachments/Consent_minimal.md`
+- 越境移転チェックリスト: `docs/cd/CD-09-Legal-Agreements/attachments/CrossBorder_Checklist.md`
+- 外部送信/SDK標準: `docs/cd/CD-09-Legal-Agreements/attachments/ExternalTransmission_SDK_Standard.md`
+
 Cross-References
 - CD-03 Trust Assurance and Certification: `docs/cd/CD-03-Trust-Assurance-and-Certification/CD-03-Trust-Assurance-and-Certification.md`
 - CD-04 Governance Requirements: `docs/cd/CD-04-Governance-Requirements/CD-04-Governance-Requirements.md`
