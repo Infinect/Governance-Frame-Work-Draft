@@ -14,6 +14,7 @@ status: draft
 
 ## 2. エコシステムの範囲と関係者
 - 想定関係者と役割（主体とサービス提供者を区分）
+  - 用語の定義は本レビュー用簡易グロッサリーを参照: `review/stakeholder-glossary.md`
   - 主体（Principals）
     - Issuer（発行者）: 事業者。職歴情報の真正性担保。
     - Holder（保有者）: 個人。自己の職歴VCを保持し、提示の管理を行う。
@@ -22,9 +23,9 @@ status: draft
   - サービスプロバイダー（Service Providers／委託先）:
     - 現段階では Infinect が一括提供（暫定）。将来的な複数プロバイダー参入を前提に GF を設計。
         - 例：学歴VC発行プラットフォーム、資格VC発行プラットフォーム、Wallet SDKベンダー、Verification as a Service、Trust Registry/Status Listホスティング 等。
-    - 発行プラットフォーム（Issuer Platform）: Issuerの委託先。発行ワークフロー/鍵管理/スキーマ/失効・ステータス配信の実装を提供。
+    - 発行プラットフォーム運営者（Issuance Service Provider）: Issuerの委託先。発行ワークフロー/鍵管理/スキーマ/失効・ステータス配信の実装を提供。
     - ウォレットプロバイダー（Wallet Provider）: Holderの委託先。保管/UI/同意・選択的開示/外部送信UI等を提供。
-    - 検証プラットフォーム（Verification Platform）: Verifierの委託先。検証/ステータス確認/監査証跡/ルールエンジン等を提供。
+    - 検証プラットフォーム運営者（Verification Service Provider）: Verifierの委託先。検証/ステータス確認/監査証跡/ルールエンジン等を提供。
 - 信頼境界：主体-委託先（アウトソース）境界、発行・提示・検証の各インターフェース、登録簿/レジストリ（DID URL/Trust Registry）、監査・紛争対応の導線。
 
 ## 3. データフロー概要（発行/提示/検証）
