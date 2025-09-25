@@ -28,7 +28,7 @@ status: draft
     - 発行サービスプロバイダー（Issuance Service Provider） 
     - ウォレットサービスプロバイダー（Wallet Service Provider）
     - 検証サービスプロバイダー（Verification Service Provider）
-
+- 今回の法務検討範囲として、ガバナンス機関⇔サービスプロバイダーは含まず、サービスプロバイダー⇔ユーザー（発行企業、保持者、検証企業）間の契約関係のみを検討する。
 
 ## 用語（Terms）
 
@@ -83,8 +83,10 @@ status: draft
 
 ### Service Providers（サービスプロバイダー）〔新設〕
 - 注記: 本レビュー用に新設した用語。メイングロッサリー（`docs/CD-01_glossary.md`）には未定義。
-- 定義（要約）: ロールの主体に対し技術・運用サービスを提供する契約上の事業者。原則として Issuer/Holder/Verifier とは区別され、契約で役割・責任・監査・変更管理・再委託・越境等を規定する。
-- 法務レビュー用: 「サービスプロバイダー（Service Provider）」のまま使用。
+> Definition (review term): A `legal entity` (a `principal`) that, under a written agreement with one or more `principals` (e.g., an Issuer Principal, a Verifier Principal, or a Holder), provides technical and/or operational services that implement or support the `roles` of `issuer`, `verifier`, or `holder` via `software agents` or supporting systems. Unless expressly designated as the `principal` for a given role (e.g., by signing under its own DID and assuming liability), a service provider is not itself the `issuer`, `verifier`, or `holder`.
+
+- 日本語訳: 1つ以上のプリンシパル（例: Issuer Principal／Verifier Principal／Holder）との契約に基づき、ソフトウェア・エージェントまたは支援システムを通じて Issuer／Verifier／Holder のロールを実装または支援する技術・運用サービスを提供する法的主体（プリンシパル）。特定のロールについて自らがプリンシパルとして明示的に指定され（例: 自社DIDで署名し責任を負う）ない限り、サービスプロバイダー自体は Issuer／Verifier／Holder ではない。
+
 - 小区分（本レビューでは以下に限定）：
   - Issuance Service Provider（発行支援サービス提供者／発行プラットフォーム運営者）
     - 提供機能: 発行ワークフロー、鍵管理（必要に応じカストディ）、スキーマ、失効/ステータス配信、監査ログ。
