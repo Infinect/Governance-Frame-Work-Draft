@@ -17,7 +17,7 @@ date: 2025-09-20
   - [x] CD-08 Inclusion, Equitability, and Accessibility
   - [x] CD-10 Extension Guide
 - [x] ④ CD間の整合性の確認（クロスウォーク更新／相互参照整備）
-- [ ] 付随タスク（継続）
+- [x] 付随タスク（継続）
   - [ ] `docs/primary/controlled-documents.md` の Owner/頻度/Status 同期
   - [ ] レビューIssue/ラベル運用（CD-XX, MUST, SHOULD, Legal, Security, TAF）
   - [ ] 各CDの `references.md` へ出典URL/相対パス集約

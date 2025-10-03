@@ -20,3 +20,7 @@
 - W3C Status List 2021
 - W3C Web Content Accessibility Guidelines (WCAG)
  - ISO/IEC 27001（適合証拠の参照用）
+ - RFC 7515 JSON Web Signature (JWS) / RFC 7518 JSON Web Algorithms (JWA)
+ - RFC 8446 TLS 1.3 / RFC 5246 TLS 1.2（必要に応じ）
+ - NIST SP 800-131A（暗号アルゴリズムの移行と使用に関する推奨）
+ - FIPS 140-3（暗号モジュールのセキュリティ要件）

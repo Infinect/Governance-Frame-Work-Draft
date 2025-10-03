@@ -51,7 +51,7 @@ status: draft
 - [SHOULD] 独立した申立窓口/オンブズ的仕組みを検討し、自己救済（自己訂正/再発行/確認）手段を明示する。（出典: 同上 §4.x）
 
 ## 6.4 透明性/説明責任（Transparency & Accountability）
-- [MUST] 本CDに基づく IEA ポリシー、適合状況（例：WCAG適合）、改善計画、重大変更の履歴を公開する。（出典: `docs/guideline/ToIP-Governance-Metamodel-Specification-Companion-Guide-V10-2021-12-21_reflow.md` §7.x；PD §6.9/§6.10 の一般要件）
+- [MUST] 本CDに基づく IEA ポリシー、適合状況（例：WCAG適合）、改善計画、重大変更の履歴を公開する。（出典: `docs/guideline/ToIP-Governance-Metamodel-Specification-Companion-Guide-V10-2021-12-21_reflow.md` §7.x；PD §9/§10 の一般要件）
 - [SHOULD] 公平性/包摂性への影響評価（Equity Impact Assessment）を重要変更時に実施し、要旨を公開する（適用可能な範囲）。（出典: 同上 §7.x）
 - [SHOULD] 指標（7章）を定義し、集計・改善結果を年次に公表する。（出典: 同上 §7.x）
 
@@ -75,7 +75,7 @@ status: draft
 - CD-03（TAF）に基づく適合性評価で、6章要件に対する証拠を確認する。
 
 # 10. レビュー/変更管理
-- PD 6.11（変更管理）に準拠し、`changelog.md` を維持する。少なくとも年1回の見直しと、重大変更時の臨時改訂を行う。
+- PD 11（変更管理）に準拠し、`changelog.md` を維持する。少なくとも年1回の見直しと、重大変更時の臨時改訂を行う。
 
 # 11. 参考・出典（References）
 - 詳細は `docs/cd/CD-08-Inclusion-Equitability-and-Accessibility/references.md` を参照。

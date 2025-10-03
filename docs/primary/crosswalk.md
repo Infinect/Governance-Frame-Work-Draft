@@ -25,7 +25,7 @@ status: working
 | Yoma Rules! | Participants’ rights/responsibilities; councils | PD 6.9; CD-02/07 | Partial | 委員会/評議会の具体設計は未定義 |
 | Yoma Rules! | Inclusion/equity/accessibility requirements | CD-11 (IEA) | Partial | 新設CD-11として目録化。要件定義が必要 |
 | Yoma Rules! | Transparency and accountability | PD 6.9-2; PD 6.10 | Full | 原則/一般要件に反映済み |
-| Yoma Rules! | Complaint/dispute handling | PD 6.10 GR-06; CD-04 | Partial | 具体的SLA/手順はCD-04で定義要 |
+| Yoma Rules! | Complaint/dispute handling | PD 6.10; CD-04 §5.5（GR-5.5.1） | Full | SLA定義済（受付3d/第一次14d/裁定30d/上訴7d） |
 | SGF (Sovrin) | Master doc lists and links all Controlled Docs | PD 6.13; controlled-documents.md | Full | 目録と相互参照を整備済み |
 | SGF (Sovrin) | Trust Assurance Framework for conformance | CD-03 | Partial | TAFドラフト策定・評価方法の定義要 |
 | SGF (Sovrin) | Legal agreements for roles (Steward, Endorser) | CD-09 | Partial | 役割別の契約雛形と執行・罰則の明確化要 |
@@ -110,16 +110,16 @@ status: working
 
 | CD | 要件ID | 要件概要 | 出典（相対パス＋見出し） | 判定(Fit/Partial/Gap/N/A) | 備考 |
 |----|--------|----------|---------------------------|---------------------------|------|
-| CD-04 | GOV-5.1 | 役割・権限の文書化と公開 | docs/cd/CD-04-Governance-Requirements/CD-04-Governance-Requirements.md §5.1 | Fit | 評議会/委員会設計は推奨 |
-| CD-04 | GOV-COI | 利益相反管理（開示/回避/除斥/記録） | docs/cd/CD-04-Governance-Requirements/CD-04-Governance-Requirements.md §5.1 | Fit | 運用手順の整備含む |
-| CD-04 | GOV-CoC | 行動規範とハラスメント防止 | docs/cd/CD-04-Governance-Requirements/CD-04-Governance-Requirements.md §5.1 | Fit | 違反時措置の定義 |
-| CD-04 | GOV-5.2 | 一意識別子/DID URLで文書管理 | docs/cd/CD-04-Governance-Requirements/CD-04-Governance-Requirements.md §5.2 | Fit | PD 6.13 と整合 |
-| CD-04 | GOV-5.3 | 変更管理（策定/承認/版識別/通知） | docs/cd/CD-04-Governance-Requirements/CD-04-Governance-Requirements.md §5.3 | Fit | 受付SLA=7日目安 |
-| CD-04 | GOV-5.4 | 年次報告の公開 | docs/cd/CD-04-Governance-Requirements/CD-04-Governance-Requirements.md §5.4 | Fit | 翻訳/アクセシビリティ対応推奨 |
-| CD-04 | GOV-5.5 | 苦情/紛争解決の定義と公開 | docs/cd/CD-04-Governance-Requirements/CD-04-Governance-Requirements.md §5.5 | Partial | SLA/上訴詳細とCD-09整合要 |
-| CD-04 | GOV-5.7 | CD-06/07要件を統治運用に組込 | docs/cd/CD-04-Governance-Requirements/CD-04-Governance-Requirements.md §5.7 | Fit | 技術/情報統制の実装連携 |
-| CD-04 | GOV-5.9 | 持続可能性/相互運用性/オープン提供 | docs/cd/CD-04-Governance-Requirements/CD-04-Governance-Requirements.md §5.9 | Fit | ライセンス/公開方針の整備 |
-| CD-04 | GOV-5.10 | 記録の分類/保存/保護/廃棄 | docs/cd/CD-04-Governance-Requirements/CD-04-Governance-Requirements.md §5.10 | Fit | 公開/非公開基準と例外管理 |
+| CD-04 | GR-5.1.1–5.1.10 | 役割・権限の文書化と公開 | docs/cd/CD-04-Governance-Requirements/CD-04-Governance-Requirements.md §5.1 | Fit | 評議会/委員会設計は推奨（SHOULD） |
+| CD-04 | GR-5.1.6 | 利益相反管理（開示/回避/除斥/記録） | docs/cd/CD-04-Governance-Requirements/CD-04-Governance-Requirements.md §5.1 | Fit | 運用手順の整備含む |
+| CD-04 | GR-5.1.7 | 行動規範とハラスメント防止 | docs/cd/CD-04-Governance-Requirements/CD-04-Governance-Requirements.md §5.1 | Fit | 違反時措置の定義 |
+| CD-04 | GR-5.2.1–5.2.5 | 一意識別子/DID URLで文書管理 | docs/cd/CD-04-Governance-Requirements/CD-04-Governance-Requirements.md §5.2 | Fit | PD 6.13 と整合。スケジュール/相互参照を明記 |
+| CD-04 | GR-5.3.1–5.3.3 | 変更管理（策定/承認/版識別/通知） | docs/cd/CD-04-Governance-Requirements/CD-04-Governance-Requirements.md §5.3 | Fit | 受付SLA=7日目安を規定 |
+| CD-04 | GR-5.4.1–5.4.5 | 年次報告・透明性指標と頻度 | docs/cd/CD-04-Governance-Requirements/CD-04-Governance-Requirements.md §5.4 | Fit | 指標と頻度（年次/四半期）を明示 |
+| CD-04 | GR-5.5.1–5.5.3 | 苦情/紛争解決（SLA/上訴/公開） | docs/cd/CD-04-Governance-Requirements/CD-04-Governance-Requirements.md §5.5 | Fit | SLA定義済（3d/14d/30d/7d）・CD-09整合 |
+| CD-04 | GR-5.7.1–5.7.2 | CD-06/07要件を統治運用に組込 | docs/cd/CD-04-Governance-Requirements/CD-04-Governance-Requirements.md §5.7 | Fit | 技術/情報統制の実装連携 |
+| CD-04 | GR-5.9.1–5.9.2 | 持続可能性/相互運用性/オープン提供 | docs/cd/CD-04-Governance-Requirements/CD-04-Governance-Requirements.md §5.9 | Fit | ライセンス/公開方針の整備 |
+| CD-04 | GR-5.10.1–5.10.2 | 記録の分類/保存/保護/廃棄 | docs/cd/CD-04-Governance-Requirements/CD-04-Governance-Requirements.md §5.10 | Fit | 公開/非公開基準と例外管理 |
 
 相互参照（PD/他CD）:
 - PD 6.9 原則、PD 6.10 一般要件、PD 6.11 変更管理、PD 6.13 文書目録
@@ -149,8 +149,8 @@ status: working
 | CD | 要件ID | 要件概要 | 出典（相対パス＋見出し） | 判定(Fit/Partial/Gap/N/A) | 備考 |
 |----|--------|----------|---------------------------|---------------------------|------|
 | CD-05 | BR-Value | 価値命題の定義と公開 | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.1 | Fit | 主要ロールの価値整理 |
-| CD-05 | BR-SLA | 主要サービスのSLA定義 | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.1 | Partial | 目標値/報告手順の具体要 |
-| CD-05 | BR-KPI | KPI設定と是正措置 | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.2 | Partial | 指標/閾値/頻度の確定要 |
+| CD-05 | BR-SLA | 主要サービスのSLA定義 | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.1, §5A | Partial | §5Aで項目定義済。目標値（可用性/応答）と測定法の具体化要 |
+| CD-05 | BR-KPI | KPI設定と是正措置 | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.2 | Fit | 閾値/頻度/宛先/DID URL 追記済。是正措置のテンプレは今後 |
 | CD-05 | BR-Fees | 料金体系/見直し | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.2–5.3 | Partial | 年次見直し方針/通知連動（CD-09） |
 | CD-05 | BR-AuditLog | 監査ログアクセス/開示手順 | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.1 | Fit | CD-07/06 と整合 |
 | CD-05 | BR-CAPA | 苦情/是正・予防（CAPA） | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.2 | Partial | SLA/苦情SLAの連携要 |
@@ -215,8 +215,7 @@ status: working
     - Next: 最小属性セットとUIパターンをCD-06/UXに追補
 
 - CD-04 Governance
-  - 苦情/紛争SLA・上訴詳細（Partial）
-    - Next: 受付SLA/審査/上訴の基準とタイムラインを明文化（CD-09連動）
+  - Resolved 2025-10-03: 苦情/紛争SLA・上訴詳細は [GR-5.5.1–5.5.3] で明文化（CD-09連動）
 
 - CD-09 Legal
   - DPA 添付の具体化（Partial）
@@ -229,8 +228,9 @@ status: working
     - Next: JP/EU から順次作成、更新運用定義
 
 - CD-05 Business
-  - SLA/料金/KPI/苦情CAPA/期限通知（Partial）
-    - Next: 料金表案・年次見直し方針、KPIと是正措置、失効/更新通知UX・運用を具体化
+  - SLA/料金/苦情CAPA/期限通知（Partial）
+    - Resolved (KPI): 閾値/頻度/宛先/DID URL を明記（§5.2）
+    - Next: 料金表案・年次見直し方針、失効/更新通知UX・運用の具体化、SLA目標値と測定方法の確定（§5A連動）
 
 - CD-08 IEA
   - WCAG 2.2 AA 適合運用（Partial）
