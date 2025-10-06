@@ -23,7 +23,7 @@ status: working
 | vLEI EGF PD | Information Trust Requirements | CD-07; CD-05 | Partial | セキュリティ/可用性/機密性の明文化が必要 |
 | vLEI EGF PD | Legal Agreements as controlled docs | CD-09 | Full | CD-09を目録化。条項詳細は今後追加 |
 | Yoma Rules! | Participants’ rights/responsibilities; councils | PD 6.9; CD-02/07 | Partial | 委員会/評議会の具体設計は未定義 |
-| Yoma Rules! | Inclusion/equity/accessibility requirements | CD-11 (IEA) | Partial | 新設CD-11として目録化。要件定義が必要 |
+| Yoma Rules! | Inclusion/equity/accessibility requirements | CD-08 (IEA) | Partial | CD-08で要件整備（KPI/SOP/付録追加）。一部は今後精緻化 |
 | Yoma Rules! | Transparency and accountability | PD 6.9-2; PD 6.10 | Full | 原則/一般要件に反映済み |
 | Yoma Rules! | Complaint/dispute handling | PD 6.10; CD-04 §5.5（GR-5.5.1） | Full | SLA定義済（受付3d/第一次14d/裁定30d/上訴7d） |
 | SGF (Sovrin) | Master doc lists and links all Controlled Docs | PD 6.13; controlled-documents.md | Full | 目録と相互参照を整備済み |
@@ -37,7 +37,7 @@ status: working
 - CD-06（Technical）: IAL/AAL/FAL対応、マルチシグ、エンドポイント/スキーマ、テスト、可用性SLAの明文化が必要。
 - CD-07（Operational）: 監査プロセス、苦情/紛争対応、オンボーディングの具体手順・SLAが必要。
 - CD-09（Legal）: 適用対象、執行・責任追及メカニズム、相互参照、Glossary参照の明確化が必要。
-- CD-11（IEA）: 包摂性・公平性・アクセシビリティの要求仕様（定義・測定・更新サイクル）を策定。
+- CD-08（IEA）: 包摂性・公平性・アクセシビリティの要求仕様（定義・測定・更新サイクル）を策定。
 
 ## Notes
 - DID/LEI/URLなどの識別子はドラフト段階ではTBDを許容。PD v1.0で確定。
@@ -148,14 +148,14 @@ status: working
 
 | CD | 要件ID | 要件概要 | 出典（相対パス＋見出し） | 判定(Fit/Partial/Gap/N/A) | 備考 |
 |----|--------|----------|---------------------------|---------------------------|------|
-| CD-05 | BR-Value | 価値命題の定義と公開 | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.1 | Fit | 主要ロールの価値整理 |
-| CD-05 | BR-SLA | 主要サービスのSLA定義 | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.1, §5A | Partial | §5Aで項目定義済。目標値（可用性/応答）と測定法の具体化要 |
-| CD-05 | BR-KPI | KPI設定と是正措置 | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.2 | Fit | 閾値/頻度/宛先/DID URL 追記済。是正措置のテンプレは今後 |
-| CD-05 | BR-Fees | 料金体系/見直し | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.2–5.3 | Partial | 年次見直し方針/通知連動（CD-09） |
-| CD-05 | BR-AuditLog | 監査ログアクセス/開示手順 | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.1 | Fit | CD-07/06 と整合 |
-| CD-05 | BR-CAPA | 苦情/是正・予防（CAPA） | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.2 | Partial | SLA/苦情SLAの連携要 |
-| CD-05 | BR-Expiry | 失効/更新/期限/通知 | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.3 | Partial | 通知UX/運用詳細の追補要 |
-| CD-05 | BR-ContractAlign | DPA/SLA/規約との整合 | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.1 | Fit | CD-09参照で整合（Annex追補済） |
+| CD-05 | BR-5.1.1 | 価値命題の定義と公開 | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.1 | Fit | 主要ロールの価値整理 |
+| CD-05 | BR-5.1.7/5.1.14 | 主要サービスのSLA定義/サービスカタログ | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.1, §5A | Partial | §5Aで項目定義済。目標値（可用性/応答）と測定法の具体化要 |
+| CD-05 | BR-5.2.2/5.1.12 | KPI設定と報告/是正措置 | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.2 | Fit | 閾値/頻度/宛先/DID URL 追記済。是正措置のテンプレは今後 |
+| CD-05 | BR-5.2.1/5.3.2 | 料金体系/年次見直し | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.2–5.3 | Partial | 年次見直し方針/通知連動（CD-09） |
+| CD-05 | BR-5.1.3 | 監査ログアクセス/開示手順 | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.1 | Fit | CD-07/06 と整合 |
+| CD-05 | BR-5.2.4 | 苦情/是正・予防（CAPA） | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.2 | Partial | SLA/苦情SLAの連携要 |
+| CD-05 | BR-5.3.3/5.2.6/5.1.13 | 失効/更新/期限/通知 | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.3 | Partial | 通知UX/運用詳細の追補要 |
+| CD-05 | BR-5.1.5 | DPA/SLA/規約との整合 | docs/cd/CD-05-Business-Requirements/CD-05-Business-Requirements.md §5.1 | Fit | CD-09参照で整合（Annex追補済） |
 
 相互参照（PD/他CD）:
 - PD 6.9 原則、PD 6.10 一般要件、PD 6.11 変更管理
@@ -165,15 +165,21 @@ status: working
 
 | CD | 要件ID | 要件概要 | 出典（相対パス＋見出し） | 判定(Fit/Partial/Gap/N/A) | 備考 |
 |----|--------|----------|---------------------------|---------------------------|------|
-| CD-08 | IEA-6.1-WCAG | 公開UI/文書のWCAG 2.2 AA（JIS相当）適合 | docs/cd/CD-08-Inclusion-Equitability-and-Accessibility/CD-08-Inclusion-Equitability-and-Accessibility.md §6.1 | Partial | 適合宣言/監査手順の整備要 |
-| CD-08 | IEA-6.2-Lang | 中核フローの多言語/平易表現 | docs/cd/CD-08-Inclusion-Equitability-and-Accessibility/CD-08-Inclusion-Equitability-and-Accessibility.md §6.2 | Partial | 言語範囲/更新SLAの確定要 |
-| CD-08 | IEA-6.2-Alt | 低帯域/支援技術/オフライン代替 | docs/cd/CD-08-Inclusion-Equitability-and-Accessibility/CD-08-Inclusion-Equitability-and-Accessibility.md §6.2 | Fit | 実装方針ドラフトあり |
-| CD-08 | IEA-6.3-Grievance | アクセシブルな苦情受付とSLA | docs/cd/CD-08-Inclusion-Equitability-and-Accessibility/CD-08-Inclusion-Equitability-and-Accessibility.md §6.3 | Partial | チャネル/エスカレーション詳細要 |
-| CD-08 | IEA-6.4-Transparency | IEAポリシー/適合/改善計画の公開 | docs/cd/CD-08-Inclusion-Equitability-and-Accessibility/CD-08-Inclusion-Equitability-and-Accessibility.md §6.4 | Partial | KPI/公開頻度の確定要 |
+| CD-08 | IEA-6.1.1 | 公開UI/文書のWCAG 2.2 AA（JIS相当）適合 | docs/cd/CD-08-Inclusion-Equitability-and-Accessibility/CD-08-Inclusion-Equitability-and-Accessibility.md §6.1 | Partial | 適合宣言/監査手順の整備要 |
+| CD-08 | IEA-6.2.1 | 中核フローの多言語/平易表現 | docs/cd/CD-08-Inclusion-Equitability-and-Accessibility/CD-08-Inclusion-Equitability-and-Accessibility.md §6.2 | Partial | 言語範囲/更新SLAの確定要 |
+| CD-08 | IEA-6.2.2 | 低帯域/支援技術/オフライン代替 | docs/cd/CD-08-Inclusion-Equitability-and-Accessibility/CD-08-Inclusion-Equitability-and-Accessibility.md §6.2 | Fit | 実装方針ドラフトあり |
+| CD-08 | IEA-6.2.5 | 非デジタル代替/代理提示（ガーディアンシップ）SOPの整備/公開 | docs/cd/CD-08-Inclusion-Equitability-and-Accessibility/CD-08-Inclusion-Equitability-and-Accessibility.md §6.2 | Fit | `CD-04` SLA, `CD-05` ガーディアン, `CD-07/09` と整合 |
+| CD-08 | IEA-6.3.1 | アクセシブルな苦情受付とSLA | docs/cd/CD-08-Inclusion-Equitability-and-Accessibility/CD-08-Inclusion-Equitability-and-Accessibility.md §6.3 | Partial | チャネル/エスカレーション詳細要 |
+| CD-08 | IEA-6.4.1 | IEAポリシー/適合/改善計画の公開 | docs/cd/CD-08-Inclusion-Equitability-and-Accessibility/CD-08-Inclusion-Equitability-and-Accessibility.md §6.4 | Partial | KPI/公開頻度の確定要 |
+| CD-08 | IEA-7.1.1 | KPI: 多言語カバレッジ（定義/式/目標≥95%/月次/責任） | docs/cd/CD-08-Inclusion-Equitability-and-Accessibility/CD-08-Inclusion-Equitability-and-Accessibility.md §7.1 | Fit | 年次公開（§6.4）連動 |
+| CD-08 | IEA-7.1.2 | KPI: a11y回帰（重大=0, 軽微≤3/リリース） | docs/cd/CD-08-Inclusion-Equitability-and-Accessibility/CD-08-Inclusion-Equitability-and-Accessibility.md §7.1 | Fit | 付録13.3チェック準拠 |
+| CD-08 | IEA-7.1.3 | KPI: 苦情SLA達成率（≥90%） | docs/cd/CD-08-Inclusion-Equitability-and-Accessibility/CD-08-Inclusion-Equitability-and-Accessibility.md §7.1 | Fit | `CD-04`のSLAと連動 |
+| CD-08 | IEA-13.2-EIA | 付録: Equity Impact Assessment 最小様式 | docs/cd/CD-08-Inclusion-Equitability-and-Accessibility/CD-08-Inclusion-Equitability-and-Accessibility.md §13.2 | Fit | 重大変更時に実施/要旨公開（§6.4） |
+| CD-08 | IEA-13.3-A11yChecklist | 付録: a11y自動/手動 最小チェックリスト | docs/cd/CD-08-Inclusion-Equitability-and-Accessibility/CD-08-Inclusion-Equitability-and-Accessibility.md §13.3 | Fit | 重大変更時のテストに使用（§6.1） |
 
 相互参照（PD/他CD）:
 - PD 6.9 原則、PD 6.10 一般要件、PD 6.11 変更管理
-- CD-04（ガバナンス: 苦情/透明性）、CD-06（UI技術/アクセシビリティ）、CD-07（個人情報/ログ）
+- CD-04（ガバナンス: 苦情/透明性/SLA）、CD-05（ビジネス: ガーディアン/サービス）、CD-06（UI技術/アクセシビリティ）、CD-07（個人情報/ログ）、CD-09（法務: 契約/SLA/DPA）
 
 ## CD-10 Extension Guide — Crosswalk (Fit/Gap)
 
@@ -184,6 +190,10 @@ status: working
 | CD-10 | EG-3.1 | 登録項目（ID/版/状態/発効/管轄/URL） | docs/cd/CD-10-Extension-Guide/CD-10-Extension-Guide.md §5.3 | Fit | Trust Registryに登録 |
 | CD-10 | EG-3.2 | 有効化/無効化の手順と通知猶予 | docs/cd/CD-10-Extension-Guide/CD-10-Extension-Guide.md §5.3 | Fit | 緊急無効化（MAY）定義 |
 | CD-10 | EG-4.1 | 通知（対象/媒体/タイミング） | docs/cd/CD-10-Extension-Guide/CD-10-Extension-Guide.md §5.4 | Fit | PD 6.12/6.11 と整合 |
+| CD-10 | EG-3.5 | TRプロトコル準拠（検討/代替API要件） | docs/cd/CD-10-Extension-Guide/CD-10-Extension-Guide.md §5.3 | Partial | 実装時にプロトコル選定/互換API仕様化が必要 |
+| CD-10 | EG-3.6 | 認可クエリ回答能力（Issuer×Credential） | docs/cd/CD-10-Extension-Guide/CD-10-Extension-Guide.md §5.3 | Fit | Yomaベンチマークと整合 |
+| CD-10 | EG-4.4 | 認証済み通知と証跡アーカイブ | docs/cd/CD-10-Extension-Guide/CD-10-Extension-Guide.md §5.4 | Partial | 署名方式（DID/RSS署名）と保管SLAの定義要 |
+| CD-10 | §9 | 事前告知の段階化（30d/7d） | docs/cd/CD-10-Extension-Guide/CD-10-Extension-Guide.md §9 | Fit | Sovrin慣行と整合（重大変更=30d） |
 
 相互参照（PD/他CD）:
 - PD 6.11/6.12（変更・拡張）、CD-03/04/06/07/09
@@ -233,6 +243,7 @@ status: working
     - Next: 料金表案・年次見直し方針、失効/更新通知UX・運用の具体化、SLA目標値と測定方法の確定（§5A連動）
 
 - CD-08 IEA
+  - Resolved 2025-10-06: KPI定義（§7.1: 言語≥95%, 回帰0/≤3, 苦情SLA≥90%）, SOP要求（§6.2 非デジタル/代理提示）, 付録追加（§13.2 EIA, §13.3 a11y）
   - WCAG 2.2 AA 適合運用（Partial）
     - Next: 適合宣言、監査頻度、対象範囲、エビデンス保管
   - 多言語/平易文・苦情チャネル・透明性KPI（Partial）

@@ -17,6 +17,8 @@
 - Plain Language（平易な言葉）原則
 - W3C Verifiable Credentials Data Model 1.x Security Considerations（CD-07と整合）
 - ISO/IEC 27001（情報セキュリティ管理に関する参考：CD-07）
+ - WAI-ARIA Authoring Practices 1.2（APG）
+ - EN 301 549（ICT製品・サービスのアクセシビリティ要件）
 
 ## Japanese Law (alignment points)
 - 障害者差別解消法（合理的配慮、行政/事業者の配慮義務に関する指針）

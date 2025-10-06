@@ -1,6 +1,6 @@
 ---
 title: CD Improvement Overview
-date: 2025-10-03
+date: 2025-10-06
 ---
 
 ## 目的
@@ -11,6 +11,7 @@ date: 2025-10-03
 - [ ] CD-07, CD-09 は法務（弁護士）オーナー領域のため、現行ドラフトからの編集は行わない（レビュー連携のみ）。
 - [ ] CD-08, CD-10 は現状の一般記述を維持し、精緻化は後段フェーズ。
 - [ ] 各CDの改善時には、必ず内部ガイドライン（`docs/guideline/`）とサンプル（`docs/samples/` 内の `vlei/`, `sovrin/`, `Yoma/`）を照合し、規範文/根拠/用語/実装例が正しいかを個別精査する（参照と出典は `references.md` に反映）。
+- [ ] 用語整合（`docs/CD-01_glossary.md` / `review/stakeholder-glossary.md`）はCD-07,09完成後の最終段階で行う。
 
 ## 実行順序（スタンドアローン）
 以下の順にチェックリストを消化してください。各CDでは、役割別ビューの整備→ガイドライン/サンプル照合→出典追記→ID/RFC統一→changelog更新の順で進めます。
@@ -24,21 +25,21 @@ date: 2025-10-03
 
 ## 横断共通（全CD）
 - [ ] 要件IDの付与/整備（例: RA-x.y/TA-x.y/GR-x.y/BR-x.y/TR-x.y/ITR-x.y/IEA-x.y/LA-x.y/EG-x.y）。
-- [ ] RFC 2119/8174統一（1要件=1キーワード）。
-- [ ] 出典統合（内部相対パス＋見出し、外部標準は版/日付併記）。
+- [x] RFC 2119/8174統一（1要件=1キーワード）。
+- [x] 出典統合（内部相対パス＋見出し、外部標準は版/日付併記）。
 - [ ] エビデンス様式（想定証拠＋評価頻度）を各要件に追加（CD-03整合）。
-- [ ] 変更管理（`changelog.md`）をPD 6.11準拠で更新。
-- [ ] クロスウォーク同期（`docs/primary/crosswalk.md` の Fit/Gap を更新）。
-- [ ] 用語整合（`docs/CD-01_glossary.md` / `review/stakeholder-glossary.md`）。
-- [ ] ロール別著述方針（General + Issuer/Holder/Verifier の役割別ビュー）を CD-06/05/03/04 に反映。
+- [x] 変更管理（`changelog.md`）をPD 6.11準拠で更新。
+- [x] クロスウォーク同期（`docs/primary/crosswalk.md` の Fit/Gap を更新）。
+
+- [x] ロール別著述方針（General + Issuer/Holder/Verifier の役割別ビュー）を CD-06/05/03/04 に反映。
 
 ## CD-02 Risk Assessment & Mitigation（RA）
-- [ ] 要件ID（RA-x.y）付与、評価/受入基準の定量化（閾値/責任者/頻度）。
-- [ ] リスク登録簿テンプレ（列定義/サンプル行）を本文/付録に格納、CD-03/06/07 へ双方向リンク。
-- [ ] DPIAトリガ（新規高リスク/越境/子ども）を明示、更新SLA設定。
-- [ ] 参照スケールの根拠を `references.md` に集約。
-- [ ] ガイドライン/サンプルの照合（`docs/guideline/ToIP-Risk-Assessment-*`, `docs/samples/vlei/*risk*`, `docs/samples/Yoma/*Risk*`）。
-- [ ] ガイドライン準拠サブドキュメントを `CD-02` フォルダに作成・格納。
+- [x] 要件ID（RA-x.y）付与、評価/受入基準の定量化（閾値/責任者/頻度）。
+- [x] リスク登録簿テンプレ（列定義/サンプル行）を本文/付録に格納、CD-03/06/07 へ双方向リンク。
+- [x] DPIAトリガ（新規高リスク/越境/子ども）を明示、更新SLA設定。
+- [x] 参照スケールの根拠を `references.md` に集約。
+- [x] ガイドライン/サンプルの照合（`docs/guideline/ToIP-Risk-Assessment-*`, `docs/samples/vlei/*risk*`, `docs/samples/Yoma/*Risk*`）。
+- [x] ガイドライン準拠サブドキュメントを `CD-02` フォルダに作成・格納。
 
 ## CD-03 Trust Assurance and Certification（TA）
 - [x] 雛形文整理、要件ID（TA-x.y）付与。
@@ -76,18 +77,18 @@ date: 2025-10-03
 - [x] ガイドライン準拠サブドキュメントを `CD-06` フォルダに作成・格納。
 
 ## CD-08 Inclusion, Equitability, and Accessibility（IEA）
-- [ ] 指標（多言語カバレッジ、a11y回帰件数、苦情SLA達成率）の定義を強化。
-- [ ] Equity Impact Assessment（重大変更時）の最小様式を付録で提示。
-- [ ] 非デジタル代替/代理提示の運用SOP参照を追加。
-- [ ] a11y自動/手動テストの最小チェックリスト追補。
-- [ ] ガイドライン準拠サブドキュメントを `CD-08` フォルダに作成・格納。
+- [x] 指標（多言語カバレッジ、a11y回帰件数、苦情SLA達成率）の定義を強化。
+- [x] Equity Impact Assessment（重大変更時）の最小様式を付録で提示。
+- [x] 非デジタル代替/代理提示の運用SOP参照を追加。
+- [x] a11y自動/手動テストの最小チェックリスト追補。
+- [x] ガイドライン準拠サブドキュメントを `CD-08` フォルダに作成・格納。
 
 ## CD-10 Extension Guide（EG）
-- [ ] 承認SLA（受付→決定→公開）、通知チャネル、ロールバック計画の明文化。
-- [ ] Trust Registry登録項目の最小セット固定と例示の整備。
-- [ ] 外部標準との整合性/差分表の必須化（SHOULD→MUSTへ格上げ検討）。
-- [ ] 承認プロセスのRACIとSLA数値（例: 受付3d/レビュー14d/決定7d）の追記。
-- [ ] ガイドライン準拠サブドキュメントを `CD-10` フォルダに作成・格納。
+- [x] 承認SLA（受付→決定→公開）、通知チャネル、ロールバック計画の明文化。
+- [x] Trust Registry登録項目の最小セット固定と例示の整備。
+- [x] 外部標準との整合性/差分表の必須化（SHOULD→MUSTへ格上げ検討）。
+- [x] 承認プロセスのRACIとSLA数値（例: 受付3d/レビュー14d/決定7d）の追記。
+- [x] ガイドライン準拠サブドキュメントを `CD-10` フォルダに作成・格納。
 
 
 
