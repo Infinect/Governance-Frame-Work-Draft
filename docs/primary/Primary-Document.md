@@ -26,6 +26,12 @@ status: draft
 - RFC 2119およびRFC 8174で定義されるBCP 14キーワード（例: MUST, SHALL, SHOULD, MAY）は、全て大文字で表記された場合に限り本書で規範的に解釈される。小文字で記載された場合は説明的な意味合いとみなす。
 - 本エコシステム固有の略語、DID、VCタイプ識別子はGlossaryに登録し、PDでは簡潔に参照する（SHOULD）。
 
+- 要件IDスキームは各CDで一貫して用いる（MUST）。接頭辞: RA/TA/GR/BR/TR/ITR/IEA/LA/EG（例: RA-x.y, TA-x.y, ...）。
+- 1要件につきBCP 14キーワードは1つに限定する（MUST）。
+- 参照表記は、内部は相対パス＋見出し、外部標準は版・日付を併記する（MUST）。
+- 用語整合（Glossary反映）はCD-07およびCD-09の確定後、最終段階で一括実施する（SHOULD）。
+- 本PDおよび各CDはGeneral＋Issuer/Holder/Verifierのロール別ビューを整備する（SHOULD）。
+
 BCP 14解釈（原文）:
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in BCP 14 [RFC2119] [RFC8174] when, and only when, they appear in all capitals, as shown here.
 
@@ -58,6 +64,8 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 3. DIDおよびTrust Registryの維持管理を委任し、少なくとも年1回の監査証跡を保持する（MUST）。
 4. ガバナンスに関わる利害関係者のコンプライアンスに関する最終裁定を行う（SHOULD）。
 
+5. サービスプロバイダー（委託先/再委託先）の監督責任を保持し、PD-GR-09に基づく要件フローダウン、監査権限、是正措置の履行を確認する（MUST）。
+
 ## 5 Administering Authority（運用事務局）
 - 名称: 株式会社Infinect ガバナンス事務局
 - 主担当部門: Trust Registry & Compliance Operations
@@ -69,6 +77,8 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 3. KPI/品質指標（例: SLA準拠率、発行者監査完了率、苦情対応日数）のモニタリングおよびレポート（SHOULD）。
 4. ステークホルダーへのコミュニケーション（FAQ、公開コメント、ワークショップ等）の実施と記録（SHOULD）。
 5. 外部委託（翻訳、法的レビュー等）を行う場合、契約条件と成果物をCD-09（Legal Agreements）に記録し、Governing Authorityへ定期報告する（MUST）。
+
+6. サービスプロバイダー管理を運用し、契約への要件フローダウン、SLA監視、証跡保管、定期評価、終了時のデータ返却/削除の確認を実施する（MUST）。
 
 役割分離:
 - Governing Authorityは最終承認とガバナンス監督を担い、Administering Authorityは日々の運用・調整・記録管理を担う（SHOULD）。
@@ -95,18 +105,18 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 | ID | Objective | Metric | Target Date | Owner |
 | --- | --- | --- | --- | --- |
 | PD-OBJ-01 | PD v1.0を公開し、DID署名済みの恒久リンクで提供する | DID URL登録、署名済みPDF/HTML公開 | 2026-03-31 | Governing Authority |
-| PD-OBJ-02 | Glossary CDを含む主要CD（CD-01〜CD-05）のドラフト版を揃える | 各CDドラフト発行、レビュー記録 | 2025-12-31 | Administering Authority |
+| PD-OBJ-02 | Glossary CDを含む主要CD（CD-01〜CD-06）のドラフト版を揃える | 各CDドラフト発行、レビュー記録 | 2025-12-31 | Administering Authority |
 | PD-OBJ-03 | 承認Issuer向けコンプライアンス監査手順を文書化する | CD-07（Operational Policies）に監査手順追加 | 2026-06-30 | Administering Authority |
 | PD-OBJ-04 | VC発行および検証の可用性SLAを定義・測定する | SLA指標定義、四半期レポート発行 | 2026-03-31 | Trust Registry Operator |
 
 注記: 上記の目標は9の原則と整合している（MUST）。
 
 ## 9 Principles（基本原則）
-1. **合法性と規制準拠**: 日本の個人情報保護法（APPI）および関連法令、ならびに適用される国際規格に従う（must）。
-2. **透明性と説明責任**: PDおよびCD、主要な意思決定、変更履歴を公開し、関係者からの問い合わせに応答できるようにする（should）。
-3. **最小開示とプライバシー保護**: VCには目的達成に必要な最小限の属性のみを含め、クリプトグラフィックなプライバシー保護を適用する（must）。
-4. **相互運用性とオープンスタンダード**: W3C、OIDF、ISO等のオープン標準に基づく実装を優先し、ベンダーロックインを回避する（should）。
-5. **継続的改善と保証**: リスク評価、監査、品質指標を継続的に実施し、エコシステムの信頼水準を維持・向上させる（should）。
+1. **合法性と規制準拠**: 日本の個人情報保護法（APPI）および関連法令、ならびに適用される国際規格に従う（MUST）。
+2. **透明性と説明責任**: PDおよびCD、主要な意思決定、変更履歴を公開し、関係者からの問い合わせに応答できるようにする（SHOULD）。
+3. **最小開示とプライバシー保護**: VCには目的達成に必要な最小限の属性のみを含め、クリプトグラフィックなプライバシー保護を適用する（MUST）。
+4. **相互運用性とオープンスタンダード**: W3C、OIDF、ISO等のオープン標準に基づく実装を優先し、ベンダーロックインを回避する（SHOULD）。
+5. **継続的改善と保証**: リスク評価、監査、品質指標を継続的に実施し、エコシステムの信頼水準を維持・向上させる（SHOULD）。
 
 ## 10 General Requirements（全般要件）
 - **PD-GR-01**: 参加組織はAPPI、労働基準法、個人番号法などの関連法令を遵守し、コンプライアンス証跡を保持しなければならない（MUST）。
@@ -117,6 +127,9 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 - **PD-GR-06**: 利害関係者からの苦情・紛争はCD-04（Governance Requirements）で定義するプロセスに従い処理し、解決状況を追跡する（SHOULD）。
 
 - **PD-GR-07**: 本コミュニティに適用される行動規範（Code of Conduct）を定め、すべての参加者に周知・遵守させる（MUST）。
+
+- **PD-GR-08**: 各CDの要件には想定証拠の様式、評価頻度、責任ロールを明記し、CD-03の定義と整合させなければならない（MUST）。
+- **PD-GR-09**: 委託先・再委託先などのサービスプロバイダーに対して、適用可能な要件のフローダウン、SLA、監査権限、是正措置、終了時のデータ返却/削除を契約上で明記し、遵守を監督しなければならない（MUST）。
 
 ## 11 Revisions（改訂・変更管理）
 変更ワークフロー:
@@ -137,6 +150,8 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 
 識別方針:
 - 本PDおよび各CDの新バージョンは、DID 1.0のバージョニング構文に従うDID URLで識別しなければならない（MUST）。
+
+- 変更履歴（`changelog.md`）は本節の要件に従い維持し、版番号・日付・概要を一貫形式で管理しなければならない（MUST）。
 
 改訂履歴（参考）:
 | Version | Date | Author | Summary |
