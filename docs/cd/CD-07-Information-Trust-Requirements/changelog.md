@@ -11,3 +11,5 @@
   - Added Appendix 12: VC-enabled compliance matrix
   - Marked provisional completion of CD-07 draft
  - 2025-09-23: Crosswalk rows added to `docs/primary/crosswalk.md`; added PD/CD cross-references; updated references
+ - 2025-11-05: Replaced main document with revised/cd7.md; aligned RFC 2119/8174 (BCP 14) wording; added [MUST]/[SHOULD] labels at item level; kept IDs only for MUST items; converted headings to 【MUST】/【SHOULD】. 内容に実質的変更なし（表記・体裁の統一）。
+ - 2025-11-05: Minor consistency fixes: added titles to empty 【MUST】 subheadings in §5.1/§5.2/§5.3/§5.5.

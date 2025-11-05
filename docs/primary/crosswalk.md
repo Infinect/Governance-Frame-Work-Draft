@@ -68,20 +68,20 @@ status: working
 
 | CD | 要件ID | 要件概要 | 出典（相対パス＋見出し） | 判定(Fit/Partial/Gap/N/A) | 備考 |
 |----|--------|----------|---------------------------|---------------------------|------|
-| CD-07 | Sec-Policy | ITセキュリティ方針の制定・年次見直し・責任者任命 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §5.1 | Fit | 証憑テンプレート/公開場所の定義は今後 |
-| CD-07 | Third-Party | 委託先/第三者の方針整合と管理 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §5.1 | Partial | 契約条項の標準化（CD-09）と監査頻度の明記要 |
-| CD-07 | Access-Auth | アクセス前認証・鍵アクティベーション保護・職務分離 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §5.1 | Fit | 運用手順書の参照と教育記録 |
-| CD-07 | Availability | 可用性目標定義・実績証跡保持 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §5.1 | Partial | 目標値/測定頻度はPD-OBJ/運用で要確定 |
-| CD-07 | Privacy-Consent | 明示的同意取得/撤回/目的公開 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §5.2 | Fit | UI/ログ要件はTR/PDと整合 |
-| CD-07 | Lawful-Basis | 各処理の法的根拠の定義・記録 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §5.2 | Fit | 法域別テンプレートをCD-09で補完 |
-| CD-07 | Logging | 監査ログの生成・保持・改ざん耐性 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §5.3 | Fit | SIEM/保持年限の具体は運用設計で追補 |
-| CD-07 | Incident | インシデント対応手順・調査計画 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §5.3 | Fit | 当局・本人通知の基準はPD 6.10と整合 |
-| CD-07 | Retention-Deletion | 保存期間定義・満了後の安全削除 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §5.4 | Fit | 暗号消去等の手順書参照 |
-| CD-07 | Cross-Border | 越境移転の適法化・契約・体制確認 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §6.2 | Partial | 監査頻度/体制確認テンプレ要 |
-| CD-07 | JP-Law-APPI | APPI準拠（目的限定/記録/本人権利対応） | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §6.1 | Fit | 台帳/ワークフローの実装依存 |
-| CD-07 | Telecom-External | 外部送信規律・通信の秘密 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §6.5 | Partial | タグ/SDK管理と表示UXの標準化要 |
-| CD-07 | MyNumber | 番号法の安全管理・分離・廃棄 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §6.6 | Fit | 特定個人情報の特則運用を明確化 |
-| CD-07 | Education | 学歴/資格情報の真正性/差別防止 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §6.7 | Partial | スキーマ整合と最小開示UIの定義要 |
+| CD-07 | Sec-Policy | ITセキュリティ方針の制定・年次見直し・責任者任命 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §4.1 | Fit | 証憑テンプレート/公開場所の定義は今後 |
+| CD-07 | Third-Party | 委託先/第三者の方針整合と管理 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §4.1 | Partial | 契約条項の標準化（CD-09）と監査頻度の明記要 |
+| CD-07 | Access-Auth | アクセス前認証・鍵アクティベーション保護・職務分離 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §4.1 | Fit | 運用手順書の参照と教育記録 |
+| CD-07 | Availability | 可用性目標定義・実績証跡保持 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §4.1 | Partial | 目標値/測定頻度はPD-OBJ/運用で要確定 |
+| CD-07 | Privacy-Consent | 明示的同意取得/撤回/目的公開 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §4.2 | Fit | UI/ログ要件はTR/PDと整合 |
+| CD-07 | Lawful-Basis | 各処理の法的根拠の定義・記録 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §4.2 | Fit | 法域別テンプレートをCD-09で補完 |
+| CD-07 | Logging | 監査ログの生成・保持・改ざん耐性 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §4.3 | Fit | SIEM/保持年限の具体は運用設計で追補 |
+| CD-07 | Incident | インシデント対応手順・調査計画 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §4.3 | Fit | 当局・本人通知の基準はPD 6.10と整合 |
+| CD-07 | Retention-Deletion | 保存期間定義・満了後の安全削除 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §4.5 | Fit | 暗号消去等の手順書参照 |
+| CD-07 | Cross-Border | 越境移転の適法化・契約・体制確認 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §4.5 | Partial | 監査頻度/体制確認テンプレ要 |
+| CD-07 | JP-Law-APPI | APPI準拠（目的限定/記録/本人権利対応） | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §5.1 | Fit | 台帳/ワークフローの実装依存 |
+| CD-07 | Telecom-External | 外部送信規律・通信の秘密 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md §5.2 | Partial | タグ/SDK管理と表示UXの標準化要 |
+| CD-07 | MyNumber | 番号法の安全管理・分離・廃棄 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md | Fit | 特定個人情報の特則運用を明確化 |
+| CD-07 | Education | 学歴/資格情報の真正性/差別防止 | docs/cd/CD-07-Information-Trust-Requirements/CD-07-Information-Trust-Requirements.md | Partial | スキーマ整合と最小開示UIの定義要 |
 
 相互参照（PD/他CD）:
 - PD 6.9 原則、PD 6.10 一般要件、PD 6.11 変更管理
@@ -131,13 +131,13 @@ status: working
 |----|--------|----------|---------------------------|---------------------------|------|
 | CD-09 | LEG-5-Parties | 当事者特定と文書構造の定義 | docs/cd/CD-09-Legal-Agreements/CD-09-Legal-Agreements.md §5 | Fit | 優先順位の定義含む |
 | CD-09 | LEG-6.4-Privacy | 機密保持/データ保護/プライバシー | docs/cd/CD-09-Legal-Agreements/CD-09-Legal-Agreements.md §6.4 | Partial | DPA付属の整備途中（添付雛形あり） |
-| CD-09 | LEG-DPA | DPAを付属文書として用意 | docs/cd/CD-09-Legal-Agreements/CD-09-Legal-Agreements.md §6.4; docs/cd/CD-09-Legal-Agreements/attachments/DPA_minimal.md | Partial | Annexの具体化・法域別適合要 |
-| CD-09 | LEG-SLA | SLAを付属文書として用意 | docs/cd/CD-09-Legal-Agreements/CD-09-Legal-Agreements.md §7; docs/cd/CD-09-Legal-Agreements/attachments/SLA_minimal.md | Partial | 目標値/測定方法の確定要 |
+| CD-09 | LEG-DPA | DPAを付属文書として用意 | docs/cd/CD-09-Legal-Agreements/CD-09-Legal-Agreements.md §8.2; docs/cd/CD-09-Legal-Agreements/attachments/DPA_minimal.md | Partial | Annexの具体化・法域別適合要 |
+| CD-09 | LEG-SLA | SLAを付属文書として用意 | docs/cd/CD-09-Legal-Agreements/CD-09-Legal-Agreements.md §8.3; docs/cd/CD-09-Legal-Agreements/attachments/SLA_minimal.md | Partial | 目標値/測定方法の確定要 |
 | CD-09 | LEG-CB | 越境移転の体制確認チェックリスト | docs/cd/CD-09-Legal-Agreements/attachments/CrossBorder_Checklist.md | Partial | 法務レビュー後に運用確定 |
 | CD-09 | LEG-EXT | 外部送信表示・SDK管理標準 | docs/cd/CD-09-Legal-Agreements/attachments/ExternalTransmission_SDK_Standard.md | Partial | 表示/同意/台帳の標準化を策定 |
-| CD-09 | LEG-6.6-Audit | コンプライアンス/監査権限 | docs/cd/CD-09-Legal-Agreements/CD-09-Legal-Agreements.md §6.6 | Fit | CD-03と整合 |
-| CD-09 | LEG-6.7-Change | 変更通知/終了/存続条項 | docs/cd/CD-09-Legal-Agreements/CD-09-Legal-Agreements.md §6.7 | Fit | 通知期間/離脱権定義済み |
-| CD-09 | LEG-6.8-Law | 準拠法/管轄/紛争解決 | docs/cd/CD-09-Legal-Agreements/CD-09-Legal-Agreements.md §6.8 | Partial | 管轄/ADR詳細はドラフト |
+| CD-09 | LEG-6.6-Audit | コンプライアンス/監査権限 | docs/cd/CD-09-Legal-Agreements/CD-09-Legal-Agreements.md | Fit | CD-03と整合 |
+| CD-09 | LEG-6.7-Change | 変更通知/終了/存続条項 | docs/cd/CD-09-Legal-Agreements/CD-09-Legal-Agreements.md §5.1 | Fit | 通知期間/離脱権定義済み |
+| CD-09 | LEG-6.8-Law | 準拠法/管轄/紛争解決 | docs/cd/CD-09-Legal-Agreements/CD-09-Legal-Agreements.md §8.1 | Partial | 管轄/ADR詳細はドラフト |
 | CD-09 | LEG-8-Jurisdictions | 法域準拠（共通原則/同期） | docs/cd/CD-09-Legal-Agreements/CD-09-Legal-Agreements.md §8 | Partial | 管轄別付録の充実要 |
 
 相互参照（PD/他CD）:
