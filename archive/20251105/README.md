@@ -190,8 +190,3 @@ python .\scripts\pdf_to_markdown_converter.py "pdfdocs\vlei\2023-08-30_vlei-egf-
 - `plan/phase2/primary-document-plan.md`（PD詳細化の進め方）
 - `review/legal-review-overview.md`（法的レビューの概要）
 - `notes/links.md`（原典URL・変換ファイル対応表）
-
-## Snapshot metadata
-- Snapshot date: 2025-11-05
-- Commit: 67b4c1d
-- Scope: User-created snapshot under `archive/20251105/`

@@ -1,9 +1,3 @@
----
-title: CD-05 Business Requirements
-date: 2025-09-20
-status: draft
----
-
 
 # 1. 目的（Purpose）
 職歴証明VCエコシステムの持続可能な運営と公平な価値交換を確保するため、利害関係者の役割・責任、ビジネス上の必須要件（MUST）/推奨要件（SHOULD）/任意要件（MAY）を定義し、適合証拠の例と変更管理の方針を示す。
@@ -12,7 +6,7 @@ status: draft
 本CDは、本エコシステムのガバナンス機関、発行者、検証者、保持者、監査/認定主体に適用される。さらに、各役割の業務を委託されたサービスプロバイダー（委託先/再委託先）にも等しく適用され、当該義務は契約（`CD-09`）によりフローダウンする。技術的要件は `CD-06`、情報トラスト要件は `CD-07`、適合性評価は `CD-03`、ガバナンス要件は `CD-04`、契約は `CD-09` を参照。
 
 # 3. 用語・定義（Terms and Definitions）
-- 正本は `docs/CD-01_glossary.md` を参照すること。RFC 2119/8174 の規範用語（MUST/SHOULD/MAY 等）を用いる。
+- 正本は CD-01_glossary.md（用語集）を参照すること。RFC 2119/8174 の規範用語（MUST/SHOULD/MAY 等）を用いる。
 
 # 4. 役割と責任（Roles and Responsibilities）
 - ガバナンス機関（GA）: 方針・監督、最終的な解釈、紛争処理の上訴窓口。
@@ -32,8 +26,8 @@ status: draft
 - [BR-5.1.4] [MUST] 事業継続（BCP/DR）: キー/証明書のローテーション、フェイルオーバー、復旧RTO/RPO目標を定義し試験すること（出典: 本CD派生）。
 - [BR-5.1.5] [MUST] 契約整合: 利用規約、DPA、SLA との整合（監査権、再委託管理を含む）を確保すること（出典: 本CD派生／`CD-09` 整合）。
 - [BR-5.1.6] [MUST] 紛争・制裁: 違反区分と制裁（停止/終了）、紛争解決の手順/管轄を定義すること（出典: 本CD派生／`CD-04`, `CD-09` 整合）。
-- [BR-5.1.7] [MUST] サービス可用性目標: すべての必須サービスについて可用性目標（SLA）を定義すること（出典: `docs/samples/vlei/2022-12-16_vlei-egf-v30-business-requirements_v10-final_reflow.md` 3）。
-- [BR-5.1.8] [MUST] 持続可能な資金計画: 事業運営の収支責任と持続可能な資金計画を確立すること（出典: `docs/samples/vlei/2022-12-16_vlei-egf-v30-business-requirements_v10-final_reflow.md` 5,6）。
+- [BR-5.1.7] [MUST] サービス可用性目標: すべての必須サービスについて可用性目標（SLA）を定義すること（出典: vLEI Business Requirements v3.0 3）。
+- [BR-5.1.8] [MUST] 持続可能な資金計画: 事業運営の収支責任と持続可能な資金計画を確立すること（出典: vLEI Business Requirements v3.0 5,6）。
 - [BR-5.1.9] [MUST] 料金変更の告知: フィー改定は発効30日前までに通知すること。重大な変更は参加者に対し退会/移転の合理的猶予を与えること（出典: 本CD派生）。
 - [BR-5.1.10] [MUST] オンボーディング/オフボーディング: 参加申込、審査、契約、稼働開始、停止/終了、データ返還/削除までの業務フローと責任分界を定義し公開すること（出典: 本CD派生）。
 - [BR-5.1.11] [MUST] 非独占性: 発行者/検証者/保持者のいずれも、特定事業者との排他的契約を強制してはならないこと（出典: 本CD派生）。
@@ -49,8 +43,8 @@ status: draft
 - [BR-5.2.5] [SHOULD] 容量計画: 需要増に対するインフラ/体制のスケール計画を策定すること（出典: 本CD派生）。
 - [BR-5.2.6] [SHOULD] 失効/更新/有効期限: 失効通知と有効期限・更新・再発行の条件を定義すること（出典: 本CD派生）。
 - [BR-5.2.7] [SHOULD] 相互運用ロードマップ: OID4VCI/VP、Status List、ディープリンク強化、（有用な場合）ACDC/SAID様式の監査容易性を計画すること（出典: 本CD派生）。
-- [BR-5.2.8] [SHOULD] ガーディアンシップ: 保護者代理提示等に対応するガーディアンシップ機能の導入を検討すること（出典: `docs/samples/Yoma/BusinessRequirements_YomaRules_InterimGF_v1_Mar22docx_reflow.md` 2.1, 2.3）。
-- [BR-5.2.9] [SHOULD] 公平性と包摂: 差別なき取扱いとオンライン/オフライン機会のバランスを考慮すること（出典: `docs/samples/Yoma/BusinessRequirements_YomaRules_InterimGF_v1_Mar22docx_reflow.md` 5.1, 6.1）。
+- [BR-5.2.8] [SHOULD] ガーディアンシップ: 保護者代理提示等に対応するガーディアンシップ機能の導入を検討すること（出典: Yoma Business Requirements（Interim GF v1）2.1, 2.3）。
+- [BR-5.2.9] [SHOULD] 公平性と包摂: 差別なき取扱いとオンライン/オフライン機会のバランスを考慮すること（出典: Yoma Business Requirements（Interim GF v1）5.1, 6.1）。
 - [BR-5.2.10] [SHOULD] サービスクレジット: SLA 未達時には料金減免やクレジットを提供すること（出典: 本CD派生）。
 - [BR-5.2.11] [SHOULD] 公開メトリクス: 参加者が意思決定に使える範囲でメトリクスを匿名化・集計して公開すること（出典: 本CD派生）。
 
@@ -64,10 +58,10 @@ status: draft
 報告: 宛先はガバナンス機関（事務局）。四半期報告は四半期末+7営業日までに提出し、年次で匿名化統計を公開する。報告は DID URL により永続参照可能にする。
 
 ## 5.3 任意要件（MAY）
-- [BR-5.3.1] [MAY] 付帯サービス: 発行・検証・失効以外の付帯サービスを提供してもよい（出典: `docs/samples/vlei/2022-12-16_vlei-egf-v30-business-requirements_v10-final_reflow.md` 2）。
-- [BR-5.3.2] [MAY] 料金表の年次見直し: 年次で料金表を見直してもよい（出典: `docs/samples/vlei/2022-12-16_vlei-egf-v30-business-requirements_v10-final_reflow.md` 4）。
-- [BR-5.3.3] [MAY] 発行者の乗換え: 参加者は契約に従い発行者を変更してもよい（出典: `docs/samples/vlei/2022-12-16_vlei-egf-v30-business-requirements_v10-final_reflow.md` 8）。
-- [BR-5.3.4] [MAY] ターゲティングによる衡平: 社会的目的のための限定的なターゲティングを用いてもよい（出典: `docs/samples/Yoma/BusinessRequirements_YomaRules_InterimGF_v1_Mar22docx_reflow.md` 6.2, 6.3）。
+- [BR-5.3.1] [MAY] 付帯サービス: 発行・検証・失効以外の付帯サービスを提供してもよい（出典: vLEI Business Requirements v3.0 2）。
+- [BR-5.3.2] [MAY] 料金表の年次見直し: 年次で料金表を見直してもよい（出典: vLEI Business Requirements v3.0 4）。
+- [BR-5.3.3] [MAY] 発行者の乗換え: 参加者は契約に従い発行者を変更してもよい（出典: vLEI Business Requirements v3.0 8）。
+- [BR-5.3.4] [MAY] ターゲティングによる衡平: 社会的目的のための限定的なターゲティングを用いてもよい（出典: Yoma Business Requirements（Interim GF v1）6.2, 6.3）。
 
 ## 5.4 証拠の例（Examples of Evidence）
 - SLA 文書（可用性目標、測定・報告方法）。
@@ -130,7 +124,7 @@ status: draft
 適合レベル、評価手順、証拠要求は `CD-03 Trust Assurance and Certification` を参照する。
 
 # 9. レビュー/変更管理
-変更管理は `PD 6.11` に準拠し、当フォルダの `changelog.md` に記録し、相互参照（他CD/PD）を更新する。
+変更管理は `PD 6.11` に準拠し、変更履歴は内部台帳で管理する（提出物には履歴本文を含めない）。相互参照（他CD/PD）は必要に応じ更新する。
 
 # 11. 法務レビューのための問い（任意）
 - 料金改定の通知期間と参加者の契約解除権は十分か（`CD-09` 整合）?
@@ -140,8 +134,8 @@ status: draft
 - 苦情処理・紛争解決の手順/管轄は合理的かつ透明か（`CD-04`/`CD-09` 整合）?
 
 # 10. 参考・出典（References）
-- ToIP Governance Metamodel: `docs/guideline/ToIP-Governance-Metamodel-Specification-Companion-Guide-V10-2021-12-21_reflow.md`
-- vLEI: `docs/samples/vlei/2022-12-16_vlei-egf-v30-business-requirements_v10-final_reflow.md`
-- Yoma（補完）: `docs/samples/Yoma/BusinessRequirements_YomaRules_InterimGF_v1_Mar22docx_reflow.md`
+- ToIP Governance Metamodel Specification Companion Guide V1.0（2021-12-21）
+- vLEI Business Requirements v3.0（2022-12-16）
+- Yoma Business Requirements（Interim GF v1, 2022-03）
 
 # 付録（任意）

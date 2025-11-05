@@ -1,9 +1,3 @@
----
-title: CD-04 Governance Requirements
-date: 2025-09-20
-status: draft
----
-
 
 # 1. 目的（Purpose）
 エコシステムの統治要件（MUST/SHOULD 等）を体系化し、役割・プロセス・アーティファクトに対する最低基準と適合証拠を提示する。
@@ -12,7 +6,7 @@ status: draft
 本CDは、ガバナンス機関（Governing Authority）、管理機関（Administering Authority）、運用者/技術提供者、発行者、検証者、保持者、監査/認定主体に適用される。さらに、各役割の業務を受託するサービスプロバイダー（委託先/再委託先）にも等しく適用され、当該義務は契約（`CD-09`）によりフローダウンし、監督（モニタリング/監査）が行われる。対象は意思決定、苦情・紛争処理、変更管理、文書管理、透明性・説明責任等の統治プロセス全般。
 
 # 3. 用語・定義（Terms and Definitions）+ RFC 2119（任意）
- - 正本は `docs/CD-01_glossary.md`。英語原語を併記。
+ - 正本は CD-01_glossary.md（用語集）。英語原語を併記。
  - 規範用語は RFC 2119/8174 に従う。
 
 # 4. 役割と責任（Roles and Responsibilities）
@@ -40,10 +34,10 @@ status: draft
  - [GR-5.1.11] [MUST] 役割の当事者が業務をサービスプロバイダーへ委託/再委託する場合、契約（`CD-09`）により本CDの統治要件（透明性、変更管理、苦情SLA、記録保持等）をフローダウンし、監督（モニタリング/監査/是正）を実施する。
 
 ## 5.2 文書管理と識別子（アドレス可能性）
-- [GR-5.2.1] [MUST] 各ポリシー/要件は、人間可読でアドレス可能な一意識別子を持つ。（出典: `guideline-extract.md` §5.1）
+- [GR-5.2.1] [MUST] 各ポリシー/要件は、人間可読でアドレス可能な一意識別子を持つ。（出典: ToIP Governance Metamodel Specification Companion Guide V1.0（2021-12-21）§5.1）
 - [GR-5.2.2] [SHOULD] 見出しに一意な番号と名称を付し、参照性を高める。（出典: 同）
 - [GR-5.2.3] [MUST] 管理下の全 Controlled Documents の一覧（スケジュール）を維持し、各版を DID/DID URL 等で一意に識別する。可能な限りリンクと要約を付す。（出典: 同 §6.13）
- - [GR-5.2.4] [MUST] 文書スケジュールは `docs/primary/controlled-documents.md` を正本とし、各CDの `references.md` から相互参照する。
+ - [GR-5.2.4] [MUST] 文書スケジュールは PD の controlled-documents（原典）を正本とし、各CDの参考章から相互参照する。
  - [GR-5.2.5] [MUST] 各CDは版識別のためにフロントマターまたは本文に DID URL（例: `did:example:...?...&relativeRef=/cd/<id>/<file>`）を示し、改訂時に更新する（PD 6.11 整合）。
 
 ## 5.3 変更管理（Revisions）
@@ -120,7 +114,7 @@ CD-02（Risk Assessment & Mitigation）で管理するリスクカテゴリに�
 適合性の評価方法（例）：文書レビュー、プロセス監査、サンプルトレーサビリティ（変更要求→版→公開）、コミュニティ透明性のチェック。
 
 # 8. レビュー/変更管理
-PD 6.11（変更管理）に準拠し、`changelog.md` を維持する。重大な改定時には公開レビュー手順（募集/期間/対応表）を運用する。
+PD 6.11（変更管理）に準拠し、変更履歴は内部台帳で維持する（提出物には履歴本文を含めない）。重大な改定時には公開レビュー手順（募集/期間/対応表）を運用する。
 
 相互参照（Cross-References）:
 - PD 9（原則）: 透明性・代表性・最小開示・保証の原則。
@@ -132,10 +126,9 @@ PD 6.11（変更管理）に準拠し、`changelog.md` を維持する。重大�
 - CD-09（Legal）: 契約、同意、越境移転、委託/再委託の条項設計。
 
 # 9. 参考・出典（References）
-詳細な出典は `docs/cd/CD-04-Governance-Requirements/references.md` を参照。
-- ToIP Governance Metamodel: `docs/guideline/ToIP-Governance-Metamodel-Specification-Companion-Guide-V10-2021-12-21_reflow.md`
-- vLEI: `docs/samples/vlei/2022-12-16_vlei-egf-v30-governance-requirements_v10-final_reflow.md`
-- Yoma: `docs/samples/Yoma/Governance_Requirements_YomaRules_InterimGF_v1_Mar22docx_reflow.md`
+- ToIP Governance Metamodel Specification Companion Guide V1.0（2021-12-21）
+- vLEI Governance Requirements v3.0（2022-12-16）
+- Yoma Governance Requirements（Interim GF v1, 2022-03）
 
 # 10. 法務レビューのための問い（Draft）
 1. 統治機関/管理機関の権限・責任・委任は明確か。利害関係者の代表性は確保されているか。（5.1）

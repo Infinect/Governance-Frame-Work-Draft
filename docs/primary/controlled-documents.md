@@ -1,9 +1,3 @@
----
-title: Controlled Documents Inventory and Policies
-date: 2025-09-20
-status: working
----
-
 ## Purpose
 本ドキュメントは、Primary Document（PD）6.13「Controlled Documents一覧」の詳細版として、各Controlled Document（CD）の目的・境界、責任者、更新頻度、ステータス、参照テンプレート/現行保管場所、および拡張・変更管理の要点を一元管理する。
 

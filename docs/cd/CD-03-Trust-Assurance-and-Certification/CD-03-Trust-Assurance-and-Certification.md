@@ -1,17 +1,5 @@
----
-title: CD-03 Trust Assurance and Certification
-date: 2025-09-20
-status: draft
----
 
 
-# Using this Template（任意）
-本テンプレは CD-03（Trust Assurance and Certification）の目次雛形。必要に応じて ToIP TAC テンプレに合わせて調整。
-
-# Document Information（任意）
-- バージョン: <0.1>
-- 連絡先: <email@example.org>
-- 作成者/貢献者: <name(s)>
 
 # 1. 目的（Purpose）
 ガバナンスの Mandates（MUST）に対する説明責任を担保し、設計/運用有効性を評価するスキームを示す。
@@ -47,7 +35,7 @@ status: draft
 - 公開レジストリ（対象、範囲、ステータス、期間、マーク表示）
 
 # 3. 用語・定義（Terms and Definitions）
-- 正本は `docs/CD-01_glossary.md`。
+- 正本は CD-01_glossary.md（用語集）。
 本CDで頻出する用語（補足）：
 - アテステーション（Attestation）：独立した監査人による評価・所見の表明。
 - 認証（Certification）：スキームに基づく適合判定と登録・監視。
@@ -71,7 +59,7 @@ status: draft
 - [SHOULD] スキーム定義は、ISO/IEC 17029（適合表明の評価）、ISO/IEC 17065（製品/プロセス/サービスの認証機関）、ISO/IEC 17021（マネジメントシステム認証）等の枠組みを参照する。
 
 ## 4.2 アシュアランスの方式（Assurance Modes）
-- [TA-4.2.1] [MUST] 本GFのトラスト・メカニズムは、少なくとも次を選択/併用できるようにする：契約（義務化）、誓約/同意、自己宣言、第三者アテステーション（監査人による）、認証（スキーム準拠）、トラストマーク付与。（出典: `docs/guideline/ToIP-Trust-Assurance-and-Certification-Controlled-Document-Template-V10-2021-10-19_reflow.md` §4）
+- [TA-4.2.1] [MUST] 本GFのトラスト・メカニズムは、少なくとも次を選択/併用できるようにする：契約（義務化）、誓約/同意、自己宣言、第三者アテステーション（監査人による）、認証（スキーム準拠）、トラストマーク付与。（出典: ToIP Trust Assurance and Certification Controlled Document Template V1.0（2021-10-19）§4）
 
 ## 4.3 アシュアランスの水準（Assurance Levels）
 - L0 自己宣言（Self-Declaration）：主体が自ら適合を宣言し証拠を保持。
@@ -83,7 +71,7 @@ status: draft
 本節は、ガバナンス文書の Mandates（MUST）を根拠として作成するトラスト・クリテリアと、評価可能なコントロール実務（Control Practices）を定義する。
 
 ## 5.1 ガバナンス要件クリテリア
-- [TA-5.1.1] [MUST] トラスト・クリテリアは、ガバナンスのMUST命令文から導出し、統治ロールごとに責任と説明責任を明確化する。（出典: `docs/guideline/ToIP-Trust-Assurance-and-Certification-Controlled-Document-Template-V10-2021-10-19_reflow.md` §4.1）
+- [TA-5.1.1] [MUST] トラスト・クリテリアは、ガバナンスのMUST命令文から導出し、統治ロールごとに責任と説明責任を明確化する。（出典: ToIP Trust Assurance and Certification Controlled Document Template V1.0（2021-10-19）§4.1）
 - [TA-5.1.2] [MUST] すべての要件は RFC 2119/8174 の定義に従って表現する。（出典: 同 §1/§4）
 
 ## 5.2 司法管轄クリテリア（任意）
@@ -94,7 +82,7 @@ status: draft
 - [SHOULD] 該当産業標準（例：ISO/IEC 27001、SOC 2、AICPA TSC）を参考に補助クリテリアを定義する。
 
 ## 5.4 TCM/GAITC（任意）
-- [TA-5.4.1] [MUST] 独立監査人や認証が関与する場合、TCM（Trust Criteria Matrix）の証拠列（Column G：Evidence）および監査手続列（Column H：Audit Techniques）を各コントロール実務ごとに完備する。（出典: `docs/guideline/ToIP-Trust-Criteria-Matrix-Companion-Guide-V10-2021-10-19_reflow.md` §2.4/§2.5）
+- [TA-5.4.1] [MUST] 独立監査人や認証が関与する場合、TCM（Trust Criteria Matrix）の証拠列（Column G：Evidence）および監査手続列（Column H：Audit Techniques）を各コントロール実務ごとに完備する。（出典: ToIP Trust Criteria Matrix Companion Guide V1.0（2021-10-19）§2.4/§2.5）
 - [TA-5.4.2] [MUST] 証拠列には「評価頻度（Frequency）」および「責任ロール（Responsible Role）」を含め、評価スケジュールと説明責任を明示する。（CD-03横断整合）
 - [SHOULD] テスト結果の評価とマトリクス更新プロセスを維持する。（出典: 同 §3）
 
@@ -131,7 +119,7 @@ status: draft
 ## 6A.1 General（全ロール共通）
 - クリテリア: RFC 2119適合、ログ/証跡、変更管理（PD 6.11）
 - テスト: 文書レビュー/サンプリング/追跡（要求→変更→公開）
-- 証拠: 方針/手順/記録、`changelog.md`、公開レジストリ、評価頻度、責任ロール
+- 証拠: 方針/手順/記録、変更履歴（内部台帳）、公開レジストリ、評価頻度、責任ロール
 
 ## 6A.2 Issuer（発行者）
 - クリテリア: 署名/鍵管理、失効/ステータスSLA、発行プロファイル（CD-06）
@@ -153,9 +141,9 @@ status: draft
 - [SHOULD] 透明性のため、評価結果の要約・登録情報を公開する（機密/個人情報を除く）。
 
 # 7. レビュー/変更管理
-PD 6.11（変更管理）に準拠し、`changelog.md` を維持する。
+PD 6.11（変更管理）に準拠し、変更履歴は内部台帳で維持する（提出物には履歴本文を含めない）。
 - [TA-7.1] [MUST] 少なくとも年1回、本CDとスキームの見直しを実施し、法令・標準・関連CDの改定時には臨時改訂を行う。
-- [SHOULD] `docs/primary/crosswalk.md` の Fit/Gap を更新し、他CD（CD-02/04/06/07/09）との整合を確認する。
+- [SHOULD] Fit/Gap（クロスウォーク）台帳を更新し、他CD（CD-02/04/06/07/09）との整合を確認する（内部管理）。
 
 相互参照（Cross-References）:
 - PD 9（原則）: 透明性・保証の原則と整合。
@@ -166,20 +154,11 @@ PD 6.11（変更管理）に準拠し、`changelog.md` を維持する。
 - CD-09（Legal）: 契約・同意・越境移転等の法的根拠と条項。
 
 # 8. 参考・出典（References）
-- ガイドライン抽出: `docs/cd/CD-03-Trust-Assurance-and-Certification/guideline-extract.md`
-- TAC Template: `docs/guideline/ToIP-Trust-Assurance-and-Certification-Controlled-Document-Template-V10-2021-10-19_reflow.md`
-- TCM Companion Guide: `docs/guideline/ToIP-Trust-Criteria-Matrix-Companion-Guide-V10-2021-10-19_reflow.md`
-- ToIP Governance Metamodel Companion: `docs/guideline/ToIP-Governance-Metamodel-Specification-Companion-Guide-V10-2021-12-21_reflow.md`
-- vLEI TAF: `docs/samples/vlei/2025-04-16_vlei-egf-v30-trust-assurance-framework_v15_final_reflow.md`
-- Sovrin TAF: `docs/samples/sovrin/Sovrin-Trust-Assurance-Framework-V1_reflow.md`
- - Sovrin Trust Mark Policies: `docs/samples/sovrin/Sovrin-Trust-Mark-Policies-V1_reflow.md`
-
-# 9. 法務レビューのための問い（Draft）
-1. スキームの契約・誓約・自己宣言・認証・マークの各メカニズムにおける義務・責任・救済は明確か。利害相反管理と独立性は担保されているか。（4.2/6章）
-2. 証拠（ログ、設定、契約、個人データを含み得る）の取得・保存・開示は、APPI/GDPR等の法的要件に適合しているか。目的限定/保存期間/越境移転の管理は十分か。（5.2/6章）
-3. 監査人・認証機関・認定機関の役割と責任、責任分配（責任制限・賠償）が契約上明確か。（6.4–6.6）
-4. トラストマークの表示・撤回・誤用対応は、消費者保護/不正表示防止の観点から適切か。（6.7）
-5. 異議申立・紛争解決の手続（内部審査、第三者調停/仲裁、裁判管轄）は定義されているか。（6.2）
-
+- ToIP Trust Assurance and Certification Controlled Document Template V1.0（2021-10-19）
+- ToIP Trust Criteria Matrix Companion Guide V1.0（2021-10-19）
+- ToIP Governance Metamodel Specification Companion Guide V1.0（2021-12-21）
+- vLEI Trust Assurance Framework v3.0（公開版・日付参照）
+- Sovrin Trust Assurance Framework V1（公開版）
+- Sovrin Trust Mark Policies V1（公開版）
 # 付録（任意）
 

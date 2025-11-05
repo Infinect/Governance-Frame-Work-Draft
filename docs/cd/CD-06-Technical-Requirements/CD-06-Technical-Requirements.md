@@ -1,9 +1,3 @@
----
-title: CD-06 Technical Requirements
-date: 2025-09-20
-status: draft
----
-
 
 # 1. 目的（Purpose）
 本ドキュメントは、職歴証明VCエコシステムの技術基盤（DID/VC、鍵管理、失効/ステータス、相互運用、可用性・性能、監査可能性、プライバシー）に関する規範要件を定義する。
@@ -13,9 +7,9 @@ status: draft
 - 範囲外：ビジネス・ガバナンス上の意思決定（CD-04/05参照）、法的合意（CD-09参照）。
 
 # 3. 用語・定義 + RFC 2119
-- 用語の正本は `docs/CD-01_glossary.md`。必要に応じ英語原語を併記。
+- 用語の正本は CD-01_glossary.md（用語集）。必要に応じ英語原語を併記。
 - 規範用語は RFC 2119/8174 に従う（MUST/SHOULD/MAY 等）。
-- 本文で用いられる RFC 2119 のキーワードは、BCP 14（[RFC2119] [RFC8174]）に従い、かつ大文字で現れる場合に限り規範的に解釈されるものとする（出典: `docs/guideline/ToIP-Governance-Metamodel-Specification-Companion-Guide-V10-2021-12-21_reflow.md` §5.4）。
+- 本文で用いられる RFC 2119 のキーワードは、BCP 14（[RFC2119] [RFC8174]）に従い、かつ大文字で現れる場合に限り規範的に解釈されるものとする（出典: ToIP Governance Metamodel Specification Companion Guide V1.0（2021-12-21）§5.4）。
 - 本CDの各規範文は人が読める一意の識別子を付し（本書では [TR-x.y] 形式）、可能であれば将来 DID URL により機械可読な参照を付与する（出典: 同 §5）。
 - 規範文は原則として1つの RFC 2119 キーワードのみを用いる（出典: 同 §5.2）。
 
@@ -46,7 +40,7 @@ status: draft
 ## 6.2 クレデンシャルと検証（VC/VPR/Status/Revocation）
 - [TR-2.1] [MUST] VC 発行/保管/提示に JWT VC（JWS）をサポートする。
 - [TR-2.2] [SHOULD] 適用可能な場合は AnonCreds 提示をサポートする。
-- [TR-2.3] [MAY] SD-JWT VC による選択的開示をサポートする（発行側 SD-JWT は TBD）。
+- [TR-2.3] [MAY] SD-JWT VC による選択的開示をサポートする。
 - [TR-2.4] [SHOULD] 受容アルゴリズム（例：EdDSA/ES256）と雇用用途の標準クレーム集合を定義する。
 - [TR-2.5] [MUST] JWT VC の失効確認を検証者サーバで実施する。
 - [TR-2.6] [SHOULD] クロスエコシステム相互運用のため W3C Status List（または同等）への移行パスを定義する。
@@ -130,7 +124,7 @@ status: draft
 - [TR-9.1] [MUST] 実装プロファイル（プロトコル/暗号スイート/DIDメソッド/フォーマット）を公開。
 - [TR-9.2] [SHOULD] 適合基準と自動化された相互運用テストスイートを定義し合否基準を設定。
 - [TR-9.3] [SHOULD] 外部ウォレット/発行者/検証者との相互運用演習を定期実施。
-- [TR-9.4] [MUST] ある実装が特定のオプション（MAY 要件）を実装しない場合でも、そのオプションを実装する他実装と相互運用できるよう備える（出典: `docs/guideline/ToIP-Trust-Criteria-Matrix-Companion-Guide-V10-2021-10-19_reflow.md` §1; `docs/guideline/ToIP-Trust-Assurance-and-Certification-Controlled-Document-Template-V10-2021-10-19_reflow.md` §4）。
+- [TR-9.4] [MUST] ある実装が特定のオプション（MAY 要件）を実装しない場合でも、そのオプションを実装する他実装と相互運用できるよう備える（出典: ToIP Trust Criteria Matrix Companion Guide V1.0（2021-10-19）§1; ToIP Trust Assurance and Certification Controlled Document Template V1.0（2021-10-19）§4）。
 - [TR-9.5] [MUST] 逆に、特定のオプションを実装する実装は、それを実装しない実装とも相互運用できるよう備える（同出典）。
 - [TR-9.6] [SHOULD] ソースコードの独立監査（セキュリティ/品質）を実施し、結果を公開可能な範囲で開示する（ベンチマーク: Yoma 10.1）。
 
@@ -148,7 +142,7 @@ status: draft
 相互参照（Cross-References）:
 - PD 9（原則）: 相互運用性、プライバシー/最小開示の原則と整合。
 - PD 10（一般要件）: 鍵管理、監査ログ、SLA/可用性等の最低基準に準拠。
-- PD 11（変更管理）: `changelog.md` の維持、実装プロファイルの版管理（DID URL）。
+- PD 11（変更管理）: 変更履歴の内部台帳維持、実装プロファイルの版管理（DID URL）。
 - CD-03（TAF）: 適合証拠、試験方法、基準の定義。
 - CD-07（Information Trust）: 監査ログ、可用性、プライバシー/データ保護要件。
 
@@ -165,10 +159,15 @@ status: draft
 評価方法は CD-03 の TCM 列（基準/テスト/証拠/結論）に従って定義し、本CDの TR にトレーサブルであること。
 
 # 9. レビュー/変更管理
-- PD 11 に準拠して `changelog.md` で管理する。
+- PD 11 に準拠し、変更履歴は内部台帳で管理する（提出物には履歴本文を含めない）。
 
 # 10. 参考・出典（References）
-- 本CDの詳細な出典・相対パスは `docs/cd/CD-06-Technical-Requirements/references.md` を参照。
+- ToIP Governance Metamodel Specification Companion Guide V1.0（2021-12-21）
+- ToIP Trust Criteria Matrix Companion Guide V1.0（2021-10-19）
+- ToIP Trust Assurance and Certification Controlled Document Template V1.0（2021-10-19）
+- ToIP Risk Assessment Companion Guide V1.0（2021-08-24）
+- vLEI Technical Requirements（公開版・日付参照）
+- Yoma Technical Requirements（Interim GF v1, 2022-03）
 
 # 付録（任意）
 

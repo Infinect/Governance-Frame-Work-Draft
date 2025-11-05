@@ -1,9 +1,3 @@
----
-title: CD-10 Extension Guide
-date: 2025-09-20
-status: draft
----
-
 
 # 1. 目的（Purpose）
 本ドキュメントは、ベースGFに対して新たに「プラグイン」される拡張GF/CDの策定・承認・登録・有効化/無効化・通知の手順と要件を定義する。ToIP Governance Metamodel §6.12 の拡張モデルに準拠し、PD 6.12（Extensions）に整合する。
@@ -13,7 +7,7 @@ status: draft
 - 本CDは拡張の作成者、審査者、登録運用者に適用され、他CD（CD-03/04/06/07/09）との整合を要求する。
 
 # 3. 用語・定義 + RFC 2119
-- 用語の正本は `docs/CD-01_glossary.md`。必要に応じ英語原語を併記する。
+- 用語の正本は CD-01_glossary.md（用語集）。必要に応じ英語原語を併記する。
 - 本文で用いられる RFC 2119/8174 のキーワードは大文字表記の場合に規範的に解釈される。
 
 # 4. 役割と責任（Roles and Responsibilities）
@@ -27,7 +21,7 @@ status: draft
 本章は ToIP §6.12 および PD 6.12 に基づく拡張GFの統治要件を定義する。
 
 ## 5.1 承認要件（Approval Requirements）
-- [EG-1.1] [MUST] 拡張GFの承認にあたり、承認基準（対象範囲、適用ロール、依存標準、相互運用要件、法令適合、リスク管理、運用能力）を定義する（出典: `docs/guideline/ToIP-Governance-Metamodel-Specification-Companion-Guide-V10-2021-12-21_reflow.md` §6.12; `docs/primary/Primary-Document.md` 6.12）。
+- [EG-1.1] [MUST] 拡張GFの承認にあたり、承認基準（対象範囲、適用ロール、依存標準、相互運用要件、法令適合、リスク管理、運用能力）を定義する（出典: ToIP Governance Metamodel Specification Companion Guide V1.0（2021-12-21）§6.12; PD 6.12）。
 - [EG-1.2] [MUST] 拡張提案には、影響分析（既存CDへの影響、互換性/移行方針）、適合証拠、KPI/品質指標、リリース計画、撤回/ロールバック計画を含める（出典: PD 6.12、6.11）。
 - [EG-1.3] [MUST] 外部標準（例：ISO、OIDF、W3C等）との整合性と差分表を提示する（付録B参照）。
 - [EG-1.4] [MUST] ロールバック計画は、発動トリガ（重大欠陥/互換性破壊/法令対応）、影響範囲、切替手順、データ/鍵/レジストリ操作、コミュニケーション計画（通知チャネル/対象/メッセージ）、バックアウト窓と成功判定を含む。
@@ -76,11 +70,10 @@ status: draft
 - CD-03（Trust Assurance and Certification）と整合し、必要に応じてスキーム/適合レベル/証拠要求を定義する。
 
 # 7. レビュー/変更管理（Review and Change Management）
-- PD 6.11（変更管理）に準拠して `changelog.md` を維持する。拡張GFの重大変更は公開レビューと周知を実施する。
+- PD 6.11（変更管理）に準拠し、変更履歴は内部台帳で維持する（提出物には履歴本文を含めない）。拡張GFの重大変更は公開レビューと周知を実施する。
 
 # 8. 参考・相互参照（References & Cross-References）
-- 詳細な出典は `docs/cd/CD-10-Extension-Guide/references.md` を参照。
-- 相互参照：PD 6.11/6.12、CD-03（TAF）、CD-04（Governance Requirements）、CD-06（Technical Requirements）、CD-07（Information Trust Requirements）、CD-09（Legal Agreements）。
+ - 相互参照：PD 6.11/6.12、CD-03（TAF）、CD-04（Governance Requirements）、CD-06（Technical Requirements）、CD-07（Information Trust Requirements）、CD-09（Legal Agreements）。
 
 # 9. 通知チャネルとSLA（Notification Channels & SLAs）
 - 通知チャネル（例）：公式サイト、メーリングリスト、Trust Registry 変更フィード、RSS/Atom、リリースノート。
@@ -103,7 +96,7 @@ status: draft
 | Effective Date | 発効日 |
 | Jurisdiction | 管轄法域（例: JP） |
 | Owner/Contact | 責任組織・連絡先 |
-| DID/DID URL | 識別子（ドラフトではTBD可） |
+| DID/DID URL | 識別子 |
 | Related CDs | 影響/参照するCD（例: CD-03/04/06/07/09） |
 | Approval Record | 決裁記録（署名/DID）への参照 |
 | Publication URL | 公開リンク（リリースノート等） |
@@ -124,7 +117,7 @@ status: draft
 | Related CDs | CD-03, CD-04, CD-06 |
 | Approval Record | did:example:decision:0xabc#sig-2025-10-01 |
 | Publication URL | https://example.org/gf/eg-2025-001/1.0.0 |
-| Change Log Ref | docs/cd/CD-10-Extension-Guide/changelog.md |
+| Change Log Ref | （内部台帳参照） |
 
 ## 付録B. 外部標準 整合性/差分表テンプレート（Standards Alignment & Diff Table）
 

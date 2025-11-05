@@ -1,9 +1,3 @@
----
-title: CD-02 Risk Assessment & Mitigation
-date: 2025-09-20
-status: draft
----
-
 # 1. 目的（Purpose）
 エコシステムにおける主要リスクを体系的に識別・分析・評価し、残余リスクを許容水準に収束させるための方針と手順を示す。
 
@@ -26,7 +20,7 @@ status: draft
 - リスク登録簿、評価スケール、許容基準、リスクマトリクス、是正計画、レビュー記録
 
 # 3. 用語・定義（Terms and Definitions）
-- 正本は `docs/CD-01_glossary.md`。英語原語を併記。
+- 正本は CD-01_glossary.md（用語集）。英語原語を併記。
 ## 3.1 規範用語
 本書のキーワードは RFC 2119/8174 に従って解釈される。
 
@@ -49,16 +43,16 @@ status: draft
 - プロセス（特定→分析→評価→対応→モニタリング）
 
 ## 5.1 規範要件（Normative Requirements）
-- [RA-5.1.1] [MUST] データフローおよび保管の機微性は、ネットワーク全体を通じて評価に含めなければならない（Privacy by Design/Data Protection by Default）。（出典: `docs/guideline/ToIP-Risk-Assessment-Companion-Guide-V10-2021-08-24_reflow.md` §2.x）
-- [RA-5.1.2] [SHOULD] 幅広いステークホルダーが潜在的リスクに関する見解を提供すべきである。（出典: `docs/guideline/ToIP-Risk-Assessment-Companion-Guide-V10-2021-08-24_reflow.md` §2.x）
-- [RA-5.1.3] [SHOULD] 候補リスクは発生可能性と影響度で分析し、対応優先度を決定すべきである。（出典: `docs/guideline/ToIP-Risk-Assessment-Companion-Guide-V10-2021-08-24_reflow.md` §2.3）
-- [RA-5.1.4] [MUST] 残余リスクの影響は、追加対応の費用・労力に照らして妥当性を評価しなければならない。（出典: `docs/guideline/ToIP-Risk-Assessment-Companion-Guide-V10-2021-08-24_reflow.md` §2.x）
+- [RA-5.1.1] [MUST] データフローおよび保管の機微性は、ネットワーク全体を通じて評価に含めなければならない（Privacy by Design/Data Protection by Default）。（出典: ToIP Risk Assessment Companion Guide V1.0（2021-08-24）§2.x）
+- [RA-5.1.2] [SHOULD] 幅広いステークホルダーが潜在的リスクに関する見解を提供すべきである。（出典: ToIP Risk Assessment Companion Guide V1.0（2021-08-24）§2.x）
+- [RA-5.1.3] [SHOULD] 候補リスクは発生可能性と影響度で分析し、対応優先度を決定すべきである。（出典: ToIP Risk Assessment Companion Guide V1.0（2021-08-24）§2.3）
+- [RA-5.1.4] [MUST] 残余リスクの影響は、追加対応の費用・労力に照らして妥当性を評価しなければならない。（出典: ToIP Risk Assessment Companion Guide V1.0（2021-08-24）§2.x）
 
 ## 5.2 評価スケール（Assessment Scales）
 - 影響度（Severity）: Negligible/Minor/Moderate/Major/Critical（1〜5）
 - 発生可能性（Likelihood）: Highly Unlikely/Unlikely/Possible/Likely/Highly Likely（1〜5）
-- 影響度×発生可能性によりリスク影響（Impact）を算定し、Low/Low-Medium/Medium/Medium-High/High に区分する（参照: `docs/samples/Yoma/RiskAssessment_YomaRules_InterimGF_v1_Mar22docx_reflow.md` §3.1、および `docs/samples/vlei/2023-12-15_vlei-egf-v30-risk-assessment_v12-final_reflow.md`）。
- - スケール採用と閾値の根拠は `docs/cd/CD-02-Risk-Assessment-and-Mitigation/references.md` に集約する。
+- 影響度×発生可能性によりリスク影響（Impact）を算定し、Low/Low-Medium/Medium/Medium-High/High に区分する（参照: Yoma Risk Assessment Rules（Interim GF v1, 2022-03）§3.1、および vLEI Risk Assessment v3.0（2023-12-15））。
+ - スケール採用と閾値の根拠は本書9章（参考・出典）に集約する。
 
 ## 5.3 DPIAトリガと更新SLA（Data Protection Impact Assessment Triggers & Review SLA）
 - [RA-5.3.1] [MUST] 次の場合、事前に DPIA（または同等のプライバシー影響評価）を実施しなければならない：
@@ -99,11 +93,11 @@ status: draft
 版管理、改定トリガー、役割。
 
 # 9. 参考・出典（References）
-詳細な出典・スケール根拠は `docs/cd/CD-02-Risk-Assessment-and-Mitigation/references.md` を参照。
- - ToIP RACG: `docs/guideline/ToIP-Risk-Assessment-Companion-Guide-V10-2021-08-24_reflow.md`
- - ToIP Governance Metamodel Companion: `docs/guideline/ToIP-Governance-Metamodel-Specification-Companion-Guide-V10-2021-12-21_reflow.md`
- - vLEIサンプル: `docs/samples/vlei/2023-12-15_vlei-egf-v30-risk-assessment_v12-final_reflow.md`
- - Yomaサンプル: `docs/samples/Yoma/RiskAssessment_YomaRules_InterimGF_v1_Mar22docx_reflow.md`
+詳細な出典・スケール根拠は本章に記載する。
+ - ToIP Risk Assessment Companion Guide V1.0（2021-08-24）
+ - ToIP Governance Metamodel Specification Companion Guide V1.0（2021-12-21）
+ - vLEI Risk Assessment v3.0（2023-12-15）
+ - Yoma Risk Assessment Rules（Interim GF v1, 2022-03）
 
 # 付録
 - リスク評価マトリクス、サンプル登録簿、チェックリスト

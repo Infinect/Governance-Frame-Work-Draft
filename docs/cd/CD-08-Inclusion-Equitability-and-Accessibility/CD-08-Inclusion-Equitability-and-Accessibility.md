@@ -1,9 +1,3 @@
----
-title: CD-08 Inclusion, Equitability, and Accessibility
-date: 2025-09-20
-status: draft
----
-
 
 # 1. 目的（Purpose）
 公平性（Equitability）、包摂性（Inclusion）、アクセシビリティ（Accessibility）に関する原則と実装要件を定義し、全ての関係者が差別なくサービスにアクセスし、合理的配慮とユニバーサルデザインに基づく利用体験を得られるようにする。これらはガバナンス・法令・技術要件（CD-03/04/06/07/09）と相互に補完し、本エコシステムの持続的な信頼を支える。
@@ -14,7 +8,7 @@ status: draft
 - 範囲外：純技術仕様の詳細はCD-06、情報保護・セキュリティの詳細はCD-07を参照。
 
 # 3. 用語・定義（Terms and Definitions）+ RFC 2119
-- 正本は `docs/CD-01_glossary.md`。必要に応じ英語原語を併記。
+- 正本は CD-01_glossary.md（用語集）。必要に応じ英語原語を併記。
 - 規範用語は RFC 2119/8174 に従う。本文で大文字のキーワードが現れる場合に限り規範的に解釈される。
 
 # 4. 役割と責任（Roles and Responsibilities）
@@ -34,25 +28,25 @@ status: draft
 # 6. 要件（Requirements）
 
 ## 6.1 アクセシビリティ（WCAG/JIS）
-- [IEA-6.1.1] [MUST] 公開UIおよび提供文書は WCAG 2.2 AA（又は同等）に適合し、適合宣言を公開する。国内向けには JIS X 8341-3 に準拠する（該当時）。（出典: `docs/samples/Yoma/TechnicalRequirements_YomaRules_InterimGF_v1_Mar22_Controlled_Docdocx_reflow.md` §4.4, WCAG/JIS）
+- [IEA-6.1.1] [MUST] 公開UIおよび提供文書は WCAG 2.2 AA（又は同等）に適合し、適合宣言を公開する。国内向けには JIS X 8341-3 に準拠する（該当時）。（出典: Yoma Technical Requirements（Interim GF v1）§4.4, WCAG/JIS）
 - [IEA-6.1.2] [MUST] キーボード操作、代替テキスト、コントラスト、字幕/キャプション、フォーカス可視性等の要件を満たす。（出典: WCAG 2.2 AA）
 - [IEA-6.1.3] [SHOULD] PDF/添付資料はタグ付け等によりアクセシブル化し、非デジタル代替（電話/郵送等）を用意する。（出典: WCAG-TECHS 一般）
-- [IEA-6.1.4] [MUST] 重大なUI変更時はリグレッションを防ぐため自動/手動のアクセシビリティテストを実施し、付録13.3「a11y自動/手動テスト最小チェックリスト」に基づき最低限の網羅を確認する。（出典: `docs/guideline/ToIP-Trust-Criteria-Matrix-Companion-Guide-V10-2021-10-19_reflow.md` §1（変更時の適合維持の一般原則））
+- [IEA-6.1.4] [MUST] 重大なUI変更時はリグレッションを防ぐため自動/手動のアクセシビリティテストを実施し、付録13.3「a11y自動/手動テスト最小チェックリスト」に基づき最低限の網羅を確認する。（出典: ToIP Trust Criteria Matrix Companion Guide V1.0（2021-10-19）§1（変更時の適合維持の一般原則））
 
 ## 6.2 包摂的設計/運用（言語、多様性、バリアフリー）
-- [IEA-6.2.1] [MUST] 主要ステークホルダーが理解できる言語で中核フロー（オンボーディング、同意、救済）を提供し、平易な言葉で説明する（Plain Language）。（出典: `docs/samples/Yoma/InformationTrustRequirements_YomaRules_InterimGF_v1_Mar22docx_reflow.md` §4.x）
+- [IEA-6.2.1] [MUST] 主要ステークホルダーが理解できる言語で中核フロー（オンボーディング、同意、救済）を提供し、平易な言葉で説明する（Plain Language）。（出典: Yoma Information Trust Requirements（Interim GF v1）§4.x）
 - [IEA-6.2.2] [SHOULD] 低帯域/低スペック環境を想定した軽量UI、オフライン/紙の代替、支援技術との互換（スクリーンリーダー等）を提供する。（出典: 同上 §4.x）
 - [IEA-6.2.3] [MUST] デジタル・リテラシーが低いユーザーのための伴走型サポート/代替手段（代理提示、窓口）を用意する。（出典: 同上 §4.x）
-- [IEA-6.2.4] [SHOULD] 合理的配慮の申出/調整/記録プロセスを文書化し、処理期限を定める。（出典: `docs/samples/sovrin/Sovrin-Governance-Framework-V2-Master-Document-V2_reflow.md` §3.x（アクセス/公平性の一般原則））
+- [IEA-6.2.4] [SHOULD] 合理的配慮の申出/調整/記録プロセスを文書化し、処理期限を定める。（出典: Sovrin Governance Framework V2 Master（公開版）§3.x（アクセス/公平性の一般原則））
 - [IEA-6.2.5] [MUST] 非デジタル代替および代理・保護者による提示（ガーディアンシップ）に関する運用SOPを整備し、公開可能な範囲で概要を提示する。SOPにはチャネル（電話/郵送/窓口）、本人確認/委任確認、プライバシー配慮（`CD-07`整合）、契約的根拠（`CD-09`整合）、および担当・期限（`CD-04`のSLA/エスカレーションに整合）を含めること。`CD-05`のガーディアンシップ方針と整合させること。
 
 ## 6.3 苦情処理/救済（Grievance & Remedy）
-- [IEA-6.3.1] [MUST] アクセシブルな苦情受付チャネル（Webフォーム、電話、メール、代替代行）を少なくとも1つ以上提供し、受付から解決までのSLA/エスカレーションを定義する。（出典: `docs/samples/sovrin/Sovrin-Governance-Framework-V2-Master-Document-V2_reflow.md` §4.x）
+- [IEA-6.3.1] [MUST] アクセシブルな苦情受付チャネル（Webフォーム、電話、メール、代替代行）を少なくとも1つ以上提供し、受付から解決までのSLA/エスカレーションを定義する。（出典: Sovrin Governance Framework V2 Master（公開版）§4.x）
 - [IEA-6.3.2] [MUST] 苦情・救済の記録（内容、対応、期限、結果）を保持し、定期レビューを実施する（個人情報はCD-07準拠で保護）。（出典: 同上 §4.x）
 - [IEA-6.3.3] [SHOULD] 独立した申立窓口/オンブズ的仕組みを検討し、自己救済（自己訂正/再発行/確認）手段を明示する。（出典: 同上 §4.x）
 
 ## 6.4 透明性/説明責任（Transparency & Accountability）
-- [IEA-6.4.1] [MUST] 本CDに基づく IEA ポリシー、適合状況（例：WCAG適合）、改善計画、重大変更の履歴を公開する。（出典: `docs/guideline/ToIP-Governance-Metamodel-Specification-Companion-Guide-V10-2021-12-21_reflow.md` §7.x；PD §9/§10 の一般要件）
+- [IEA-6.4.1] [MUST] 本CDに基づく IEA ポリシー、適合状況（例：WCAG適合）、改善計画、重大変更の履歴を公開する。（出典: ToIP Governance Metamodel Specification Companion Guide V1.0（2021-12-21）§7.x；PD §9/§10 の一般要件）
 - [IEA-6.4.2] [SHOULD] 公平性/包摂性への影響評価（Equity Impact Assessment）を重要変更時に実施し、要旨を公開する（適用可能な範囲）。（出典: 同上 §7.x）
 - [IEA-6.4.3] [SHOULD] 指標（7章）を定義し、集計・改善結果を年次に公表する。（出典: 同上 §7.x）
 
@@ -91,10 +85,15 @@ status: draft
 - CD-03（TAF）に基づく適合性評価で、6章要件に対する証拠を確認する。
 
 # 10. レビュー/変更管理
-- PD 11（変更管理）に準拠し、`changelog.md` を維持する。少なくとも年1回の見直しと、重大変更時の臨時改訂を行う。
+- PD 11（変更管理）に準拠し、変更履歴は内部台帳で維持する（提出物には履歴本文を含めない）。少なくとも年1回の見直しと、重大変更時の臨時改訂を行う。
 
 # 11. 参考・出典（References）
-- 詳細は `docs/cd/CD-08-Inclusion-Equitability-and-Accessibility/references.md` を参照。
+- ToIP Governance Metamodel Specification Companion Guide V1.0（2021-12-21）
+- ToIP Trust Criteria Matrix Companion Guide V1.0（2021-10-19）
+- Issuer Requirements Guide V001（2024-01-30）
+- Sovrin Governance Framework（公開版、Primary/Master）
+- Yoma Information Trust Requirements（Interim GF v1, 2022-03）
+- Yoma Technical Requirements（Interim GF v1, 2022-03）
 
 # 12. 法務レビューのための問い（Draft）
 1. 公開UI/文書のWCAG 2.2 AA（又はJIS X 8341-3）適合の範囲・証拠は妥当か（6.1）。

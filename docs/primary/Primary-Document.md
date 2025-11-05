@@ -1,9 +1,3 @@
----
-title: Primary Document (Phase 2 Draft v0.1)
-date: 2025-09-16
-status: draft
----
-
 ## 1 Introduction（序文）
 本Primary Document（以下、PD）は、株式会社Infinect（以下、「Infinect」）が主導する職歴証明（Verifiable Credential）エコシステムのガバナンス要件を統一的に定義する規範文書である。PDは全Controlled Document（CD）および関連ポリシーに対してメタレベルの文脈・役割・最低要求事項を提供し、ToIP Governance MetamodelおよびToIP Trust Assurance Framework（TAF）への整合性を担保する。
 
@@ -14,12 +8,7 @@ status: draft
 - Conformity Assessment Body（適合性評価機関）、Trust Registry Operator（信頼登録管理者）
 - 関連省庁、産業パートナー、研究機関などの参照者
 
-参照資料（参考）:
-- docs/guideline/ToIP-Governance-Metamodel-Specification-Companion-Guide-V10-2021-12-21_reflow.md
-- docs/guideline/ToIP-Trust-Assurance-and-Certification-Controlled-Document-Template-V10-2021-10-19_reflow.md
-- plan/phase1/benchmarks.md
-- docs/samples/Yoma/BusinessRequirements_YomaRules_InterimGF_v1_Mar22docx_ocr.md
-- pdfdocs/vlei/2023-08-30_vlei-egf-v3.0-primary-document-_v1.1-final (1).pdf
+
 
 ## 2 Terminology and Notation（用語と記法）
 - PDおよび全CDにおける正式な用語定義は `docs/CD-01_glossary.md`（Glossary CD）に委譲する。Glossaryに未掲載の用語を使用する場合、Administering Authorityは該当用語をGlossaryに追加するか、外部標準（例: vLEI、SGF、Yoma）からの引用を明示しなければならない（MUST）。
@@ -29,7 +18,6 @@ status: draft
 - 要件IDスキームは各CDで一貫して用いる（MUST）。接頭辞: RA/TA/GR/BR/TR/ITR/IEA/LA/EG（例: RA-x.y, TA-x.y, ...）。
 - 1要件につきBCP 14キーワードは1つに限定する（MUST）。
 - 参照表記は、内部は相対パス＋見出し、外部標準は版・日付を併記する（MUST）。
-- 用語整合（Glossary反映）はCD-07およびCD-09の確定後、最終段階で一括実施する（SHOULD）。
 - 本PDおよび各CDはGeneral＋Issuer/Holder/Verifierのロール別ビューを整備する（SHOULD）。
 
 BCP 14解釈（原文）:
@@ -52,10 +40,10 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 - 所在地: 〒271-0092 千葉県松戸市松戸1307-1 松戸ビル13F
 - 管轄法域: 日本国（Japan）
 - 登記情報: 登記番号 [TBD]、法人番号 [TBD]
-- 公開連絡先: governance@infinect-inc.jp（仮、公開時に更新）（MUST）
+- 公開連絡先: [TBD]（MUST）
 - 公開ウェブサイト: https://infinect-inc.jp/
-- 想定DID: did:web:infinect-inc.jp（登録準備中）
-- PD用恒久リンク: https://infinect-inc.jp/pd/primary-document（登録予定、DID URLと整合させる）（SHOULD）
+- 想定DID: [TBD]
+- PD用恒久リンク: [TBD]（SHOULD）
 - 代表責任者: ガバナンス責任者（Chief Governance Officer または指定役員）
 
 責務:
@@ -69,7 +57,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 ## 5 Administering Authority（運用事務局）
 - 名称: 株式会社Infinect ガバナンス事務局
 - 主担当部門: Trust Registry & Compliance Operations
-- 連絡先: admin@infinect-inc.jp（仮、公開時に更新）（SHOULD）
+- 連絡先: [TBD]（SHOULD）
 
 主な責務:
 1. PDおよびCDのドラフト作成、版管理、チケット管理システム（例: Issue Tracker）の運用（MUST）。
@@ -106,7 +94,7 @@ The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "S
 | --- | --- | --- | --- | --- |
 | PD-OBJ-01 | PD v1.0を公開し、DID署名済みの恒久リンクで提供する | DID URL登録、署名済みPDF/HTML公開 | 2026-03-31 | Governing Authority |
 | PD-OBJ-02 | Glossary CDを含む主要CD（CD-01〜CD-06）のドラフト版を揃える | 各CDドラフト発行、レビュー記録 | 2025-12-31 | Administering Authority |
-| PD-OBJ-03 | 承認Issuer向けコンプライアンス監査手順を文書化する | CD-07（Operational Policies）に監査手順追加 | 2026-06-30 | Administering Authority |
+| PD-OBJ-03 | 承認Issuer向けコンプライアンス監査手順を文書化する | CD-07（Information Trust Requirements）に監査手順追加 | 2026-06-30 | Administering Authority |
 | PD-OBJ-04 | VC発行および検証の可用性SLAを定義・測定する | SLA指標定義、四半期レポート発行 | 2026-03-31 | Trust Registry Operator |
 
 注記: 上記の目標は9の原則と整合している（MUST）。
